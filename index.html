@@ -227,16 +227,6 @@ dialog.sheet::backdrop{background:rgba(30,28,25,.4)}
 .prod .pn{font-size:14px;font-weight:600;line-height:1.35;margin-top:2px}
 .prod .pt{font-size:12px;color:var(--mute);margin-top:4px}
 .prod .go2{display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--clay);margin-top:8px;min-height:24px}
-.hbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;margin:0 -20px;padding:8px 20px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--line)}
-.hbar button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}
-.hbar .nm{font:var(--hw) 17px/1.2 var(--head);letter-spacing:-.02em}
-.hbar .dt{font-size:14px;color:var(--sub)}
-.hhero{display:flex;flex-direction:column;min-height:calc(100vh - 61px - var(--nav) - env(safe-area-inset-bottom));min-height:calc(100dvh - 61px - var(--nav) - env(safe-area-inset-bottom));padding:20px 0 24px}
-.hhero .hero-week{font-size:36px}
-.hhero .roomlink{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:18px}
-#homeRoom{margin:0 auto}
-.hhero .bubble{margin-top:18px}
-.h2.first{margin-top:28px}
 </style>
 </head>
 <body>
@@ -740,32 +730,30 @@ function renderHome() {
   const d = today(), posts = allPosts().filter(x => x.month === dueMonth()).slice(0, 2);
   const newest = allItems().filter(i => i.space === 'baby' && isDone(i) && st(i.id).doneAt).sort((a, b) => st(b.id).doneAt - st(a.id).doneAt).slice(0, 2);
   $('view').innerHTML = `
-  <header class="hbar">
-    <button data-go="my" aria-label="프로필 설정">${avatarHTML()}<span class="nm">${esc(home())}</span></button>
-    <span class="dt">${d.getMonth() + 1}월 ${d.getDate()}일</span>
+  <header class="top">
+    <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:600">${esc(home())}</span><span style="font-size:14px;color:var(--sub)">${d.getMonth() + 1}월 ${d.getDate()}일</span></button>
+    <span></span>
   </header>
-  <section class="hhero">
-  <div class="hwk">${p ? `<h1 class="hero-week">${p.left >= 0 ? `${p.week}주 ${p.day}일` : `D+${-p.left}`}</h1>
+  ${p ? `<h1 class="hero-week" style="margin-top:8px">${p.left >= 0 ? `${p.week}주 ${p.day}일` : `D+${-p.left}`}</h1>
   <p class="meta">${esc(nick())} 만나기까지 <b>${Math.max(0, p.left)}일</b> · ${esc(shortDue())} 예정</p>
   <div class="line" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></i><span class="dot" style="left:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></span></div>`
-  : `<h1 class="hero-week" style="font-size:28px">출산 준비 시작</h1><p class="meta">출산 예정일 입력 시 주수와 이번 주 할 일 표시</p><a class="btn pri sm" href="#my" style="margin-top:14px">예정일 입력하기</a>`}</div>
+  : `<h1 class="hero-week" style="margin-top:8px;font-size:30px">출산 준비 시작</h1><p class="meta">출산 예정일 입력 시 주수와 이번 주 할 일 표시</p><a class="btn pri sm" href="#my" style="margin-top:14px">예정일 입력하기</a>`}
   <div class="roomlink">
     <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니룸. 물건을 누르면 정보 보기"></canvas>
     <div class="roombar"><span>${esc(nick())} 방 <b>${c.done}</b> / ${c.total}</span><a class="go" href="#room" style="text-decoration:none;min-height:40px">방 꾸미기${svg('chev', 15)}</a></div>
   </div>
-  <div class="bubble home"><img src="assets/baby_sit.png" alt="${esc(nick())}"><div>
+  <div class="bubble"><img src="assets/baby_sit.png" alt="${esc(nick())}"><div>
     <p class="eyebrow">${esc(nick())}의 한마디</p>
     <p class="t"><b style="font-weight:700">${esc(L.t)}</b> ${esc(L.b)}</p>
   </div></div>
-  </section>
-  <div class="h2 first"><h2>이번 주 할 일</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
+  <div class="h2"><h2>이번 주 할 일</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
   <div class="sec">${T.length ? T.map(taskRow).join('') : `<p class="empty">이번 주 할 일 모두 완료</p>`}</div>
   <div class="h2"><h2>이번 주 가이드</h2><a class="more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
   <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)}</span><span class="mt" style="margin-top:2px">${esc(G[0].cat)} · ${G[0].read}분</span></a>
   <div style="margin-top:14px">${G.slice(1, 3).map(c => `<a class="art" href="#guide-${c.id}" style="text-decoration:none"><span class="tx"><span class="tt">${esc(c.title)}</span><span class="mt">${esc(c.cat)} · ${c.read}분</span></span>${coverHTML(c, 'th')}</a>`).join('')}</div>
   <div class="h2"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2><a class="more" href="#community">전체 보기${svg('chev', 14)}</a></div>
   <div class="sec">${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div>`;
-  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(400, $('view').clientWidth - 40)); hr.onclick = e => roomTap(hr, 'baby', e);
+  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40)); hr.onclick = e => roomTap(hr, 'baby', e);
 }
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
