@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F6F3EE">
+<meta name="theme-color" content="#FDEFE7">
 <link rel="icon" href="assets/baby_face.png">
 <title>우리 집 출산 준비</title>
 <meta name="description" content="출산 준비물 체크리스트, 주수별 가이드, 아기 방 꾸미기, 태교 일기와 가족 다이어리를 한곳에서.">
@@ -11,7 +11,7 @@
 <meta property="og:description" content="출산 준비물 체크리스트와 주수별 가이드, 아기 방 꾸미기">
 <meta property="og:type" content="website">
 <meta property="og:image" content="icons/og.png">
-<meta name="theme-color" content="#F6F3EE">
+<meta name="theme-color" content="#FDEFE7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -227,6 +227,82 @@ dialog.sheet::backdrop{background:rgba(30,28,25,.4)}
 .prod .pn{font-size:14px;font-weight:600;line-height:1.35;margin-top:2px}
 .prod .pt{font-size:12px;color:var(--mute);margin-top:4px}
 .prod .go2{display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--clay);margin-top:8px;min-height:24px}
+
+/* ===== v7: 코랄 테마 · 카드 · 모션 ===== */
+:root{--acc:#D4512E}
+h1.big{font-weight:var(--hw)}
+.btn.pri{background:var(--acc)}
+.btn{transition:transform .15s ease}
+.btn:active,.pill:active,.tile a:active,.card a:active{transform:scale(.97)}
+.chk[aria-pressed="true"] span{background:var(--acc);border-color:var(--acc)}
+.line i{background:var(--acc)}.line .dot{background:var(--acc)}
+.nav a[aria-current="page"]{color:var(--acc)}
+.nav a[aria-current="page"] i{background:var(--acc)}
+.tabs button[aria-selected="true"]{border-color:var(--acc)}
+.seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc)}
+.eyebrow{color:var(--acc)}
+.hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+.hhead .wk{margin:0;font-size:15px;font-weight:600;color:var(--sub)}
+.nmh{margin:4px 0 0;font:var(--hw) 42px/1.05 var(--head);letter-spacing:-.04em}
+.hhead .dd{margin:0 0 4px;text-align:right;font-size:13px;font-weight:600;color:var(--sub);line-height:1.2}
+.hhead .dd b{display:flex;align-items:baseline;justify-content:flex-end;gap:2px;margin-top:2px;font:800 40px/1 var(--body);letter-spacing:-.04em;color:var(--acc);font-variant-numeric:tabular-nums}
+.hhead .dd small{font-size:16px;font-weight:700;color:var(--ink)}
+.line{margin-top:16px;height:4px;border-radius:2px;background:var(--tint)}
+.line i{height:4px;border-radius:2px}
+.line .dot{top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:6px;box-shadow:0 0 0 3px var(--card)}
+.stage{position:relative;margin-top:20px;padding:16px 14px 14px;border-radius:30px;background:radial-gradient(120% 85% at 50% 42%,#FFFFFF 0%,var(--card) 35%,var(--soft) 100%);box-shadow:0 10px 30px -18px rgba(120,60,30,.35)}
+.stage.sm{margin-top:18px;padding:12px 12px 10px;border-radius:24px;background:radial-gradient(120% 85% at 50% 42%,#FFFFFF 0%,var(--soft) 100%);box-shadow:none}
+.stage .roomcv{margin:0 auto}
+.stage .roombar{margin-top:6px;padding:0 4px}
+.say{display:flex;align-items:flex-end;gap:8px;margin-bottom:4px}
+.say img{height:54px;image-rendering:pixelated;flex:none}
+.say p{flex:1;margin:0;padding:11px 14px;border-radius:18px 18px 18px 4px;background:var(--acc);color:#FFFFFF;font-size:14.5px;line-height:1.5}
+.say b{font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:0 14px;border-radius:18px;background:var(--ink);color:#FFFFFF;font-size:13.5px;font-weight:700;text-decoration:none;transition:transform .15s ease}
+.pill.on{background:var(--acc)}
+.bar{height:6px;margin:10px 4px 2px;border-radius:3px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--acc)}
+.card{margin-top:14px;padding:20px 18px 10px;border-radius:26px;background:var(--card)}
+.card:first-of-type{margin-top:24px}
+.card .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.card .ch h2{margin:0;font:var(--hw) 19px/1.3 var(--head);letter-spacing:-.025em}
+.card .row:first-child{border-top:0}
+.card .feature .cover{border-radius:20px}
+.card .art:first-child{border-top:1px solid var(--line)}
+.card.flush{padding-right:0}
+.card.flush .ch{padding-right:18px}
+.tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 18px 12px 0;scroll-padding-inline:0;scrollbar-width:none}
+.tiles::-webkit-scrollbar{display:none}
+.tile{position:relative;flex:none;width:108px;scroll-snap-align:start}
+.tile>a:first-child{display:flex;align-items:center;justify-content:center;height:108px;border-radius:20px;transition:transform .15s ease}
+.tile>a:first-child img{width:62px;height:62px;image-rendering:pixelated}
+.tile .chk.sm{position:absolute;top:2px;right:2px;width:40px;height:40px;justify-content:center}
+.tile .chk.sm span{background:rgba(255,255,255,.9)}
+.tile .chk.sm[aria-pressed="true"] span{background:var(--acc)}
+.tile .tn{display:block;margin-top:8px;font-size:14.5px;font-weight:700;text-decoration:none}
+.tile .ts{display:block;margin-top:1px;font-size:12.5px;color:var(--sub)}
+.sec{border-radius:24px}
+.toast{border-radius:16px;box-shadow:0 10px 30px -10px rgba(40,20,10,.45)}
+@media (prefers-reduced-motion:no-preference){
+.enter .rv,.enter>.card,.enter>.sec,.enter>.cat,.enter>.h2,.enter>.minicard{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(6){animation-delay:.2s}.enter>*:nth-child(7){animation-delay:.24s}.enter>*:nth-child(n+8){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.enter .line i,.enter .bar i{animation:grow .9s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.enter .stage .roomcv{animation:roomin .7s .1s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes roomin{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.say img{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.enter .say p{animation:pin .5s .35s cubic-bezier(.2,1.3,.4,1) both;transform-origin:0 100%}
+@keyframes pin{from{opacity:0;transform:scale(.7)}}
+.chk.pop span{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.chk.pop{position:relative}
+.chk.pop::after{content:"";position:absolute;right:10px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;box-shadow:0 0 0 2px var(--acc);animation:ring .6s ease-out forwards;pointer-events:none}
+.tile .chk.pop::after{right:8px}
+@keyframes ring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
+.card,.tile>a:first-child,.pill{will-change:auto}
+}
 </style>
 </head>
 <body>
@@ -265,12 +341,13 @@ const CAT_TINT = { sleep: '#EAE4F1', feed: '#F2EBD6', hygiene: '#E4ECF3', bath: 
 /* ================= themes ================= */
 const PRET = "'Pretendard','Noto Sans KR',system-ui,sans-serif";
 const BGS = {
-  paper: { name: '미색', bg: '#F6F3EE', soft: '#F4EFE8', tint: '#EFE7DC', card: '#FFFFFF' },
-  white: { name: '화이트', bg: '#FFFFFF', soft: '#F3EFEA', tint: '#F1ECE5', card: '#F7F5F1' },
-  peach: { name: '피치', bg: '#FBF2EE', soft: '#F8E9E3', tint: '#F5E1D9', card: '#FFFFFF' },
-  sky: { name: '하늘', bg: '#F2F6FA', soft: '#E9EFF6', tint: '#E2EAF3', card: '#FFFFFF' },
-  butter: { name: '버터', bg: '#FAF6EA', soft: '#F4EDD8', tint: '#F0E6CB', card: '#FFFFFF' },
-  lavender: { name: '라벤더', bg: '#F5F3F9', soft: '#EEEAF5', tint: '#E8E2F1', card: '#FFFFFF' },
+  coral: { name: '코랄', bg: '#FDEFE7', soft: '#FAE3D7', tint: '#F7D9CA', card: '#FFFFFF', acc: '#D4512E', ink: '#2A201B' },
+  paper: { name: '미색', bg: '#F6F3EE', soft: '#F4EFE8', tint: '#EFE7DC', card: '#FFFFFF', acc: '#A9502E' },
+  white: { name: '화이트', bg: '#FFFFFF', soft: '#F3EFEA', tint: '#F1ECE5', card: '#F7F5F1', acc: '#C4552F' },
+  peach: { name: '피치', bg: '#FBF2EE', soft: '#F8E9E3', tint: '#F5E1D9', card: '#FFFFFF', acc: '#C4552F' },
+  sky: { name: '하늘', bg: '#F2F6FA', soft: '#E9EFF6', tint: '#E2EAF3', card: '#FFFFFF', acc: '#3A62A8' },
+  butter: { name: '버터', bg: '#FAF6EA', soft: '#F4EDD8', tint: '#F0E6CB', card: '#FFFFFF', acc: '#A4551C' },
+  lavender: { name: '라벤더', bg: '#F5F3F9', soft: '#EEEAF5', tint: '#E8E2F1', card: '#FFFFFF', acc: '#6A4FA3' },
 };
 const FONTS = {
   serif: { name: '노토 세리프', desc: '차분한 명조', head: "'Noto Serif KR',serif", w: 600, body: PRET, gf: 'Noto+Serif+KR:wght@500;600;700' },
@@ -279,7 +356,7 @@ const FONTS = {
   hahmlet: { name: '함렛', desc: '단정한 명조', head: "'Hahmlet',serif", w: 600, body: PRET, gf: 'Hahmlet:wght@500;600;700' },
   nanum: { name: '나눔명조', desc: '클래식한 명조', head: "'Nanum Myeongjo',serif", w: 800, body: PRET, gf: 'Nanum+Myeongjo:wght@700;800' },
   plex: { name: 'IBM 플렉스 산스', desc: '모던한 고딕', head: "'IBM Plex Sans KR',sans-serif", w: 700, body: PRET, gf: 'IBM+Plex+Sans+KR:wght@500;600;700' },
-  pretendard: { name: '프리텐다드', desc: '깔끔한 기본 고딕', head: PRET, w: 700, body: PRET, gf: null },
+  pretendard: { name: '프리텐다드', desc: '또렷한 기본 고딕', head: PRET, w: 800, body: PRET, gf: null },
 };
 const loadedFonts = new Set();
 function loadFont(k) {
@@ -288,7 +365,8 @@ function loadFont(k) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f.gf}&display=swap`; document.head.appendChild(l);
 }
 function applyTheme() {
-  const b = BGS[S.theme.bg] || BGS.paper, f = FONTS[S.theme.font] || FONTS.serif, r = document.documentElement.style;
+  const b = BGS[S.theme.bg] || BGS.coral, f = FONTS[S.theme.font] || FONTS.pretendard, r = document.documentElement.style;
+  r.setProperty('--acc', b.acc || '#D4512E'); r.setProperty('--ink', b.ink || '#1E1C19');
   r.setProperty('--bg', b.bg); r.setProperty('--soft', b.soft); r.setProperty('--tint', b.tint); r.setProperty('--card', b.card);
   r.setProperty('--head', f.head); r.setProperty('--hw', f.w); r.setProperty('--body', f.body);
   loadFont(S.theme.font);
@@ -301,13 +379,13 @@ const defDeco = () => ({
   baby: { wall: 'peach_dot', floor: 'oak', rug: 'round_pink', L: 'garland', R: 'frame', items: [{ t: 'bear', x: 100, y: 100 }] },
   mom: { wall: 'cream', floor: 'oak', rug: 'beige', L: 'frame', R: 'garland', items: [{ t: 'plant', x: 104, y: 98 }] },
 });
-const blank = () => ({ v: 6, items: {}, custom: [], deco: defDeco(), profile: { nick: '', due: '', role: '엄마' }, photo: '', theme: { bg: 'paper', font: 'serif' }, diary: [], localPosts: [], localFam: [] });
+const blank = () => ({ v: 6, items: {}, custom: [], deco: defDeco(), profile: { nick: '', due: '', role: '엄마' }, photo: '', theme: { bg: 'coral', font: 'pretendard', tv: 2 }, diary: [], localPosts: [], localFam: [] });
 let storageOk = true;
 function load() {
   const b = blank();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); return { ...b, ...s, profile: { ...b.profile, ...s.profile }, theme: { ...b.theme, ...s.theme }, deco: { baby: { ...b.deco.baby, ...(s.deco || {}).baby }, mom: { ...b.deco.mom, ...(s.deco || {}).mom } } }; }
+    if (raw) { const s = JSON.parse(raw); if (!s.theme || s.theme.tv !== 2) s.theme = { bg: 'coral', font: 'pretendard', tv: 2 }; return { ...b, ...s, profile: { ...b.profile, ...s.profile }, theme: { ...b.theme, ...s.theme }, deco: { baby: { ...b.deco.baby, ...(s.deco || {}).baby }, mom: { ...b.deco.mom, ...(s.deco || {}).mom } } }; }
     const old = localStorage.getItem(V5);
     if (old) {
       const o = JSON.parse(old);
@@ -708,7 +786,8 @@ function parseHash() {
   else if (h === 'room' || h === 'room-mom') { route = 'room'; roomV = h === 'room-mom' ? 'mom' : 'baby'; }
   else { route = TABS.includes(h) ? h : 'home'; param = null; }
 }
-window.addEventListener('hashchange', () => { closeSheet(); parseHash(); render(); window.scrollTo(0, 0); });
+let ENTER = true, POP = null;
+window.addEventListener('hashchange', () => { closeSheet(); parseHash(); ENTER = true; render(); window.scrollTo(0, 0); });
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function render() {
@@ -719,7 +798,12 @@ function render() {
   const V = $('view');
   V.className = 'pg' + (sub ? ' sub' : '');
   ({ home: renderHome, prep: renderPrep, item: renderItem, guide: renderGuide, guides: renderGuides, room: renderRoom, record: renderRecord, community: renderCommunity, my: renderMy })[route]();
+  V.classList.toggle('enter', ENTER);
+  if (ENTER && !RM) V.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  ENTER = false;
+  if (POP) { V.querySelectorAll(`[data-tog="${CSS.escape(POP)}"]`).forEach(b => b.classList.add('pop')); POP = null; }
 }
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= 홈 ================= */
 function avatarHTML(big) {
@@ -728,32 +812,32 @@ function avatarHTML(big) {
 function renderHome() {
   const p = preg(), T = tasks().slice(0, 3), G = weekColumns(), L = babyLine(), c = count(allItems().filter(i => i.space === 'baby'));
   const d = today(), posts = allPosts().filter(x => x.month === dueMonth()).slice(0, 2);
-  const newest = allItems().filter(i => i.space === 'baby' && isDone(i) && st(i.id).doneAt).sort((a, b) => st(b.id).doneAt - st(a.id).doneAt).slice(0, 2);
+  const soon = allItems().filter(i => inList(i) && !i.custom && (!isDone(i) || st(i.id).doneAt > Date.now() - 864e5)).sort((a, b) => (a.byWeek || 99) - (b.byWeek || 99) || b.rec - a.rec).slice(0, 8);
   $('view').innerHTML = `
   <header class="top">
     <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:600">${esc(home())}</span><span style="font-size:14px;color:var(--sub)">${d.getMonth() + 1}월 ${d.getDate()}일</span></button>
     <span></span>
   </header>
-  ${p ? `<h1 class="hero-week" style="margin-top:8px">${p.left >= 0 ? `${p.week}주 ${p.day}일` : `D+${-p.left}`}</h1>
-  <p class="meta">${esc(nick())} 만나기까지 <b>${Math.max(0, p.left)}일</b> · ${esc(shortDue())} 예정</p>
-  <div class="line" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></i><span class="dot" style="left:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></span></div>`
-  : `<h1 class="hero-week" style="margin-top:8px;font-size:30px">출산 준비 시작</h1><p class="meta">출산 예정일 입력 시 주수와 이번 주 할 일 표시</p><a class="btn pri sm" href="#my" style="margin-top:14px">예정일 입력하기</a>`}
-  <div class="roomlink">
+  ${p ? `<div class="hhead rv"><div><p class="wk">${p.left >= 0 ? `${p.week}주 ${p.day}일` : `D+${-p.left}`}</p><h1 class="nmh">${esc(nick())}</h1></div>
+    <p class="dd">만나기까지<b><span data-count="${Math.max(0, p.left)}">${Math.max(0, p.left)}</span><small>일</small></b></p></div>
+  <div class="line rv" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></i><span class="dot" style="left:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></span></div>`
+  : `<div class="hhead rv"><div><p class="wk">출산 예정일 입력 시 주수 표시</p><h1 class="nmh">출산 준비 시작</h1></div></div><a class="btn pri sm rv" href="#my" style="margin-top:14px">예정일 입력하기</a>`}
+  <div class="stage rv">
+    <div class="say"><img src="assets/baby_sit.png" alt="${esc(nick())}"><p><b>${esc(L.t)}</b> ${esc(L.b)}</p></div>
     <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니룸. 물건을 누르면 정보 보기"></canvas>
-    <div class="roombar"><span>${esc(nick())} 방 <b>${c.done}</b> / ${c.total}</span><a class="go" href="#room" style="text-decoration:none;min-height:40px">방 꾸미기${svg('chev', 15)}</a></div>
+    <div class="roombar"><span>${esc(nick())} 방 <b>${c.done}</b> / ${c.total}</span><a class="pill" href="#room">방 꾸미기${svg('chev', 14)}</a></div>
+    <div class="bar" aria-hidden="true"><i style="width:${c.total ? (c.done / c.total * 100).toFixed(1) : 0}%"></i></div>
   </div>
-  <div class="bubble"><img src="assets/baby_sit.png" alt="${esc(nick())}"><div>
-    <p class="eyebrow">${esc(nick())}의 한마디</p>
-    <p class="t"><b style="font-weight:700">${esc(L.t)}</b> ${esc(L.b)}</p>
-  </div></div>
-  <div class="h2"><h2>이번 주 할 일</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
-  <div class="sec">${T.length ? T.map(taskRow).join('') : `<p class="empty">이번 주 할 일 모두 완료</p>`}</div>
-  <div class="h2"><h2>이번 주 가이드</h2><a class="more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
+  <section class="card rv"><div class="ch"><h2>이번 주 할 일</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
+  <div>${T.length ? T.map(taskRow).join('') : `<p class="empty">이번 주 할 일 모두 완료</p>`}</div></section>
+  ${soon.length ? `<section class="card rv flush"><div class="ch"><h2>지금 준비하면 좋은 것</h2><a class="more" href="#prep">준비물${svg('chev', 14)}</a></div>
+  <div class="tiles">${soon.map(it => `<div class="tile"><a href="#item-${esc(it.slug)}" style="background:${CAT_TINT[it.cat]}"><img src="${ic(it)}" alt=""></a><button class="chk sm" aria-pressed="${isDone(it)}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button><a class="tn" href="#item-${esc(it.slug)}">${esc(it.name)}</a><span class="ts">${it.byWeek ? it.byWeek + '주까지' : '선택'}</span></div>`).join('')}</div></section>` : ''}
+  <section class="card rv"><div class="ch"><h2>이번 주 가이드</h2><a class="more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
   <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)}</span><span class="mt" style="margin-top:2px">${esc(G[0].cat)} · ${G[0].read}분</span></a>
-  <div style="margin-top:14px">${G.slice(1, 3).map(c => `<a class="art" href="#guide-${c.id}" style="text-decoration:none"><span class="tx"><span class="tt">${esc(c.title)}</span><span class="mt">${esc(c.cat)} · ${c.read}분</span></span>${coverHTML(c, 'th')}</a>`).join('')}</div>
-  <div class="h2"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2><a class="more" href="#community">전체 보기${svg('chev', 14)}</a></div>
-  <div class="sec">${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div>`;
-  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40)); hr.onclick = e => roomTap(hr, 'baby', e);
+  <div style="margin-top:14px">${G.slice(1, 3).map(c => `<a class="art" href="#guide-${c.id}" style="text-decoration:none"><span class="tx"><span class="tt">${esc(c.title)}</span><span class="mt">${esc(c.cat)} · ${c.read}분</span></span>${coverHTML(c, 'th')}</a>`).join('')}</div></section>
+  <section class="card rv"><div class="ch"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2><a class="more" href="#community">전체 보기${svg('chev', 14)}</a></div>
+  <div>${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div></section>`;
+  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(420, $('view').clientWidth - 68)); hr.onclick = e => roomTap(hr, 'baby', e);
 }
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
@@ -820,6 +904,8 @@ function renderItem() {
     <p class="eyebrow">${esc(CAT_NAME[it.cat] || '')}</p>
     <h1 class="big" style="margin-top:8px">${esc(it.name)}</h1>
     <p class="para" style="margin-top:10px">${esc(g ? g.what : '직접 추가한 품목')}</p>
+    ${(it.space === 'baby' || it.space === 'mom') ? `<div class="stage sm rv"><canvas class="roomcv" id="itemRoom" role="img" aria-label="${esc(it.name)}이 놓인 방"></canvas>
+      <div class="roombar"><span>${isDone(it) ? `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 있음` : `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 놓으면`}</span>${isDone(it) ? `<a class="pill" href="${it.space === 'mom' ? '#room-mom' : '#room'}">방 보기${svg('chev', 14)}</a>` : `<button class="pill on" data-place="${esc(it.id)}">내 방에 놓기</button>`}</div></div>` : ''}
     <div class="h2"><h2>한눈에 보기</h2></div>
     <dl class="facts">${facts.map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>
     ${inl && it.after && s.done ? `<div class="sec" style="margin-top:14px;background:var(--soft)"><div class="row"><span class="tx"><span class="nm">${AFTER[it.after][0]}</span><span class="sm">첫 사용 전</span></span><button class="chk" aria-pressed="${!!s.after}" data-after="${esc(it.id)}" aria-label="${AFTER[it.after][0]} 완료">${CHK}</button></div></div>` : ''}
@@ -836,6 +922,8 @@ function renderItem() {
   const canRoom = it.space === 'baby' || it.space === 'mom';
   $('actin').innerHTML = `${canRoom ? `<a class="btn" href="#${it.space === 'mom' ? 'room-mom' : 'room'}" style="flex:none">방에서 보기</a>` : ''}
     ${inl ? `<button class="btn ${s.done ? '' : 'pri'}" style="flex:1" data-tog="${esc(it.id)}" aria-pressed="${s.done}">${s.done ? '준비 완료 취소' : '준비 완료'}</button>` : `<button class="btn pri" style="flex:1" data-inc="${esc(it.id)}">내 준비물에 담기</button>`}`;
+  const ir = $('itemRoom');
+  if (ir) { const v = it.space === 'mom' ? 'mom' : 'baby', prev = S.items[it.id]; if (!isDone(it)) S.items[it.id] = { ...st(it.id), decision: 'include', done: true }; try { paintRoom(ir, v, Math.min(380, $('view').clientWidth - 72)); } finally { if (prev === undefined) delete S.items[it.id]; else S.items[it.id] = prev; } }
 }
 
 /* ================= 미니룸 ================= */
@@ -1116,7 +1204,8 @@ document.addEventListener('click', async e => {
   const d = b.dataset;
   if (d.go) { go(d.go); return; }
   if ('close' in d) { closeSheet(); return; }
-  if (d.tog) { const it = byId(d.tog), on = !isDone(it); setItem(it.id, { done: on }); if (on) { const inRoom = (it.space === 'baby' || it.space === 'mom') && route !== 'room'; toast(it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`, inRoom ? { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' } : null); } render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
+  if (d.place) { const it = byId(d.place); setItem(it.id, { decision: 'include', done: true }); POP = it.id; render(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
+  if (d.tog) { const it = byId(d.tog), on = !isDone(it); setItem(it.id, { done: on }); if (on) POP = it.id; if (on) { const inRoom = (it.space === 'baby' || it.space === 'mom') && route !== 'room'; toast(it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`, inRoom ? { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' } : null); } render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
   if (d.after) { const it = byId(d.after); setItem(it.id, { after: !st(it.id).after }); render(); if (d.reopen) openRoomItem(it); return; }
   if (d.unroom) { const it = byId(d.unroom); setItem(it.id, { done: false, after: false }); closeSheet(); render(); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); return; }
   if (d.inc) { const it = byId(d.inc); setItem(it.id, { decision: 'include' }); toast(`${it.name} 담기 완료`); render(); return; }
@@ -1238,7 +1327,7 @@ function adoptMain(d) {
   const b = blank();
   S.items = d.items || {}; S.custom = Array.isArray(d.custom) ? d.custom : [];
   S.deco = { baby: { ...b.deco.baby, ...(d.deco || {}).baby }, mom: { ...b.deco.mom, ...(d.deco || {}).mom } };
-  S.profile = { ...b.profile, ...d.profile }; S.theme = { ...b.theme, ...d.theme };
+  S.profile = { ...b.profile, ...d.profile }; S.theme = d.theme && d.theme.tv === 2 ? { ...b.theme, ...d.theme } : b.theme;
   if (d.photo || !isData(S.photo)) S.photo = d.photo || '';
   S.up = d.up || 0; SYNC.last = JSON.stringify(mainPayload());
   saveLocal(); applyTheme();
