@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FDEFE7">
+<meta name="theme-color" content="#EEF4FA">
 <link rel="icon" href="assets/baby_face.png">
 <title>우리 집 출산 준비</title>
 <meta name="description" content="출산 준비물 체크리스트, 주수별 가이드, 아기 방 꾸미기, 태교 일기와 가족 다이어리를 한곳에서.">
@@ -11,12 +11,13 @@
 <meta property="og:description" content="출산 준비물 체크리스트와 주수별 가이드, 아기 방 꾸미기">
 <meta property="og:type" content="website">
 <meta property="og:image" content="icons/og.png">
-<meta name="theme-color" content="#FDEFE7">
+<meta name="theme-color" content="#F6F3EE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 
 <style>
+@font-face{font-family:'Galmuri11';src:url(assets/fonts/Galmuri11-Bold.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Pretendard';src:url(assets/fonts/PretendardVariable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{--bg:#F6F3EE;--card:#FFFFFF;--soft:#F4EFE8;--tint:#EFE7DC;--ink:#1E1C19;--sub:#6B655E;--mute:#716A62;--line:#E7E1D8;--clay:#A9502E;--danger:#B23A3A;
 --head:'Noto Serif KR',serif;--hw:600;--body:'Pretendard','Noto Sans KR',system-ui,sans-serif;--nav:72px}
@@ -303,6 +304,88 @@ h1.big{font-weight:var(--hw)}
 @keyframes ring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
 .card,.tile>a:first-child,.pill{will-change:auto}
 }
+
+/* ===== v8: 미니홈 감성 · 1차 시안 구성 ===== */
+:root{--pink:#EC7FA2;--edge:#CFDFEE;--dash:#D9E5F1}
+html[data-bg="mini"] body{background-color:var(--bg);background-image:radial-gradient(#D6E5F3 1px,transparent 1.3px);background-size:14px 14px}
+html[data-bg="mini"] .tabs{background:var(--bg)}
+.card,.sec,.pcard,.note{border:1px solid var(--edge);box-shadow:0 2px 0 rgba(170,200,228,.35)}
+.card{border-radius:18px;padding:18px 16px 8px}
+.sec{border-radius:18px}
+.card .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;color:var(--ink)}
+.card .ch h2{font:var(--hw) 16px/1.4 var(--head);letter-spacing:0}
+.cat h2,.h2 h2{letter-spacing:0}
+h1.big{letter-spacing:0}
+.hname{display:flex;align-items:flex-end;gap:12px;margin-top:4px}
+.hd{display:flex;flex-direction:column;line-height:1;color:var(--sub);font-family:var(--head)}
+.hd small{font-size:12px;letter-spacing:.04em}
+.hd b{margin-top:4px;font-size:24px;color:var(--ink)}
+.nmh{margin:0;font:var(--hw) 40px/1 var(--head);letter-spacing:0;color:var(--ink)}
+.hroom{position:relative;margin-top:16px;padding-top:30px}
+.hroom .roomcv{margin:0 auto}
+.hsay{position:absolute;top:0;right:0;max-width:64%;margin:0;padding:10px 14px;border:1.5px solid var(--acc);border-radius:16px 16px 4px 16px;background:var(--card);font-size:14px;line-height:1.5;color:var(--ink);box-shadow:0 3px 0 rgba(59,116,181,.12)}
+.hsay b{font-weight:700;color:var(--acc)}
+.hbaby{position:absolute;left:2px;bottom:4px;height:62px;image-rendering:pixelated}
+.hbelow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px}
+.rbtns{display:flex;gap:8px}
+.rb{width:46px;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--edge);color:var(--acc);box-shadow:0 2px 0 rgba(170,200,228,.35);transition:transform .15s ease}
+.rb:active{transform:scale(.92)}
+.hdd{text-align:right;line-height:1.2}
+.hdd small{display:block;margin-bottom:4px;font-size:13px;color:var(--sub)}
+.hdd>span{display:flex;align-items:baseline;justify-content:flex-end;gap:4px;font-size:14px;font-weight:700}
+.hdd b{font:400 44px/1 var(--head);color:var(--acc);font-variant-numeric:tabular-nums}
+.card:first-of-type{margin-top:20px}
+.quick{display:flex;padding:2px 0 0}
+.quick a{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink)}
+.quick a span{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--acc);transition:transform .15s ease}
+.quick a:active span{transform:scale(.92)}
+.qnote{display:block;margin:14px 0 8px;padding:11px 14px;border-radius:12px;background:var(--soft);font-size:13.5px;color:var(--sub);text-decoration:none}
+.qnote::before{content:"♥ ";color:var(--pink)}
+.crow{display:flex;align-items:flex-start;gap:8px;padding:12px 0;border-top:1px dashed var(--dash)}
+.card .crow:first-child,.note .crow:first-child{border-top:0}
+.crow .chk.l{width:40px;height:40px;justify-content:flex-start;margin-top:-6px;flex:none}
+.chk.l.add span,.chk.l.add{color:var(--acc)}
+.chk.l.add{display:flex;align-items:center}
+.chk.l.add svg{width:24px;height:24px;padding:4px;border:1.5px dashed var(--acc);border-radius:12px;opacity:1}
+.cx{flex:1;min-width:0}
+.cl{display:flex;align-items:center;gap:6px}
+.cn{display:inline-flex;align-items:center;gap:1px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;min-width:0}
+.cn svg{flex:none;color:var(--mute)}
+.sp{flex:1}
+.must{flex:none;padding:2px 6px;border-radius:6px;background:#FDEAF1;color:#C2456E;font-size:11px;font-weight:700}
+.who{flex:none;padding:2px 6px;border-radius:6px;background:var(--soft);color:var(--sub);font-size:11px;font-weight:600}
+.kb{flex:none;width:32px;height:32px;margin:-6px -8px -6px -2px;display:flex;align-items:center;justify-content:center;color:var(--mute);border-radius:16px}
+.ct{margin:3px 0 0;font-size:13.5px;line-height:1.5;color:var(--sub)}
+.crow.muted .cn{color:var(--sub)}
+.crow .chk[aria-pressed="true"]~.cx .cn{color:var(--mute);text-decoration:line-through;text-decoration-color:#9FB3C8}
+.ptabs{display:flex;gap:4px;margin:8px -20px 0;padding:0 20px;border-bottom:1px solid var(--edge);overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;height:40px;padding:0 14px;border:1px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;background:var(--soft);font-size:14px;font-weight:600;color:var(--sub);margin-bottom:-1px}
+.ptabs button[aria-selected="true"]{background:var(--card);color:var(--acc);font-family:var(--head);font-weight:var(--hw);height:42px;margin-top:-2px}
+.who4{display:flex;gap:18px;margin-top:14px}
+.who4 button{min-height:32px;font-size:14px;font-weight:500;color:var(--mute)}
+.who4 button[aria-pressed="true"]{color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.pcard{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px 12px 12px;border-radius:18px;background:var(--card)}
+.pcard img{height:58px;image-rendering:pixelated;flex:none}
+.pcard>div{flex:1;min-width:0}
+.pcard .pt{display:flex;align-items:baseline;justify-content:space-between;margin:0}
+.pcard .pt b{font:var(--hw) 16px/1.3 var(--head)}
+.pcard .pt span{font:400 22px/1 var(--head);color:var(--acc)}
+.pcard .bar{margin:10px 0 0}
+.pcard .pa{display:inline-flex;align-items:center;gap:2px;margin-top:8px;min-height:28px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none}
+.note{margin-top:12px;padding:6px 16px;border-radius:18px;background:var(--card)}
+.btn.ghost{margin:6px 0 10px;height:46px;border:1px solid var(--edge);background:var(--card);color:var(--sub);font-size:14px}
+.btn.line{border-color:#B9CCE0}
+.bar{background:var(--tint)}
+.card .feature .cover{border-radius:14px}
+.say p,.pill.on{background:var(--acc)}
+@media (prefers-reduced-motion:no-preference){
+.enter .hroom .roomcv{animation:roomin .7s .1s cubic-bezier(.2,1.2,.3,1) both}
+.hbaby{animation:bob 3.2s ease-in-out infinite}
+.enter .hsay{animation:pin .5s .4s cubic-bezier(.2,1.3,.4,1) both;transform-origin:100% 100%}
+.enter .pcard .bar i{animation:grow .9s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.ptabs button{transition:background .2s,color .2s}
+}
 </style>
 </head>
 <body>
@@ -341,6 +424,7 @@ const CAT_TINT = { sleep: '#EAE4F1', feed: '#F2EBD6', hygiene: '#E4ECF3', bath: 
 /* ================= themes ================= */
 const PRET = "'Pretendard','Noto Sans KR',system-ui,sans-serif";
 const BGS = {
+  mini: { name: '미니홈', bg: '#EEF4FA', soft: '#E3EDF7', tint: '#D9E7F4', card: '#FFFFFF', acc: '#3B74B5', ink: '#24303D', pink: '#EC7FA2' },
   coral: { name: '코랄', bg: '#FDEFE7', soft: '#FAE3D7', tint: '#F7D9CA', card: '#FFFFFF', acc: '#D4512E', ink: '#2A201B' },
   paper: { name: '미색', bg: '#F6F3EE', soft: '#F4EFE8', tint: '#EFE7DC', card: '#FFFFFF', acc: '#A9502E' },
   white: { name: '화이트', bg: '#FFFFFF', soft: '#F3EFEA', tint: '#F1ECE5', card: '#F7F5F1', acc: '#C4552F' },
@@ -350,6 +434,7 @@ const BGS = {
   lavender: { name: '라벤더', bg: '#F5F3F9', soft: '#EEEAF5', tint: '#E8E2F1', card: '#FFFFFF', acc: '#6A4FA3' },
 };
 const FONTS = {
+  galmuri: { name: '갈무리', desc: '미니홈 도트 글씨', head: "'Galmuri11'," + PRET, w: 700, body: PRET, gf: null },
   serif: { name: '노토 세리프', desc: '차분한 명조', head: "'Noto Serif KR',serif", w: 600, body: PRET, gf: 'Noto+Serif+KR:wght@500;600;700' },
   batang: { name: '고운바탕', desc: '부드러운 명조', head: "'Gowun Batang',serif", w: 700, body: PRET, gf: 'Gowun+Batang:wght@400;700' },
   dodum: { name: '고운돋움', desc: '말랑하고 다정한', head: "'Gowun Dodum',sans-serif", w: 400, body: "'Gowun Dodum'," + PRET, gf: 'Gowun+Dodum' },
@@ -365,8 +450,8 @@ function loadFont(k) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f.gf}&display=swap`; document.head.appendChild(l);
 }
 function applyTheme() {
-  const b = BGS[S.theme.bg] || BGS.coral, f = FONTS[S.theme.font] || FONTS.pretendard, r = document.documentElement.style;
-  r.setProperty('--acc', b.acc || '#D4512E'); r.setProperty('--ink', b.ink || '#1E1C19');
+  const b = BGS[S.theme.bg] || BGS.mini, f = FONTS[S.theme.font] || FONTS.galmuri, r = document.documentElement.style;
+  r.setProperty('--acc', b.acc || '#3B74B5'); r.setProperty('--pink', b.pink || '#EC7FA2'); document.documentElement.dataset.bg = S.theme.bg; r.setProperty('--ink', b.ink || '#1E1C19');
   r.setProperty('--bg', b.bg); r.setProperty('--soft', b.soft); r.setProperty('--tint', b.tint); r.setProperty('--card', b.card);
   r.setProperty('--head', f.head); r.setProperty('--hw', f.w); r.setProperty('--body', f.body);
   loadFont(S.theme.font);
@@ -379,13 +464,13 @@ const defDeco = () => ({
   baby: { wall: 'peach_dot', floor: 'oak', rug: 'round_pink', L: 'garland', R: 'frame', items: [{ t: 'bear', x: 100, y: 100 }] },
   mom: { wall: 'cream', floor: 'oak', rug: 'beige', L: 'frame', R: 'garland', items: [{ t: 'plant', x: 104, y: 98 }] },
 });
-const blank = () => ({ v: 6, items: {}, custom: [], deco: defDeco(), profile: { nick: '', due: '', role: '엄마' }, photo: '', theme: { bg: 'coral', font: 'pretendard', tv: 2 }, diary: [], localPosts: [], localFam: [] });
+const blank = () => ({ v: 6, items: {}, custom: [], deco: defDeco(), profile: { nick: '', due: '', role: '엄마' }, photo: '', theme: { bg: 'mini', font: 'galmuri', tv: 3 }, diary: [], localPosts: [], localFam: [] });
 let storageOk = true;
 function load() {
   const b = blank();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); if (!s.theme || s.theme.tv !== 2) s.theme = { bg: 'coral', font: 'pretendard', tv: 2 }; return { ...b, ...s, profile: { ...b.profile, ...s.profile }, theme: { ...b.theme, ...s.theme }, deco: { baby: { ...b.deco.baby, ...(s.deco || {}).baby }, mom: { ...b.deco.mom, ...(s.deco || {}).mom } } }; }
+    if (raw) { const s = JSON.parse(raw); if (!s.theme || s.theme.tv !== 3) s.theme = { bg: 'mini', font: 'galmuri', tv: 3 }; return { ...b, ...s, profile: { ...b.profile, ...s.profile }, theme: { ...b.theme, ...s.theme }, deco: { baby: { ...b.deco.baby, ...(s.deco || {}).baby }, mom: { ...b.deco.mom, ...(s.deco || {}).mom } } }; }
     const old = localStorage.getItem(V5);
     if (old) {
       const o = JSON.parse(old);
@@ -423,6 +508,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = it => `assets/ic_${it.icon}.png`;
 const SV = {
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', diary: '<path d="M6 3.5h12v17H6z"/><path d="M9.5 8h5M9.5 11.5h5"/>', 
+  brush: '<path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M12 17.2s-3-1.9-3-3.9a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 2-3 3.9-3 3.9z"/>', down: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>', book: '<path d="M3.5 6c2.5-1.3 5.5-1.3 8.5.5 3-1.8 6-1.8 8.5-.5v12.5c-2.5-1.3-5.5-1.3-8.5.5-3-1.8-6-1.8-8.5-.5z"/><path d="M12 6.5V19"/>',
   back: '<path d="M14.5 5.5L8 12l6.5 6.5"/>', chev: '<path d="M9.5 6l6 6-6 6"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',
   share: '<path d="M12 4v11M8 7.5L12 4l4 3.5"/><path d="M6 12.5V19h12v-6.5"/>', plus: '<path d="M12 5.5v13M5.5 12h13"/>', pen: '<path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/>',
   cal: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', more: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
@@ -811,66 +898,76 @@ function avatarHTML(big) {
 }
 function renderHome() {
   const p = preg(), T = tasks().slice(0, 3), G = weekColumns(), L = babyLine(), c = count(allItems().filter(i => i.space === 'baby'));
-  const d = today(), posts = allPosts().filter(x => x.month === dueMonth()).slice(0, 2);
-  const soon = allItems().filter(i => inList(i) && !i.custom && (!isDone(i) || st(i.id).doneAt > Date.now() - 864e5)).sort((a, b) => (a.byWeek || 99) - (b.byWeek || 99) || b.rec - a.rec).slice(0, 8);
+  const d = today(), posts = allPosts().filter(x => x.month === dueMonth()).slice(0, 3);
+  const per = p ? periodOf(p.week) : 'late';
+  const soon = allItems().filter(i => inList(i) && !i.custom && itemPeriod(i) === per).sort((a, b) => isDone(a) - isDone(b) || (a.byWeek || 99) - (b.byWeek || 99)).slice(0, 3);
+  const say = S.profile.say ? { t: S.profile.say, b: '' } : L;
   $('view').innerHTML = `
   <header class="top">
-    <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:600">${esc(home())}</span><span style="font-size:14px;color:var(--sub)">${d.getMonth() + 1}월 ${d.getDate()}일</span></button>
-    <span></span>
+    <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:700">${esc(home())}</span></button>
+    <button class="ib" data-go="prep" aria-label="준비물">${svg('search')}</button>
   </header>
-  ${p ? `<div class="hhead rv"><div><p class="wk">${p.left >= 0 ? `${p.week}주 ${p.day}일` : `D+${-p.left}`}</p><h1 class="nmh">${esc(nick())}</h1></div>
-    <p class="dd">만나기까지<b><span data-count="${Math.max(0, p.left)}">${Math.max(0, p.left)}</span><small>일</small></b></p></div>
-  <div class="line rv" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></i><span class="dot" style="left:${Math.min(100, Math.max(0, (280 - p.left) / 280 * 100)).toFixed(1)}%"></span></div>`
-  : `<div class="hhead rv"><div><p class="wk">출산 예정일 입력 시 주수 표시</p><h1 class="nmh">출산 준비 시작</h1></div></div><a class="btn pri sm rv" href="#my" style="margin-top:14px">예정일 입력하기</a>`}
-  <div class="stage rv">
-    <div class="say"><img src="assets/baby_sit.png" alt="${esc(nick())}"><p><b>${esc(L.t)}</b> ${esc(L.b)}</p></div>
+  <div class="hname rv"><span class="hd"><small>${d.getMonth() + 1}월</small><b>${d.getDate()}</b></span><h1 class="nmh">${esc(nick())}</h1></div>
+  <div class="hroom rv">
     <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니룸. 물건을 누르면 정보 보기"></canvas>
-    <div class="roombar"><span>${esc(nick())} 방 <b>${c.done}</b> / ${c.total}</span><a class="pill" href="#room">방 꾸미기${svg('chev', 14)}</a></div>
-    <div class="bar" aria-hidden="true"><i style="width:${c.total ? (c.done / c.total * 100).toFixed(1) : 0}%"></i></div>
+    <p class="hsay"><b>${esc(say.t)}</b>${say.b ? ' ' + esc(say.b) : ''}</p>
+    <img class="hbaby" src="assets/baby_sit.png" alt="${esc(nick())}">
   </div>
-  <section class="card rv"><div class="ch"><h2>이번 주 할 일</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
+  <div class="hbelow rv">
+    <span class="rbtns"><a class="rb" href="#room" aria-label="방 꾸미기">${svg('brush', 21)}</a><button class="rb" data-saveroom aria-label="방 사진 저장">${svg('down', 21)}</button><button class="rb" data-say aria-label="한마디 바꾸기">${svg('pen', 20)}</button></span>
+    ${p ? `<span class="hdd"><small>${p.left >= 0 ? `${p.week}주 ${p.day}일` : '만난 지'}</small><span>${p.left >= 0 ? '만나기까지' : ''}<b data-count="${Math.abs(p.left)}">${Math.abs(p.left)}</b>일</span></span>` : `<a class="btn pri sm" href="#my">예정일 입력</a>`}
+  </div>
+  <section class="card rv"><div class="quick">${[['list', '준비물', '#prep'], ['brush', '방 꾸미기', '#room'], ['diary', '일기', '#record'], ['book', '가이드', '#guides']].map(([k, l, h]) => `<a href="${h}"><span>${svg(k, 23)}</span>${l}</a>`).join('')}</div>
+    <a class="qnote" href="#record">태어나기 전부터 ${esc(nick())}에게 일기 쓰기</a></section>
+  <section class="card rv"><div class="ch"><h2>${p && p.left >= 0 ? `${p.week}주 할 일` : '이번 주 할 일'}</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
   <div>${T.length ? T.map(taskRow).join('') : `<p class="empty">이번 주 할 일 모두 완료</p>`}</div></section>
-  ${soon.length ? `<section class="card rv flush"><div class="ch"><h2>지금 준비하면 좋은 것</h2><a class="more" href="#prep">준비물${svg('chev', 14)}</a></div>
-  <div class="tiles">${soon.map(it => `<div class="tile"><a href="#item-${esc(it.slug)}" style="background:${CAT_TINT[it.cat]}"><img src="${ic(it)}" alt=""></a><button class="chk sm" aria-pressed="${isDone(it)}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button><a class="tn" href="#item-${esc(it.slug)}">${esc(it.name)}</a><span class="ts">${it.byWeek ? it.byWeek + '주까지' : '선택'}</span></div>`).join('')}</div></section>` : ''}
+  ${soon.length ? `<section class="card rv"><a class="ch" href="#prep" style="text-decoration:none"><h2>${PERIOD_NAME[per]}에 준비하는 것</h2>${svg('chev', 18)}</a><div>${soon.map(it => checkRow(it, true)).join('')}</div></section>` : ''}
   <section class="card rv"><div class="ch"><h2>이번 주 가이드</h2><a class="more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
-  <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)}</span><span class="mt" style="margin-top:2px">${esc(G[0].cat)} · ${G[0].read}분</span></a>
-  <div style="margin-top:14px">${G.slice(1, 3).map(c => `<a class="art" href="#guide-${c.id}" style="text-decoration:none"><span class="tx"><span class="tt">${esc(c.title)}</span><span class="mt">${esc(c.cat)} · ${c.read}분</span></span>${coverHTML(c, 'th')}</a>`).join('')}</div></section>
-  <section class="card rv"><div class="ch"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2><a class="more" href="#community">전체 보기${svg('chev', 14)}</a></div>
-  <div>${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div></section>`;
-  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(420, $('view').clientWidth - 68)); hr.onclick = e => roomTap(hr, 'baby', e);
+  <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)} · ${G[0].read}분</span></a></section>
+  <section class="card rv"><div class="ch"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2></div>
+  <div>${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div>
+  <a class="btn wide ghost" href="#community">이야기 더 보기${svg('chev', 14)}</a></section>`;
+  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40)); hr.onclick = e => roomTap(hr, 'baby', e);
 }
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
   const it = t.it, on = t.kind === 'after' ? st(it.id).after : isDone(it);
-  return `<div class="row"><img class="pic" src="${ic(it)}" alt=""><a class="tx" href="#item-${esc(it.slug)}" style="text-decoration:none"><span class="nm">${esc(t.label)}</span><span class="sm">${esc(t.sub)}</span></a>
-  <button class="chk" aria-pressed="${on}" data-${t.kind === 'after' ? 'after' : 'tog'}="${esc(it.id)}" aria-label="${esc(t.label)} 완료">${CHK}</button></div>`;
+  return `<div class="crow"><button class="chk l" aria-pressed="${on}" data-${t.kind === 'after' ? 'after' : 'tog'}="${esc(it.id)}" aria-label="${esc(t.label)} 완료">${CHK}</button>
+  <div class="cx"><a class="cn" href="#item-${esc(it.slug)}">${esc(t.label)}${svg('chev', 15)}</a><p class="ct">${esc(t.sub)}${it.info && it.info.how ? ' · ' + esc(tipOf(it)) : ''}</p></div></div>`;
 }
 
 /* ================= 준비물 ================= */
+const PERIODS = [['late', '임신 후기'], ['birth', '출산 전후'], ['infant', '0-3개월']];
+const PERIOD_NAME = Object.fromEntries(PERIODS);
+const INFANT = new Set(['bouncer', 'play_mat', 'rattle', 'mobile', 'nail_clipper', 'nasal_aspirator', 'thermometer', 'bottle_warmer', 'carrier_wrap']);
+function itemPeriod(it) { if (it.cat === 'bag') return 'birth'; if (INFANT.has(it.id)) return 'infant'; return 'late'; }
+function periodOf(w) { return w >= 37 ? 'birth' : 'late'; }
+const isMom = it => it.cat === 'bag' || it.space === 'mom';
+function tipOf(it) { const h = it.info && it.info.how; if (!h) return it.why || ''; return String(h).split(/\s+·\s+|\.\s/)[0].replace(/\.$/, ''); }
+let prepPer = null, prepWho = 0;
+function checkRow(it, compact) {
+  const s = st(it.id), inl = inList(it);
+  return `<div class="crow${inl ? '' : ' muted'}">${inl ? `<button class="chk l" aria-pressed="${!!s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="chk l add" data-inc="${esc(it.id)}" aria-label="${esc(it.name)} 담기">${svg('plus', 14)}</button>`}
+  <div class="cx"><div class="cl"><a class="cn" href="#item-${esc(it.slug)}">${esc(it.name)}${svg('chev', 15)}</a><span class="sp"></span>${it.rec ? '<span class="must">필수</span>' : ''}${compact ? '' : `<span class="who">${isMom(it) ? '엄마' : '아기'}</span><button class="kb" data-itemmenu="${esc(it.id)}" aria-label="${esc(it.name)} 메뉴">${svg('more', 18)}</button>`}</div>
+  <p class="ct">${inl ? '' : s.decision === 'excluded' ? '제외한 품목 · ' : '담기 전 · '}${afterDue(it) ? `${AFTER[it.after][0]} 남음 · ` : ''}${esc(tipOf(it))}</p></div></div>`;
+}
 function renderPrep() {
-  const all = allItems(), inc = all.filter(inList), done = inc.filter(isDone).length, pct = inc.length ? done / inc.length : 0;
+  const all = allItems(), p = preg();
+  if (!prepPer) prepPer = p ? periodOf(p.week) : 'late';
   const q = prepQ.trim();
-  const pass = it => (!q || it.name.includes(q) || (it.why || '').includes(q)) && (prepTab === 0 || (prepTab === 1 ? inList(it) && !isDone(it) : isDone(it)));
-  const sections = CATS.map(([k, n]) => {
-    const list = all.filter(i => i.cat === k), rows = list.filter(i => inList(i) && pass(i)), extra = prepTab === 0 ? list.filter(i => !inList(i) && pass(i)) : [];
-    if (!rows.length && !extra.length) return '';
-    const cc = count(list);
-    return `<div class="cat"><h2>${esc(n)}</h2><span>${cc.done} / ${cc.total}</span></div>
-    <div class="sec">${rows.map(prepRow).join('')}${extra.map(prepRow).join('')}</div>`;
-  }).join('');
-  const cb = count(all.filter(i => i.space === 'baby'));
-  const note = cb.total && cb.done >= cb.total ? '방 완성' : cb.done * 2 >= cb.total && cb.done ? '절반 이상 완성' : cb.done ? '체크한 물건이 방에 놓이는 중' : '체크한 물건이 방에 놓임';
+  const inPer = it => it.custom ? prepPer === 'late' : itemPeriod(it) === prepPer;
+  const pool = all.filter(inPer), inc = pool.filter(inList), done = inc.filter(isDone).length, pct = inc.length ? Math.round(done / inc.length * 100) : 0;
+  const pass = it => (!q || it.name.includes(q) || (it.why || '').includes(q)) && (prepWho === 0 || (prepWho === 1 ? isMom(it) : prepWho === 2 ? !isMom(it) : inList(it) && !isDone(it)));
+  const list = (q ? all : pool).filter(pass).sort((a, b) => inList(b) - inList(a) || isDone(a) - isDone(b) || b.rec - a.rec || (a.byWeek || 99) - (b.byWeek || 99));
   $('view').innerHTML = `
-  <header class="top"><span></span><button class="ib" data-search aria-label="품목 검색" aria-expanded="${showSearch}">${svg('search')}</button></header>
-  <h1 class="big">준비물</h1>
-  <p class="meta">${inc.length}개 중 <b>${done}개</b> 준비</p>
-  <div class="line" aria-hidden="true"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>
-  <div class="minicard"><canvas id="prepRoom" class="roomcv" role="img" aria-label="${esc(nick())} 방 미리보기"></canvas><div class="mc-tx"><b>${esc(nick())} 방 ${cb.done} / ${cb.total}</b><span>${note}</span><a href="#room">방 보기${svg('chev', 14)}</a></div></div>
+  <header class="top"><h1 class="big" style="font-size:28px">준비물</h1><span style="display:flex"><button class="ib" data-search aria-label="품목 검색" aria-expanded="${showSearch}">${svg('search')}</button><button class="ib" data-additem aria-label="품목 추가">${svg('plus')}</button></span></header>
   ${showSearch ? `<label class="search">${svg('search', 18)}<span class="sr">품목 검색</span><input id="prepQ" value="${esc(prepQ)}" placeholder="품목 이름으로 찾기" autocomplete="off" enterkeyhint="search"></label>` : ''}
-  <div class="tabs" role="tablist" style="margin-top:18px">${['전체', '남은 것', '완료'].map((l, i) => `<button role="tab" aria-selected="${prepTab === i}" data-ptab="${i}">${l}</button>`).join('')}</div>
-  ${sections || `<p class="empty">${q ? '검색 결과 없음' : prepTab === 2 ? '완료한 품목 없음' : '남은 품목 없음'}</p>`}
-  <button class="btn line wide" style="margin-top:18px" data-additem>${svg('plus', 18)}품목 추가</button>`;
-  const pr = $('prepRoom'); if (pr) { paintRoom(pr, 'baby', 132); pr.onclick = e => roomTap(pr, 'baby', e); }
+  <div class="ptabs" role="tablist">${PERIODS.map(([k, n]) => `<button role="tab" aria-selected="${prepPer === k}" data-per="${k}">${n}</button>`).join('')}</div>
+  <div class="who4">${['전체', '엄마', '아기', '남은 것만'].map((l, i) => `<button aria-pressed="${prepWho === i}" data-who="${i}">${l}</button>`).join('')}</div>
+  <div class="pcard rv"><img src="assets/baby_wave.png" alt=""><div><p class="pt"><b>${PERIOD_NAME[prepPer]} 준비</b><span>${pct}%</span></p><div class="bar"><i style="width:${pct}%"></i></div>
+    <a class="pa" href="#room">${done} / ${inc.length} · 체크한 물건은 ${esc(nick())} 방에${svg('chev', 13)}</a></div></div>
+  <div class="note rv">${list.length ? list.map(it => checkRow(it)).join('') : `<p class="empty">${q ? '검색 결과 없음' : '남은 품목 없음'}</p>`}</div>
+  <button class="btn line wide" style="margin-top:14px" data-additem>${svg('plus', 18)}직접 추가</button>`;
   const qi = $('prepQ');
   if (qi) { qi.oninput = e => { prepQ = e.target.value; const pos = e.target.selectionStart; renderPrep(); const n = $('prepQ'); n.focus(); n.setSelectionRange(pos, pos); }; }
 }
@@ -965,9 +1062,10 @@ function roomTap(cv, v, e) {
 function openRoomItem(it) {
   const s = st(it.id);
   openSheet(`<div style="display:flex;align-items:center;gap:14px;margin-top:6px"><img class="pic" src="${ic(it)}" alt="" style="width:56px;height:56px"><div style="flex:1;min-width:0"><h3 id="sheetTitle" style="margin:0">${esc(it.name)}</h3>
-    <p class="meta" style="margin-top:2px;font-size:14px">${s.done ? (afterDue(it) ? `준비 완료 · ${AFTER[it.after][0]} 남음` : '준비 완료') : '준비 전'} · ${esc(PLACE_LOC[it.place] || '')}</p></div></div>
-    ${it.after && s.done ? `<div class="row" style="margin-top:10px"><span class="tx"><span class="nm">${AFTER[it.after][0]}</span><span class="sm">첫 사용 전</span></span><button class="chk" aria-pressed="${!!s.after}" data-after="${esc(it.id)}" data-reopen="${esc(it.id)}" aria-label="${AFTER[it.after][0]} 완료">${CHK}</button></div>` : ''}
-    <div class="acts"><button class="btn" data-unroom="${esc(it.id)}">방에서 빼기</button><a class="btn pri" href="#item-${esc(it.slug)}">품목 정보</a></div>`);
+    <p class="meta" style="margin-top:2px;font-size:14px">${isDone(it) ? (afterDue(it) ? `준비 완료 · ${AFTER[it.after][0]} 남음` : '준비 완료') : '준비 전'} · ${esc(PLACE_LOC[it.place] || '')}</p></div></div>
+    ${it.after && isDone(it) ? `<div class="row" style="margin-top:10px"><span class="tx"><span class="nm">${AFTER[it.after][0]}</span><span class="sm">첫 사용 전</span></span><button class="chk" aria-pressed="${!!s.after}" data-after="${esc(it.id)}" data-reopen="${esc(it.id)}" aria-label="${AFTER[it.after][0]} 완료">${CHK}</button></div>` : ''}
+    ${isDone(it) ? '' : `<p class="para" style="margin-top:12px;font-size:15px">아직 준비 전이라 자리만 표시 중 · 준비하면 이 자리에 놓임</p>`}
+    <div class="acts">${isDone(it) ? `<button class="btn" data-unroom="${esc(it.id)}">방에서 빼기</button>` : `<button class="btn" data-place="${esc(it.id)}">준비 완료 · 방에 놓기</button>`}<a class="btn pri" href="#item-${esc(it.slug)}">품목 정보</a></div>`);
 }
 function swatch(kind, k, label, style, on, inner = '') {
   return `<button class="sw" data-sw="${kind}" data-k="${k}" aria-pressed="${on}"><span style="${style}">${inner}</span>${esc(label)}</button>`;
@@ -1204,7 +1302,7 @@ document.addEventListener('click', async e => {
   const d = b.dataset;
   if (d.go) { go(d.go); return; }
   if ('close' in d) { closeSheet(); return; }
-  if (d.place) { const it = byId(d.place); setItem(it.id, { decision: 'include', done: true }); POP = it.id; render(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
+  if (d.place) { const it = byId(d.place); setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
   if (d.tog) { const it = byId(d.tog), on = !isDone(it); setItem(it.id, { done: on }); if (on) POP = it.id; if (on) { const inRoom = (it.space === 'baby' || it.space === 'mom') && route !== 'room'; toast(it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`, inRoom ? { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' } : null); } render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
   if (d.after) { const it = byId(d.after); setItem(it.id, { after: !st(it.id).after }); render(); if (d.reopen) openRoomItem(it); return; }
   if (d.unroom) { const it = byId(d.unroom); setItem(it.id, { done: false, after: false }); closeSheet(); render(); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); return; }
@@ -1216,6 +1314,11 @@ document.addEventListener('click', async e => {
   if (WEB && await webClick(d)) return;
   if ('share' in d) { const url = location.href; try { if (navigator.share) { await navigator.share({ title: document.title, url }); return; } await navigator.clipboard.writeText(url); toast('링크 복사 완료'); } catch (err) { } return; }
   if (d.ptab) { prepTab = +d.ptab; renderPrep(); return; }
+  if (d.per) { prepPer = d.per; ENTER = true; renderPrep(); return; }
+  if (d.who) { prepWho = +d.who; renderPrep(); return; }
+  if ('saveroom' in d) { offer(`${nick()}-방.png`, roomShot('baby'), true); return; }
+  if ('say' in d) { openSheet(`<h3 id="sheetTitle">${esc(nick())}의 한마디</h3><label class="field"><span>비워 두면 주수에 맞는 말이 나옴</span><input class="inp" id="sayIn" maxlength="40" value="${esc(S.profile.say || '')}" placeholder="${esc(babyLine().t)}"></label><div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-saysave>저장</button></div>`); return; }
+  if ('saysave' in d) { S.profile.say = $('sayIn').value.trim(); persist(); closeSheet(); render(); toast(S.profile.say ? '한마디 변경 완료' : '기본 한마디로 변경'); return; }
   if ('search' in d) { showSearch = !showSearch; if (!showSearch) prepQ = ''; renderPrep(); if (showSearch) $('prepQ').focus(); return; }
   if ('additem' in d) {
     openSheet(`<h3 id="sheetTitle">품목 추가</h3><label class="field"><span>이름</span><input class="inp" id="aName" maxlength="20" placeholder="예: 손수건" autocomplete="off"></label>
@@ -1327,7 +1430,7 @@ function adoptMain(d) {
   const b = blank();
   S.items = d.items || {}; S.custom = Array.isArray(d.custom) ? d.custom : [];
   S.deco = { baby: { ...b.deco.baby, ...(d.deco || {}).baby }, mom: { ...b.deco.mom, ...(d.deco || {}).mom } };
-  S.profile = { ...b.profile, ...d.profile }; S.theme = d.theme && d.theme.tv === 2 ? { ...b.theme, ...d.theme } : b.theme;
+  S.profile = { ...b.profile, ...d.profile }; S.theme = d.theme && d.theme.tv === 3 ? { ...b.theme, ...d.theme } : b.theme;
   if (d.photo || !isData(S.photo)) S.photo = d.photo || '';
   S.up = d.up || 0; SYNC.last = JSON.stringify(mainPayload());
   saveLocal(); applyTheme();
