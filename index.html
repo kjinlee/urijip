@@ -627,7 +627,7 @@ function visible(show) {
   if (show.always) return true;
   if (FULL) { if ('packed' in show) return show.packed === true; if (show.item) return 'done' in show ? show.done : true; if ('stored' in show) return show.stored; if ('unwashed' in show) return show.unwashed === 0; return true; }
   if ('packed' in show && show.packed !== packed()) return false;
-  if (show.item) { const it = byId(show.item); if (!it || !inList(it)) return false; return !('done' in show) || isDone(it) === show.done; }
+  if (show.item) { const it = byId(show.item); if (!it) return false; if (show.done === false) return !isDone(it) && st(it.id).decision !== 'excluded'; if (!inList(it)) return false; return !('done' in show) || isDone(it) === show.done; }
   if (show.group) { const l = contItems(show.group); if ('stored' in show) return l.some(stored) === show.stored; if ('unwashed' in show) return Math.min(3, l.filter(i => i.after === 'wash' && afterDue(i)).length) === show.unwashed; }
   return 'packed' in show;
 }
@@ -899,7 +899,7 @@ function productsHTML(it) {
 }
 
 /* ================= router ================= */
-let route = 'home', param = null, prepTab = 0, prepQ = '', showSearch = false, roomV = 'baby', decoTab = 'wall', recTab = 0, comTab = 0;
+let route = 'home', param = null, prepTab = 0, prepQ = '', showSearch = false, roomV = 'baby', decoTab = 'furn', recTab = 0, comTab = 0;
 const TABS = ['home', 'prep', 'record', 'community', 'my'];
 function parseHash() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -1063,11 +1063,13 @@ const FLOORS = { oak: ['원목', '#E6D0A8'], walnut: ['월넛', '#B88C60'], tile
 const RUGS = { none: ['없음', null], beige: ['베이지', '#E9DCC5'], round_pink: ['핑크 원형', '#F2CFCB'], stripe: ['줄무늬', '#DCE3EE'] };
 const WDS = { none: '없음', frame: '액자', garland: '가랜드', clock: '시계', shelf: '선반' };
 const DECO_SPOTS = [[100, 100], [18, 96], [100, 18], [60, 100], [100, 60], [30, 70]];
+function roomFurn(v) { const ids = []; for (const d of M.rooms[v].draw) if (d.show.item && d.show.done === true && d.hit && d.hit.item && !ids.includes(d.show.item)) ids.push(d.show.item); return ids.map(byId).filter(Boolean); }
 function renderRoom() {
   const v = roomV, D = S.deco[v], c = count(allItems().filter(i => i.space === v));
   const newest = allItems().filter(i => i.space === v && isDone(i)).sort((a, b) => (st(b.id).doneAt || 0) - (st(a.id).doneAt || 0)).slice(0, 4);
-  const T = { wall: '벽지', floor: '바닥', rug: '러그', wd: '벽 장식', deco: '소품' };
+  const T = { furn: '가구', wall: '벽지', floor: '바닥', rug: '러그', wd: '벽 장식', deco: '소품' };
   let opts = '';
+  if (decoTab === 'furn') opts = roomFurn(v).map(it => swatch('furn', it.id, it.name, 'background:var(--soft)', isDone(it), `<img src="${ic(it)}" alt="">`)).join('') || '<p class="empty">놓을 수 있는 가구 없음</p>';
   if (decoTab === 'wall') opts = Object.entries(WALLS).map(([k, [n, col]]) => swatch('wall', k, n, `background:${col}`, D.wall === k)).join('');
   if (decoTab === 'floor') opts = Object.entries(FLOORS).map(([k, [n, col]]) => swatch('floor', k, n, `background:${col}`, D.floor === k)).join('');
   if (decoTab === 'rug') opts = Object.entries(RUGS).map(([k, [n, col]]) => swatch('rug', k, n, col ? `background:${col}` : 'background:var(--card)', D.rug === k, col ? '' : svg('x', 18))).join('');
@@ -1077,7 +1079,7 @@ function renderRoom() {
   <header class="top back"><a class="ib" href="#home" aria-label="뒤로">${svg('back')}</a><span style="font-size:17px;font-weight:600">미니룸</span><button class="ib" data-snap aria-label="방 사진 저장">${svg('share', 20)}</button></header>
   <div class="tabs" role="tablist">${[['baby', `${nick()} 방`], ['mom', `${role() === '아빠' ? '엄마' : role()} 방`]].map(([k, l]) => `<button role="tab" aria-selected="${v === k}" data-room="${k}">${esc(l)}</button>`).join('')}</div>
   <div style="margin-top:22px"><canvas class="roomcv" id="bigRoom" role="img" aria-label="${v === 'baby' ? esc(nick()) + ' 방' : '엄마 방'}. 가구를 누르면 품목 정보로 이동"></canvas></div>
-  <p class="rhint">+ 자리를 누르면 물건 놓기 · 소품은 끌어서 옮기기 · 바닥을 누르면 이동</p>
+  <p class="rhint">+ 자리나 가구 탭에서 놓기 · 소품은 끌어서 옮기기</p>
   <div class="roombar" style="margin-top:10px"><span><b style="font:var(--hw) 22px/1 var(--head)">${c.done}</b> / ${c.total}</span><a class="go" href="#prep" style="text-decoration:none">추가${svg('chev', 15)}</a></div>
   ${newest.length ? `<div class="h2"><h2>새로 들어온 것</h2></div><div class="newin">${newest.map(i => `<div><img src="${ic(i)}" alt="">${esc(i.name)}</div>`).join('')}</div>` : ''}
   <div class="decosheet">
@@ -1464,6 +1466,7 @@ document.addEventListener('click', async e => {
   if (d.dtab) { decoTab = d.dtab; renderRoom(); return; }
   if (d.sw) {
     const D = S.deco[roomV], k = d.k;
+    if (d.sw === 'furn') { const it = byId(k); if (isDone(it)) { setItem(it.id, { done: false, after: false }); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); } else { setItem(it.id, { decision: 'include', done: true }); SPARK = it.id; toast(`${it.name} 방에 놓음 · 준비 완료로 변경`); } renderRoom(); return; }
     if (d.sw === 'wall' || d.sw === 'floor' || d.sw === 'rug') D[d.sw] = k;
     else if (d.sw === 'wdL') D.L = k; else if (d.sw === 'wdR') D.R = k;
     else if (d.sw === 'deco') { const i = D.items.findIndex(x => x.t === k); if (i >= 0) D.items.splice(i, 1); else { if (D.items.length >= 6) { toast('소품은 최대 6개'); return; } const used = D.items.map(x => x.x + ',' + x.y), spot = DECO_SPOTS.find(p => !used.includes(p.join(','))) || DECO_SPOTS[0]; D.items.push({ t: k, x: spot[0], y: spot[1] }); } }
