@@ -386,6 +386,42 @@ h1.big{letter-spacing:0}
 .enter .pcard .bar i{animation:grow .9s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
 .ptabs button{transition:background .2s,color .2s}
 }
+
+/* ===== v9: 미니룸 놀이 · 포커스 정리 ===== */
+:focus:not(:focus-visible){outline:none}
+dialog.sheet:focus,#view:focus{outline:none}
+:focus-visible{outline-color:var(--acc)}
+.rwrap{position:relative;margin:0 auto;width:100%}
+.rwrap .roomcv{margin:0}
+.roomcv.dragging{cursor:grabbing}
+.rov{position:absolute;inset:0;pointer-events:none}
+.rov>*{position:absolute;pointer-events:auto}
+.hs{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1.5px solid var(--acc);box-shadow:0 2px 0 rgba(59,116,181,.2)}
+.hs::before{content:"";position:absolute;inset:-7px}
+.hs.task{width:auto;height:24px;margin:-30px 0 0 0;transform:translateX(-50%);padding:0 9px;border-radius:12px;font-size:11.5px;font-weight:700;background:var(--pink);border-color:var(--pink);color:#FFFFFF}
+.kbaby{width:48px;height:52px;margin:-46px 0 0 -24px;padding:0;background:none;border:0}
+.kbaby img{height:46px;margin:0 auto;image-rendering:pixelated}
+.kbaby i{position:absolute;top:-14px;right:-6px;padding:0 6px;border-radius:9px;background:var(--acc);color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:18px}
+.ksay{margin:0;padding:8px 11px;border:1.5px solid var(--acc);border-radius:14px;background:var(--card);font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 3px 0 rgba(59,116,181,.12);pointer-events:none!important}
+.ksay b{color:var(--acc);font-weight:700}
+.ksay::after{content:"";position:absolute;left:var(--tail);bottom:-7px;width:10px;height:10px;margin-left:-5px;background:var(--card);border-right:1.5px solid var(--acc);border-bottom:1.5px solid var(--acc);transform:rotate(45deg)}
+.csay{margin:0;transform:translateX(-50%);padding:6px 10px;border-radius:12px;background:var(--ink);color:#FFFFFF;font-size:12.5px;font-weight:600;white-space:nowrap;pointer-events:none!important}
+.spark{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none!important}
+.rhint{margin:10px 0 0;font-size:12.5px;color:var(--sub);text-align:center}
+.hroom{padding-top:6px}
+@media (prefers-reduced-motion:no-preference){
+.hs:not(.task){animation:hsp 1.8s ease-in-out infinite}
+@keyframes hsp{0%,100%{box-shadow:0 0 0 0 rgba(59,116,181,.35)}50%{box-shadow:0 0 0 7px rgba(59,116,181,0)}}
+.hs.task{animation:bobx 2.2s ease-in-out infinite}
+@keyframes bobx{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-3px)}}
+.kbaby img{animation:bob 3.2s ease-in-out infinite}
+.kbaby i{animation:pin .4s cubic-bezier(.2,1.3,.4,1) both}
+.ksay{animation:pin .35s cubic-bezier(.2,1.3,.4,1) both;transform-origin:60% 100%}
+.enter .ksay{animation:pin .5s .45s cubic-bezier(.2,1.3,.4,1) both;transform-origin:30% 100%}
+.csay{animation:pin .3s cubic-bezier(.2,1.3,.4,1) both}
+.spark{animation:spark .9s ease-out forwards;box-shadow:0 -18px 0 -2px var(--pink),16px -8px 0 -2px var(--acc),16px 10px 0 -2px #F5C84B,0 18px 0 -2px var(--pink),-16px 10px 0 -2px var(--acc),-16px -8px 0 -2px #F5C84B}
+@keyframes spark{0%{opacity:1;transform:scale(.3)}70%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+}
 </style>
 </head>
 <body>
@@ -400,7 +436,7 @@ h1.big{letter-spacing:0}
 <a href="#my" data-tab="my"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6"/></svg>마이<i></i></a>
 </div></nav>
 <div id="actbar" class="actbar" hidden><div id="actin"></div></div>
-<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="grip" aria-hidden="true"></div><div id="sheetBody"></div></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle" tabindex="-1"><div class="grip" aria-hidden="true"></div><div id="sheetBody"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="fileIn" accept="image/*" hidden>
 <script src="vendor/supabase-2.120.0.js"></script>
@@ -612,7 +648,7 @@ function drawables(v) {
   const R = M.rooms[v], D = S.deco[v], out = [];
   for (const d of R.draw) if (visible(d.show)) out.push({ depth: d.depth, kind: 'layer', d });
   (D.items || []).forEach((it, i) => { if (M.deco[it.t]) out.push({ depth: it.x + it.y, kind: 'deco', it }); });
-  const hm = R.home; out.push({ depth: hm[0] + hm[1] + .5, kind: 'char', p: hm });
+  const c = CH[v] || { x: R.home[0], y: R.home[1], step: 0 }; out.push({ depth: c.x + c.y + .5, kind: 'char', p: [c.x, c.y], bob: c.moving && (c.step >> 1) % 2 ? 1 : 0 });
   return out.sort((a, b) => a.depth - b.depth);
 }
 const BOX = {};
@@ -631,10 +667,10 @@ function paintRoom(cv, v, cssW, fit) {
   const dpr = Math.min(3, window.devicePixelRatio || 1), [RW, RH] = M.rooms[v].size;
   const [bx0, by0, bx1, by1] = gfxReady ? roomBox(v) : [0, 0, RW, RH], BW = bx1 - bx0, BH = by1 - by0;
   const s = Math.max(1, (fit ? Math.floor : Math.ceil)(cssW / BW * dpr)) / dpr;
-  cv.width = Math.round(BW * s * dpr); cv.height = Math.round(BH * s * dpr);
+  const W = Math.round(BW * s * dpr), H = Math.round(BH * s * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } else cv.getContext('2d').clearRect(0, 0, W, H);
   cv.style.width = '100%'; cv.style.height = 'auto'; cv.style.maxWidth = cv.width / dpr + 'px'; cv.dataset.bw = BW;
   cv.dataset.s = s; cv.dataset.ox = bx0; cv.dataset.oy = by0;
-  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, -bx0 * s * dpr, -by0 * s * dpr); g.imageSmoothingEnabled = false;
+  const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(dpr, 0, 0, dpr, -bx0 * s * dpr, -by0 * s * dpr); g.imageSmoothingEnabled = false;
   if (!gfxReady) return;
   const R = M.rooms[v], D = S.deco[v];
   const full = src => { const im = IMG[src]; if (im) g.drawImage(im, 0, 0, im.width * s, im.height * s); };
@@ -644,7 +680,7 @@ function paintRoom(cv, v, cssW, fit) {
   for (const e of drawables(v)) {
     if (e.kind === 'layer') full(e.d.src);
     else if (e.kind === 'deco') { const sp = M.deco[e.it.t], [sx, sy] = PJ(e.it.x, e.it.y), im = IMG[sp.src]; if (im) g.drawImage(im, (Math.round(sx) - sp.anchor[0]) * s, (Math.round(sy) - sp.anchor[1]) * s, sp.size[0] * s, sp.size[1] * s); }
-    else { const c = avatarCanvas(), [sx, sy] = PJ(...e.p); g.drawImage(c, (Math.round(sx) - AV.ax) * s, (Math.round(sy) - AV.ay) * s, c.width * s, c.height * s); }
+    else { const c = avatarCanvas(), [sx, sy] = PJ(...e.p); g.drawImage(c, (Math.round(sx) - AV.ax) * s, (Math.round(sy) - AV.ay - (e.bob || 0)) * s, c.width * s, c.height * s); }
   }
 }
 function roomHit(cv, v, ev) {
@@ -874,7 +910,7 @@ function parseHash() {
   else { route = TABS.includes(h) ? h : 'home'; param = null; }
 }
 let ENTER = true, POP = null;
-window.addEventListener('hashchange', () => { closeSheet(); parseHash(); ENTER = true; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { closeSheet(); parseHash(); ENTER = true; if (route === 'home') SAYOPEN = true; render(); window.scrollTo(0, 0); });
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function render() {
@@ -901,7 +937,6 @@ function renderHome() {
   const d = today(), posts = allPosts().filter(x => x.month === dueMonth()).slice(0, 3);
   const per = p ? periodOf(p.week) : 'late';
   const soon = allItems().filter(i => inList(i) && !i.custom && itemPeriod(i) === per).sort((a, b) => isDone(a) - isDone(b) || (a.byWeek || 99) - (b.byWeek || 99)).slice(0, 3);
-  const say = S.profile.say ? { t: S.profile.say, b: '' } : L;
   $('view').innerHTML = `
   <header class="top">
     <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:700">${esc(home())}</span></button>
@@ -909,9 +944,7 @@ function renderHome() {
   </header>
   <div class="hname rv"><span class="hd"><small>${d.getMonth() + 1}월</small><b>${d.getDate()}</b></span><h1 class="nmh">${esc(nick())}</h1></div>
   <div class="hroom rv">
-    <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니룸. 물건을 누르면 정보 보기"></canvas>
-    <p class="hsay"><b>${esc(say.t)}</b>${say.b ? ' ' + esc(say.b) : ''}</p>
-    <img class="hbaby" src="assets/baby_sit.png" alt="${esc(nick())}">
+    <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니룸. + 자리를 누르면 물건 놓기, 바닥을 누르면 이동"></canvas>
   </div>
   <div class="hbelow rv">
     <span class="rbtns"><a class="rb" href="#room" aria-label="방 꾸미기">${svg('brush', 21)}</a><button class="rb" data-saveroom aria-label="방 사진 저장">${svg('down', 21)}</button><button class="rb" data-say aria-label="한마디 바꾸기">${svg('pen', 20)}</button></span>
@@ -927,7 +960,8 @@ function renderHome() {
   <section class="card rv"><div class="ch"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2></div>
   <div>${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div>
   <a class="btn wide ghost" href="#community">이야기 더 보기${svg('chev', 14)}</a></section>`;
-  const hr = $('homeRoom'); paintRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40)); hr.onclick = e => roomTap(hr, 'baby', e);
+  const hr = $('homeRoom'), first = !HOMEL || !HOMEL.cv.isConnected && V0; HOMEL = liveRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40), { baby: true, sayOpen: SAYOPEN }); SPARK = null;
+  if (SAYOPEN) { clearTimeout(SAYT); SAYT = setTimeout(() => { SAYOPEN = false; if (HOMEL && HOMEL.cv.isConnected) { HOMEL.sayOpen = false; overlays(HOMEL); } }, 6000); }
 }
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
@@ -1043,7 +1077,8 @@ function renderRoom() {
   <header class="top back"><a class="ib" href="#home" aria-label="뒤로">${svg('back')}</a><span style="font-size:17px;font-weight:600">미니룸</span><button class="ib" data-snap aria-label="방 사진 저장">${svg('share', 20)}</button></header>
   <div class="tabs" role="tablist">${[['baby', `${nick()} 방`], ['mom', `${role() === '아빠' ? '엄마' : role()} 방`]].map(([k, l]) => `<button role="tab" aria-selected="${v === k}" data-room="${k}">${esc(l)}</button>`).join('')}</div>
   <div style="margin-top:22px"><canvas class="roomcv" id="bigRoom" role="img" aria-label="${v === 'baby' ? esc(nick()) + ' 방' : '엄마 방'}. 가구를 누르면 품목 정보로 이동"></canvas></div>
-  <div class="roombar" style="margin-top:14px"><span><b style="font:var(--hw) 22px/1 var(--head)">${c.done}</b> / ${c.total}</span><a class="go" href="#prep" style="text-decoration:none">추가${svg('chev', 15)}</a></div>
+  <p class="rhint">+ 자리를 누르면 물건 놓기 · 소품은 끌어서 옮기기 · 바닥을 누르면 이동</p>
+  <div class="roombar" style="margin-top:10px"><span><b style="font:var(--hw) 22px/1 var(--head)">${c.done}</b> / ${c.total}</span><a class="go" href="#prep" style="text-decoration:none">추가${svg('chev', 15)}</a></div>
   ${newest.length ? `<div class="h2"><h2>새로 들어온 것</h2></div><div class="newin">${newest.map(i => `<div><img src="${ic(i)}" alt="">${esc(i.name)}</div>`).join('')}</div>` : ''}
   <div class="decosheet">
     <h2 style="margin:0;font:var(--hw) 19px/1.3 var(--head)">꾸미기</h2>
@@ -1051,9 +1086,102 @@ function renderRoom() {
     <div class="swatches" style="padding:18px 0 6px">${opts}</div>
   </div>`;
   const cv = $('bigRoom');
-  paintRoom(cv, v, Math.min(440, $('view').clientWidth - 40));
-  cv.onclick = e => roomTap(cv, v, e);
+  liveRoom(cv, v, Math.min(440, $('view').clientWidth - 40), { edit: true }); SPARK = null;
 }
+
+/* ================= 미니룸 놀이: 캐릭터 산책 · 빈 자리 표시 · 소품 끌기 ================= */
+const WALK = { baby: [[60, 62], [66, 76], [52, 58], [74, 60], [60, 86], [76, 92], [48, 86]], mom: [[60, 62], [66, 76], [52, 58], [74, 64], [60, 86], [72, 90]] };
+const CH = { baby: { x: 60, y: 62, tx: 60, ty: 62, wait: 12, step: 0 }, mom: { x: 60, y: 62, tx: 60, ty: 62, wait: 12, step: 0 } };
+const FLOOR = [28, 104];
+let LIVE = [], liveRAF = 0, liveLast = 0, SPARK = null, HOMEL = null, SAYOPEN = true, SAYT = 0; const V0 = true;
+const clampF = n => Math.max(FLOOR[0], Math.min(FLOOR[1], n));
+const unPJ = (sx, sy) => { const X = sx - 122, Y = sy - 64; return [(X + 2 * Y) / 2, (2 * Y - X) / 2]; };
+function liveRoom(cv, v, w, opts = {}) {
+  paintRoom(cv, v, w);
+  let wrap = cv.parentElement;
+  if (!wrap.classList.contains('rwrap')) { wrap = document.createElement('div'); wrap.className = 'rwrap'; cv.replaceWith(wrap); wrap.appendChild(cv); }
+  wrap.style.maxWidth = cv.style.maxWidth;
+  let ov = wrap.querySelector('.rov'); if (!ov) { ov = document.createElement('div'); ov.className = 'rov'; wrap.appendChild(ov); }
+  const L = { cv, v, w, wrap, ov, ...opts };
+  LIVE = LIVE.filter(x => x.cv.isConnected && x.cv !== cv); LIVE.push(L);
+  bindRoom(L); overlays(L);
+  if (!liveRAF) liveRAF = requestAnimationFrame(liveLoop);
+  return L;
+}
+function toCss(L, wx, wy) { const k = L.cv.clientWidth / (+L.cv.dataset.bw || 1); return [(wx - (+L.cv.dataset.ox || 0)) * k, (wy - (+L.cv.dataset.oy || 0)) * k]; }
+function toWorld(L, e) { const r = L.cv.getBoundingClientRect(), k = r.width / (+L.cv.dataset.bw || 1); return [(e.clientX - r.left) / k + (+L.cv.dataset.ox || 0), (e.clientY - r.top) / k + (+L.cv.dataset.oy || 0)]; }
+function overlays(L) {
+  const { v, ov } = L, out = [];
+  for (const e of drawables(v)) {
+    if (e.kind !== 'layer' || !e.d.hit) continue;
+    const bb = e.d.bbox, cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2;
+    if (e.d.show.item && e.d.show.done === false) { const it = byId(e.d.show.item); if (!it) continue; const [x, y] = toCss(L, cx, cy); out.push(`<button class="hs" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-spot="${esc(it.id)}" aria-label="${esc(it.name)} 자리 · 준비하면 놓임">${svg('plus', 14)}</button>`); }
+    else if (e.d.hit.group === 'wash') { const [x, y] = toCss(L, cx, bb[1]); out.push(`<button class="hs task" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-cont="wardrobe">빨래</button>`); }
+    else if (e.d.show.item && e.d.show.done) { const it = byId(e.d.show.item); if (it && afterDue(it)) { const [x, y] = toCss(L, cx, bb[1]); out.push(`<button class="hs task" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-spot="${esc(it.id)}">${AFTER[it.after][0]}</button>`); }
+      if (it && SPARK === it.id) { const [x, y] = toCss(L, cx, cy); out.push(`<span class="spark" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></span>`); } }
+  }
+  if (L.baby) {
+    const [bx, by] = toCss(L, ...PJ(80, 104)), W = L.cv.clientWidth, say = S.profile.say ? { t: S.profile.say, b: '' } : babyLine();
+    out.push(`<button class="kbaby" data-baby style="left:${bx.toFixed(1)}px;top:${by.toFixed(1)}px" aria-label="${esc(nick())} 한마디 ${L.sayOpen ? '닫기' : '보기'}"><img src="assets/baby_sit.png" alt="">${L.sayOpen ? '' : '<i>…</i>'}</button>`);
+    if (L.sayOpen) {
+    const bw = Math.min(210, W * .56), left = Math.max(0, Math.min(W - bw, bx - bw * .6));
+    out.push(`<p class="ksay" style="left:${left.toFixed(1)}px;bottom:calc(100% - ${(by - 52).toFixed(1)}px);width:${bw.toFixed(0)}px;--tail:${(bx - left).toFixed(1)}px"><b>${esc(say.t)}</b>${say.b ? ' ' + esc(say.b) : ''}</p>`);
+  } }
+  if (L.csay) { const c = CH[v], [x, y] = toCss(L, ...PJ(c.x, c.y)); out.push(`<p class="csay" style="left:${x.toFixed(1)}px;top:${(y - 46).toFixed(1)}px">${esc(L.csay)}</p>`); }
+  ov.innerHTML = out.join('');
+}
+function stepChar(v) {
+  const c = CH[v]; if (RM) return false;
+  if (c.wait > 0) { c.wait--; if (c.moving) { c.moving = false; return true; } return false; }
+  const dx = c.tx - c.x, dy = c.ty - c.y, dist = Math.hypot(dx, dy);
+  if (dist < 0.9) { c.x = c.tx; c.y = c.ty; const opts = WALK[v].filter(p => Math.hypot(p[0] - c.x, p[1] - c.y) > 6), P = opts[Math.floor(Math.random() * opts.length)] || WALK[v][0]; c.tx = P[0]; c.ty = P[1]; c.wait = 30 + (Math.random() * 60 | 0); c.moving = false; return true; }
+  const sp = 1.1; c.x += dx / dist * sp; c.y += dy / dist * sp; c.step++; c.moving = true; return true;
+}
+function liveLoop(t) {
+  liveRAF = requestAnimationFrame(liveLoop);
+  if (t - liveLast < 85) return; liveLast = t;
+  LIVE = LIVE.filter(L => L.cv.isConnected);
+  if (!LIVE.length) { cancelAnimationFrame(liveRAF); liveRAF = 0; return; }
+  if (document.hidden || !gfxReady) return;
+  const moved = {};
+  for (const v of ['baby', 'mom']) if (LIVE.some(L => L.v === v)) moved[v] = stepChar(v);
+  for (const L of LIVE) {
+    if (L.csayT && t > L.csayT) { L.csay = null; L.csayT = 0; overlays(L); }
+    if (moved[L.v] && !L.drag) { paintRoom(L.cv, L.v, L.w); if (L.csay) overlays(L); }
+  }
+}
+function decoAt(v, wx, wy) {
+  const D = S.deco[v], list = D.items || [];
+  for (let i = list.length - 1; i >= 0; i--) { const it = list[i], sp = M.deco[it.t]; if (!sp) continue; const [sx, sy] = PJ(it.x, it.y), x0 = Math.round(sx) - sp.anchor[0], y0 = Math.round(sy) - sp.anchor[1]; if (wx >= x0 && wx <= x0 + sp.size[0] && wy >= y0 && wy <= y0 + sp.size[1]) return i; }
+  return -1;
+}
+function charAt(v, wx, wy) { const c = CH[v], [sx, sy] = PJ(c.x, c.y); return Math.abs(wx - sx) < 8 && wy < sy + 3 && wy > sy - 24; }
+function bindRoom(L) {
+  const { cv, v } = L; cv.onclick = null; cv.style.touchAction = L.edit ? 'none' : 'manipulation';
+  let down = null;
+  cv.onpointerdown = e => {
+    const [wx, wy] = toWorld(L, e); down = { x: e.clientX, y: e.clientY, wx, wy, moved: false };
+    if (L.edit) { const i = decoAt(v, wx, wy); if (i >= 0) { const it = S.deco[v].items[i]; L.drag = { i, dx: it.x, dy: it.y, sx: wx, sy: wy }; cv.setPointerCapture(e.pointerId); cv.classList.add('dragging'); } }
+  };
+  cv.onpointermove = e => {
+    if (!down) return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+    if (L.drag && down.moved) { const [wx, wy] = toWorld(L, e), [a0, b0] = unPJ(L.drag.sx, L.drag.sy), [a1, b1] = unPJ(wx, wy), it = S.deco[v].items[L.drag.i]; it.x = Math.round(clampF(L.drag.dx + a1 - a0)); it.y = Math.round(clampF(L.drag.dy + b1 - b0)); paintRoom(cv, v, L.w); }
+  };
+  const up = e => {
+    if (!down) return; const d0 = down; down = null; cv.classList.remove('dragging');
+    if (L.drag) { const moved = d0.moved; L.drag = null; if (moved) { persist(); toast('소품 위치 변경'); return; } }
+    if (d0.moved) return;
+    const h = roomHit(cv, v, e);
+    if (h) { if (h.item) { const it = byId(h.item); if (it) openRoomItem(it); } else if (h.container) openContainer(h.container); else if (h.group) openContainer('wardrobe'); return; }
+    if (charAt(v, d0.wx, d0.wy)) { const lines = ['오늘도 준비 중!', '여기 뭐 놓을까?', `${nick()} 방 거의 다 됐다`, '잠깐 쉬어 갈까?']; L.csay = lines[Math.floor(Math.random() * lines.length)]; L.csayT = performance.now() + 2600; overlays(L); return; }
+    const [a, b] = unPJ(d0.wx, d0.wy); if (a < FLOOR[0] - 6 || a > FLOOR[1] + 6 || b < FLOOR[0] - 6 || b > FLOOR[1] + 6) return;
+    const c = CH[v]; c.tx = clampF(a); c.ty = clampF(b); c.wait = 0;
+  };
+  cv.onpointerup = up; cv.onpointercancel = () => { down = null; L.drag = null; cv.classList.remove('dragging'); };
+}
+addEventListener('resize', () => LIVE.forEach(L => L.cv.isConnected && (paintRoom(L.cv, L.v, L.w), overlays(L))));
+
 function roomTap(cv, v, e) {
   const h = roomHit(cv, v, e); if (!h) return;
   if (h.item) { const it = byId(h.item); if (it) openRoomItem(it); }
@@ -1287,7 +1415,7 @@ function renderMy() {
 }
 
 /* ================= sheet ================= */
-function openSheet(html) { $('sheetBody').innerHTML = html; const d = $('sheet'); if (!d.open) d.showModal(); }
+function openSheet(html) { $('sheetBody').innerHTML = html; const d = $('sheet'); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); }
 function closeSheet() { const d = $('sheet'); if (d.open) d.close(); }
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
 function confirmSheet(title, msg, okLabel, fn) {
@@ -1302,7 +1430,10 @@ document.addEventListener('click', async e => {
   const d = b.dataset;
   if (d.go) { go(d.go); return; }
   if ('close' in d) { closeSheet(); return; }
-  if (d.place) { const it = byId(d.place); setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
+  if ('baby' in d) { SAYOPEN = !SAYOPEN; clearTimeout(SAYT); if (HOMEL) { HOMEL.sayOpen = SAYOPEN; overlays(HOMEL); } return; }
+  if (d.spot) { openRoomItem(byId(d.spot)); return; }
+  if (d.cont) { openContainer(d.cont); return; }
+  if (d.place) { const it = byId(d.place); SPARK = it.id; setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
   if (d.tog) { const it = byId(d.tog), on = !isDone(it); setItem(it.id, { done: on }); if (on) POP = it.id; if (on) { const inRoom = (it.space === 'baby' || it.space === 'mom') && route !== 'room'; toast(it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`, inRoom ? { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' } : null); } render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
   if (d.after) { const it = byId(d.after); setItem(it.id, { after: !st(it.id).after }); render(); if (d.reopen) openRoomItem(it); return; }
   if (d.unroom) { const it = byId(d.unroom); setItem(it.id, { done: false, after: false }); closeSheet(); render(); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); return; }
@@ -1318,7 +1449,7 @@ document.addEventListener('click', async e => {
   if (d.who) { prepWho = +d.who; renderPrep(); return; }
   if ('saveroom' in d) { offer(`${nick()}-방.png`, roomShot('baby'), true); return; }
   if ('say' in d) { openSheet(`<h3 id="sheetTitle">${esc(nick())}의 한마디</h3><label class="field"><span>비워 두면 주수에 맞는 말이 나옴</span><input class="inp" id="sayIn" maxlength="40" value="${esc(S.profile.say || '')}" placeholder="${esc(babyLine().t)}"></label><div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-saysave>저장</button></div>`); return; }
-  if ('saysave' in d) { S.profile.say = $('sayIn').value.trim(); persist(); closeSheet(); render(); toast(S.profile.say ? '한마디 변경 완료' : '기본 한마디로 변경'); return; }
+  if ('saysave' in d) { S.profile.say = $('sayIn').value.trim(); persist(); closeSheet(); SAYOPEN = true; render(); toast(S.profile.say ? '한마디 변경 완료' : '기본 한마디로 변경'); return; }
   if ('search' in d) { showSearch = !showSearch; if (!showSearch) prepQ = ''; renderPrep(); if (showSearch) $('prepQ').focus(); return; }
   if ('additem' in d) {
     openSheet(`<h3 id="sheetTitle">품목 추가</h3><label class="field"><span>이름</span><input class="inp" id="aName" maxlength="20" placeholder="예: 손수건" autocomplete="off"></label>
