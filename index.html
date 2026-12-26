@@ -561,7 +561,8 @@ const inList = it => st(it.id).decision === 'include';
 const isDone = it => inList(it) && st(it.id).done;
 const afterDue = it => !!(it.after && isDone(it) && !st(it.id).after);
 const stored = it => isDone(it) && (it.after !== 'wash' || st(it.id).after);
-function setItem(id, patch) { S.items[id] = { ...st(id), ...patch }; if (patch.done) S.items[id].doneAt = Date.now(); persist(); }
+const clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
+function setItem(id, patch) { if (!S.items || Object.isFrozen(S.items)) S.items = clone(S.items) || {}; const v = { ...st(id), ...patch }; if (patch.done) v.doneAt = Date.now(); S.items = { ...S.items, [id]: v }; persist(); }
 function count(list) { const inc = list.filter(inList); return { done: inc.filter(isDone).length, total: inc.length }; }
 
 /* ================= helpers ================= */
@@ -935,8 +936,8 @@ function parseHash() {
   else { route = TABS.includes(h) ? h : 'home'; param = null; }
 }
 let ENTER = true, POP = null;
-addEventListener('error', e => { try { toast('화면 오류 · ' + String(e.message || '').slice(0, 60)); } catch (x) { } });
-addEventListener('unhandledrejection', e => { try { toast('처리 오류 · ' + String(e.reason && (e.reason.message || e.reason) || '').slice(0, 60)); } catch (x) { } });
+addEventListener('error', e => { try { closeSheet(); toast('화면 오류 · ' + String(e.message || '').slice(0, 60)); } catch (x) { } });
+addEventListener('unhandledrejection', e => { try { closeSheet(); toast('처리 오류 · ' + String(e.reason && (e.reason.message || e.reason) || '').slice(0, 60)); } catch (x) { } });
 window.addEventListener('hashchange', () => { closeSheet(); parseHash(); ENTER = true; if (route === 'home') SAYOPEN = true; render(); window.scrollTo(0, 0); });
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
@@ -1553,8 +1554,8 @@ async function initCloud() {
   if (USER) { try { UID = await USER.id(); } catch (e) { UID = null; } }
   if (!DB || !UID) { DB = null; render(); return; }
   try {
-    DB.collection('family').onSnapshot(snap => { famDocs = snap.docs.map(d => ({ uid: d.id, entries: d.data().entries || [] })); famReady = true; if (route === 'record' && !$('sheet').open) render(); }, () => {});
-    DB.collection('posts').onSnapshot(snap => { postDocs = snap.docs.map(d => ({ uid: d.id, items: d.data().items || [] })); postsReady = true; if ((route === 'community' || route === 'home') && !$('sheet').open) render(); }, () => {});
+    DB.collection('family').onSnapshot(snap => { famDocs = snap.docs.map(d => ({ uid: d.id, entries: clone(d.data().entries) || [] })); famReady = true; if (route === 'record' && !$('sheet').open) render(); }, () => {});
+    DB.collection('posts').onSnapshot(snap => { postDocs = snap.docs.map(d => ({ uid: d.id, items: clone(d.data().items) || [] })); postsReady = true; if ((route === 'community' || route === 'home') && !$('sheet').open) render(); }, () => {});
   } catch (e) { DB = null; }
   if (DB) startSync();
   render();
@@ -1591,7 +1592,7 @@ async function flushMain() {
   if (SYNC.again) { SYNC.again = false; flushMain(); }
 }
 function adoptMain(d) {
-  const b = blank();
+  d = clone(d); const b = blank();
   S.items = d.items || {}; S.custom = Array.isArray(d.custom) ? d.custom : [];
   S.deco = { baby: { ...b.deco.baby, ...(d.deco || {}).baby }, mom: { ...b.deco.mom, ...(d.deco || {}).mom } };
   S.profile = { ...b.profile, ...d.profile }; S.theme = d.theme && d.theme.tv === 3 ? { ...b.theme, ...d.theme } : b.theme;
@@ -1616,7 +1617,7 @@ function startSync() {
   SYNC.on = true;
   mainRef.onSnapshot(snap => {
     if (!fromServer(snap) && !SYNC.ready) return;
-    const d = snap.exists ? snap.data() : null;
+    const d = snap.exists ? clone(snap.data()) : null;
     if (!SYNC.ready) {
       SYNC.ready = true;
       if (d && !LOCAL_EDIT && (d.up || 0) >= (S.up || 0)) { adoptMain(d); quietRender(); }
@@ -1629,7 +1630,7 @@ function startSync() {
   diaryCol.onSnapshot(snap => {
     if (diaryFirst && !fromServer(snap)) return;
     const local = new Map(S.diary.map(e => [e.id, e])), ids = new Set(snap.docs.map(x => x.id));
-    const cloud = snap.docs.map(x => { const e = { ...x.data(), id: x.id }, l = local.get(x.id); if (!e.photo && l && isData(l.photo)) { e.photo = l.photo; e.photoKind = l.photoKind; } return e; });
+    const cloud = snap.docs.map(x => { const e = { ...clone(x.data()), id: x.id }, l = local.get(x.id); if (!e.photo && l && isData(l.photo)) { e.photo = l.photo; e.photoKind = l.photoKind; } return e; });
     if (diaryFirst) { diaryFirst = false; const pend = S.diary.filter(e => !ids.has(e.id)); S.diary = cloud.concat(pend); if (pend.length) migrateDiary(ids); }
     else S.diary = cloud;
     saveLocal(); if (route === 'record' || route === 'home') quietRender();
