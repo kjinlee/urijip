@@ -422,6 +422,31 @@ dialog.sheet:focus,#view:focus{outline:none}
 .spark{animation:spark .9s ease-out forwards;box-shadow:0 -18px 0 -2px var(--pink),16px -8px 0 -2px var(--acc),16px 10px 0 -2px #F5C84B,0 18px 0 -2px var(--pink),-16px 10px 0 -2px var(--acc),-16px -8px 0 -2px #F5C84B}
 @keyframes spark{0%{opacity:1;transform:scale(.3)}70%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
 }
+
+/* ===== v10: 미니홈 팝업 ===== */
+dialog.sheet.pop{inset:0;margin:auto;width:min(320px,88vw);max-height:80svh;padding:0;border:2px solid var(--acc);border-radius:14px;box-shadow:0 18px 40px -12px rgba(30,60,100,.45);overflow:hidden}
+dialog.sheet.pop::before{display:none}
+.ptitle{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 6px 0 12px;background:linear-gradient(#5D95D3,var(--acc));color:#fff;font:var(--hw) 14px/1 var(--head)}
+.px{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#fff;border-radius:8px}
+.pbody{padding:16px 16px 4px;text-align:center}
+.pbody p{margin:14px 0 0;font-size:15.5px;font-weight:600;line-height:1.5}
+.pbody small{display:block;margin-top:4px;font-size:12.5px;color:var(--sub)}
+.pitem{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px dashed var(--edge);border-radius:12px;background:var(--soft);text-align:left}
+.pitem img{width:48px;height:48px;image-rendering:pixelated;flex:none}
+.pitem b{display:block;font-size:16px}
+.pitem span{display:block;margin-top:2px;font-size:12.5px;color:var(--sub)}
+.prow{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--edge);border-radius:10px;font-size:14px;font-weight:600}
+.prow[aria-pressed="true"] span:first-child{background:var(--acc);border-color:var(--acc)}
+.pacts{display:flex;gap:6px;padding:14px 12px 12px}
+.pb{flex:1;display:flex;align-items:center;justify-content:center;height:42px;border:1px solid var(--edge);border-radius:10px;background:var(--card);font-size:14px;font-weight:700;color:var(--sub);text-decoration:none}
+.pb.ln{flex:.8}
+.pb.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.pb.warn{background:#fff;border-color:#E9A3B8;color:#C2456E}
+.crow[data-href]{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+dialog.sheet.pop[open]{animation:popin .28s cubic-bezier(.2,1.3,.4,1)}
+@keyframes popin{from{opacity:0;transform:scale(.86)}}
+}
 </style>
 </head>
 <body>
@@ -523,7 +548,7 @@ function load() {
 let S = load();
 for (const r of ['baby', 'mom']) { const d = S.deco[r]; if (d.wall === 'mint_dot') d.wall = 'peach_dot'; if (d.rug === 'sage') d.rug = 'beige'; if (!Array.isArray(d.items)) d.items = []; }
 function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; if (!SYNC.on) toast('기기 저장 공간 부족'); } }
-function persist() { S.up = Date.now(); saveLocal(); syncSoon(); }
+function persist() { S.up = Date.now(); LOCAL_EDIT = S.up; saveLocal(); syncSoon(); }
 
 const allItems = () => CATALOG.concat(S.custom.map(c => {
   const place = CAT_PLACE[c.cat] || 'shelf';
@@ -910,6 +935,8 @@ function parseHash() {
   else { route = TABS.includes(h) ? h : 'home'; param = null; }
 }
 let ENTER = true, POP = null;
+addEventListener('error', e => { try { toast('화면 오류 · ' + String(e.message || '').slice(0, 60)); } catch (x) { } });
+addEventListener('unhandledrejection', e => { try { toast('처리 오류 · ' + String(e.reason && (e.reason.message || e.reason) || '').slice(0, 60)); } catch (x) { } });
 window.addEventListener('hashchange', () => { closeSheet(); parseHash(); ENTER = true; if (route === 'home') SAYOPEN = true; render(); window.scrollTo(0, 0); });
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
@@ -966,7 +993,7 @@ function renderHome() {
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
   const it = t.it, on = t.kind === 'after' ? st(it.id).after : isDone(it);
-  return `<div class="crow"><button class="chk l" aria-pressed="${on}" data-${t.kind === 'after' ? 'after' : 'tog'}="${esc(it.id)}" aria-label="${esc(t.label)} 완료">${CHK}</button>
+  return `<div class="crow" data-href="#item-${esc(it.slug)}"><button class="chk l" aria-pressed="${on}" data-${t.kind === 'after' ? 'after' : 'tog'}="${esc(it.id)}" aria-label="${esc(t.label)} 완료">${CHK}</button>
   <div class="cx"><a class="cn" href="#item-${esc(it.slug)}">${esc(t.label)}${svg('chev', 15)}</a><p class="ct">${esc(t.sub)}${it.info && it.info.how ? ' · ' + esc(tipOf(it)) : ''}</p></div></div>`;
 }
 
@@ -981,7 +1008,7 @@ function tipOf(it) { const h = it.info && it.info.how; if (!h) return it.why || 
 let prepPer = null, prepWho = 0;
 function checkRow(it, compact) {
   const s = st(it.id), inl = inList(it);
-  return `<div class="crow${inl ? '' : ' muted'}">${inl ? `<button class="chk l" aria-pressed="${!!s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="chk l add" data-inc="${esc(it.id)}" aria-label="${esc(it.name)} 담기">${svg('plus', 14)}</button>`}
+  return `<div class="crow${inl ? '' : ' muted'}" data-href="#item-${esc(it.slug)}">${inl ? `<button class="chk l" aria-pressed="${!!s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="chk l add" data-inc="${esc(it.id)}" aria-label="${esc(it.name)} 담기">${svg('plus', 14)}</button>`}
   <div class="cx"><div class="cl"><a class="cn" href="#item-${esc(it.slug)}">${esc(it.name)}${svg('chev', 15)}</a><span class="sp"></span>${it.rec ? '<span class="must">필수</span>' : ''}${compact ? '' : `<span class="who">${isMom(it) ? '엄마' : '아기'}</span><button class="kb" data-itemmenu="${esc(it.id)}" aria-label="${esc(it.name)} 메뉴">${svg('more', 18)}</button>`}</div>
   <p class="ct">${inl ? '' : s.decision === 'excluded' ? '제외한 품목 · ' : '담기 전 · '}${afterDue(it) ? `${AFTER[it.after][0]} 남음 · ` : ''}${esc(tipOf(it))}</p></div></div>`;
 }
@@ -1190,12 +1217,12 @@ function roomTap(cv, v, e) {
   else if (h.container) openContainer(h.container); else if (h.group) openContainer('wardrobe');
 }
 function openRoomItem(it) {
-  const s = st(it.id);
-  openSheet(`<div style="display:flex;align-items:center;gap:14px;margin-top:6px"><img class="pic" src="${ic(it)}" alt="" style="width:56px;height:56px"><div style="flex:1;min-width:0"><h3 id="sheetTitle" style="margin:0">${esc(it.name)}</h3>
-    <p class="meta" style="margin-top:2px;font-size:14px">${isDone(it) ? (afterDue(it) ? `준비 완료 · ${AFTER[it.after][0]} 남음` : '준비 완료') : '준비 전'} · ${esc(PLACE_LOC[it.place] || '')}</p></div></div>
-    ${it.after && isDone(it) ? `<div class="row" style="margin-top:10px"><span class="tx"><span class="nm">${AFTER[it.after][0]}</span><span class="sm">첫 사용 전</span></span><button class="chk" aria-pressed="${!!s.after}" data-after="${esc(it.id)}" data-reopen="${esc(it.id)}" aria-label="${AFTER[it.after][0]} 완료">${CHK}</button></div>` : ''}
-    ${isDone(it) ? '' : `<p class="para" style="margin-top:12px;font-size:15px">아직 준비 전이라 자리만 표시 중 · 준비하면 이 자리에 놓임</p>`}
-    <div class="acts">${isDone(it) ? `<button class="btn" data-unroom="${esc(it.id)}">방에서 빼기</button>` : `<button class="btn" data-place="${esc(it.id)}">준비 완료 · 방에 놓기</button>`}<a class="btn pri" href="#item-${esc(it.slug)}">품목 정보</a></div>`);
+  const s = st(it.id), room = it.space === 'mom' ? '엄마 방' : `${nick()} 방`, done = isDone(it);
+  const head = `<div class="pitem"><img src="${ic(it)}" alt=""><div><b>${esc(it.name)}</b><span>${done ? (afterDue(it) ? `준비 완료 · ${AFTER[it.after][0]} 남음` : '준비 완료') : '준비 전'}</span></div></div>`;
+  if (!done) return openPop('알림', `${head}<p>${esc(josa(it.name, '을', '를'))} ${esc(room)}에 놓을까?</p><small>놓으면 준비물에도 준비 완료로 체크</small>`,
+    `<button class="pb" data-close>취소</button><a class="pb ln" href="#item-${esc(it.slug)}">정보</a><button class="pb pri" data-place="${esc(it.id)}">놓기</button>`);
+  openPop('알림', `${head}${it.after ? `<button class="prow" data-after="${esc(it.id)}" data-reopen="1" aria-pressed="${!!s.after}">${CHK}<span>${AFTER[it.after][0]} 완료</span></button>` : ''}<p>${esc(josa(it.name, '을', '를'))} ${esc(room)}에서 뺄까?</p><small>빼면 준비물에서 준비 전으로 변경</small>`,
+    `<button class="pb" data-close>취소</button><a class="pb ln" href="#item-${esc(it.slug)}">정보</a><button class="pb warn" data-unroom="${esc(it.id)}">빼기</button>`);
 }
 function swatch(kind, k, label, style, on, inner = '') {
   return `<button class="sw" data-sw="${kind}" data-k="${k}" aria-pressed="${on}"><span style="${style}">${inner}</span>${esc(label)}</button>`;
@@ -1417,7 +1444,8 @@ function renderMy() {
 }
 
 /* ================= sheet ================= */
-function openSheet(html) { $('sheetBody').innerHTML = html; const d = $('sheet'); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); }
+function openSheet(html, pop) { $('sheetBody').innerHTML = html; const d = $('sheet'); d.classList.toggle('pop', !!pop); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); }
+function openPop(title, body, acts) { openSheet(`<div class="ptitle"><span id="sheetTitle">${esc(title)}</span><button class="px" data-close aria-label="닫기">${svg('x', 16)}</button></div><div class="pbody">${body}</div><div class="pacts">${acts}</div>`, true); }
 function closeSheet() { const d = $('sheet'); if (d.open) d.close(); }
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
 function confirmSheet(title, msg, okLabel, fn) {
@@ -1428,14 +1456,14 @@ function confirmSheet(title, msg, okLabel, fn) {
 /* ================= events ================= */
 let pickFor = null;
 document.addEventListener('click', async e => {
-  const b = e.target.closest('button,a'); if (!b) return;
+  const b = e.target.closest('button,a'); if (!b) { const row = e.target.closest('.crow[data-href]'); if (row && !$('sheet').open) location.hash = row.dataset.href; return; }
   const d = b.dataset;
   if (d.go) { go(d.go); return; }
   if ('close' in d) { closeSheet(); return; }
   if ('baby' in d) { SAYOPEN = !SAYOPEN; clearTimeout(SAYT); if (HOMEL) { HOMEL.sayOpen = SAYOPEN; overlays(HOMEL); } return; }
   if (d.spot) { openRoomItem(byId(d.spot)); return; }
   if (d.cont) { openContainer(d.cont); return; }
-  if (d.place) { const it = byId(d.place); SPARK = it.id; setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
+  if (d.place) { const it = byId(d.place); SPARK = it.id; setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); syncNow(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
   if (d.tog) { const it = byId(d.tog), on = !isDone(it); setItem(it.id, { done: on }); if (on) POP = it.id; if (on) { const inRoom = (it.space === 'baby' || it.space === 'mom') && route !== 'room'; toast(it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`, inRoom ? { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' } : null); } render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
   if (d.after) { const it = byId(d.after); setItem(it.id, { after: !st(it.id).after }); render(); if (d.reopen) openRoomItem(it); return; }
   if (d.unroom) { const it = byId(d.unroom); setItem(it.id, { done: false, after: false }); closeSheet(); render(); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); return; }
@@ -1466,7 +1494,7 @@ document.addEventListener('click', async e => {
   if (d.dtab) { decoTab = d.dtab; renderRoom(); return; }
   if (d.sw) {
     const D = S.deco[roomV], k = d.k;
-    if (d.sw === 'furn') { const it = byId(k); if (isDone(it)) { setItem(it.id, { done: false, after: false }); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); } else { setItem(it.id, { decision: 'include', done: true }); SPARK = it.id; toast(`${it.name} 방에 놓음 · 준비 완료로 변경`); } renderRoom(); return; }
+    if (d.sw === 'furn') { openRoomItem(byId(k)); return; }
     if (d.sw === 'wall' || d.sw === 'floor' || d.sw === 'rug') D[d.sw] = k;
     else if (d.sw === 'wdL') D.L = k; else if (d.sw === 'wdR') D.R = k;
     else if (d.sw === 'deco') { const i = D.items.findIndex(x => x.t === k); if (i >= 0) D.items.splice(i, 1); else { if (D.items.length >= 6) { toast('소품은 최대 6개'); return; } const used = D.items.map(x => x.x + ',' + x.y), spot = DECO_SPOTS.find(p => !used.includes(p.join(','))) || DECO_SPOTS[0]; D.items.push({ t: k, x: spot[0], y: spot[1] }); } }
@@ -1547,7 +1575,9 @@ async function toAsset(dataUrl) {
     return r && r.id ? (r.url && /^https:/.test(r.url) ? r.url : '/_blob/' + r.id) : null;
   } catch (e) { return null; }
 }
-function mainPayload() { const o = {}; MAIN_KEYS.forEach(k => { o[k] = S[k]; }); if (isData(o.photo)) o.photo = ''; return o; }
+function mainPayload() { const o = {}; MAIN_KEYS.forEach(k => { o[k] = S[k] === undefined ? null : S[k]; }); if (isData(o.photo)) o.photo = ''; return JSON.parse(JSON.stringify(o)); }
+let LOCAL_EDIT = 0;
+function syncNow() { clearTimeout(SYNC.t); flushMain(); }
 const cloudEntry = e => { const o = { ...e }; if (isData(o.photo)) { o.photo = ''; o.photoKind = ''; } return o; };
 function syncSoon() { if (!SYNC.on || !SYNC.ready) return; clearTimeout(SYNC.t); SYNC.t = setTimeout(flushMain, 700); }
 async function flushMain() {
@@ -1556,7 +1586,7 @@ async function flushMain() {
   const p = mainPayload(), key = JSON.stringify(p); if (key === SYNC.last) return;
   SYNC.saving = true;
   try { await mainRef.set({ ...p, up: S.up || Date.now() }); SYNC.last = key; }
-  catch (e) { toast(e && e.code === 'quota_exceeded' ? '저장 공간 부족' : '동기화 실패 · 이 기기에 보관'); }
+  catch (e) { toast(e && e.code === 'quota_exceeded' ? '저장 공간 부족' : `계정 저장 실패 · 이 기기에만 보관 (${String(e && (e.code || e.message) || '').slice(0, 30)})`); }
   SYNC.saving = false;
   if (SYNC.again) { SYNC.again = false; flushMain(); }
 }
@@ -1589,11 +1619,11 @@ function startSync() {
     const d = snap.exists ? snap.data() : null;
     if (!SYNC.ready) {
       SYNC.ready = true;
-      if (d && (d.up || 0) >= (S.up || 0)) { adoptMain(d); quietRender(); }
+      if (d && !LOCAL_EDIT && (d.up || 0) >= (S.up || 0)) { adoptMain(d); quietRender(); }
       else if (d || S.up || Object.keys(S.items).length || S.profile.due) flushMain();
       return;
     }
-    if (d && (d.up || 0) > (S.up || 0) && !SYNC.saving) { adoptMain(d); quietRender(); }
+    if (d && (d.up || 0) > (S.up || 0) && !SYNC.saving && Date.now() - LOCAL_EDIT > 15000 && !SYNC.again && JSON.stringify(mainPayload()) === SYNC.last) { adoptMain(d); quietRender(); }
   }, () => { SYNC.on = false; });
   let diaryFirst = true;
   diaryCol.onSnapshot(snap => {
