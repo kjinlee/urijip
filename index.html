@@ -447,6 +447,35 @@ dialog.sheet.pop::before{display:none}
 dialog.sheet.pop[open]{animation:popin .28s cubic-bezier(.2,1.3,.4,1)}
 @keyframes popin{from{opacity:0;transform:scale(.86)}}
 }
+
+/* ===== v11 ===== */
+.toast{position:fixed;max-width:calc(100vw - 32px);gap:12px}
+.toast .tact{flex:none;min-height:32px;padding:0 4px;font-weight:700;color:#BFD8F2;text-decoration:none}
+.rb{text-decoration:none}
+dialog.sheet.pop .grip{display:none}
+.hs::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.hs{position:absolute}
+.who4 button{min-height:44px}
+.kb{width:44px;height:44px;margin:-12px -12px -12px -4px}
+.rb{flex-direction:column;gap:1px;width:52px;height:52px;border-radius:16px}
+.rb small{font-size:10.5px;font-weight:600;color:var(--sub);line-height:1}
+.hfirst{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:14px 16px;border:1px dashed var(--edge);border-radius:14px;background:var(--card)}
+.hfirst p{margin:0;display:flex;flex-direction:column;gap:3px}
+.hfirst b{font:var(--hw) 15px/1.35 var(--head)}
+.hfirst span{font-size:13px;color:var(--sub)}
+.bornbar{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--edge);font-size:14px;font-weight:700;color:var(--acc)}
+.today{display:flex;align-items:center;gap:14px;padding:6px 0 2px}
+.today img{width:56px;height:56px;flex:none;image-rendering:pixelated;background:var(--soft);border-radius:14px;padding:6px}
+.today>div{min-width:0}
+.today .cn{font-size:16px}
+.tacts{display:flex;gap:8px;margin-top:14px}
+.tacts .btn{flex:1;min-height:44px}
+.tacts .btn.pri{flex:1.6}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.preset{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-radius:14px;font-size:13px;font-weight:600;color:var(--sub)}
+.preset span{width:56px;height:56px;border-radius:16px;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:22px}
+.preset[aria-pressed="true"]{background:var(--soft);color:var(--ink)}
+.tact{font:inherit;color:inherit}
 </style>
 </head>
 <body>
@@ -456,8 +485,7 @@ dialog.sheet.pop[open]{animation:popin .28s cubic-bezier(.2,1.3,.4,1)}
 <nav class="nav" id="nav" aria-label="메뉴"><div>
 <a href="#home" data-tab="home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>홈<i></i></a>
 <a href="#prep" data-tab="prep"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>준비물<i></i></a>
-<a href="#record" data-tab="record"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>기록<i></i></a>
-<a href="#community" data-tab="community"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.8c1.5.7 2.6 2.4 3 4.7"/></svg>커뮤니티<i></i></a>
+<a href="#record" data-tab="record"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>일기<i></i></a>
 <a href="#my" data-tab="my"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6"/></svg>마이<i></i></a>
 </div></nav>
 <div id="actbar" class="actbar" hidden><div id="actin"></div></div>
@@ -504,6 +532,7 @@ const FONTS = {
   plex: { name: 'IBM 플렉스 산스', desc: '모던한 고딕', head: "'IBM Plex Sans KR',sans-serif", w: 700, body: PRET, gf: 'IBM+Plex+Sans+KR:wght@500;600;700' },
   pretendard: { name: '프리텐다드', desc: '또렷한 기본 고딕', head: PRET, w: 800, body: PRET, gf: null },
 };
+const PRESETS = [['mini', '미니홈', 'mini', 'galmuri'], ['lav', '라벤더', 'lavender', 'galmuri'], ['clean', '깔끔', 'sky', 'pretendard']];
 const loadedFonts = new Set();
 function loadFont(k) {
   const f = FONTS[k]; if (!f || !f.gf || loadedFonts.has(k)) return;
@@ -552,7 +581,7 @@ function persist() { S.up = Date.now(); LOCAL_EDIT = S.up; saveLocal(); syncSoon
 
 const allItems = () => CATALOG.concat(S.custom.map(c => {
   const place = CAT_PLACE[c.cat] || 'shelf';
-  return { id: c.id, name: c.name, cat: c.cat, place, rec: false, after: null, byWeek: null, why: '직접 추가한 품목', info: null, space: PLACE_SPACE[place], container: null, icon: 'cat_' + c.cat, custom: true, slug: c.id };
+  return { id: c.id, name: c.name, cat: c.cat, place, rec: false, after: null, byWeek: null, why: '직접 추가한 품목', info: null, space: PLACE_SPACE[place], container: null, icon: 'cat_' + c.cat, custom: true, slug: c.id, per: c.per || 'late' };
 }));
 const byId = id => allItems().find(i => i.id === id);
 const bySlug = s => allItems().find(i => i.slug === s || i.id === s || i.id === String(s).replace(/-/g, '_'));
@@ -582,8 +611,8 @@ const CHK = '<span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" s
 let toastT;
 function toast(m, act) {
   const t = $('toast'); t.textContent = m;
-  if (act) { const a = document.createElement('a'); a.href = act.href; a.textContent = act.label; a.className = 'tact'; t.append(a); }
-  t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, act ? 3600 : 2200);
+  if (act) { const a = document.createElement(act.undo ? 'button' : 'a'); if (act.undo) a.dataset.undo = ''; else a.href = act.href; a.textContent = act.label; a.className = 'tact'; t.append(a); }
+  t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, act ? 4200 : 2200);
 }
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 function today() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -597,9 +626,13 @@ function preg(dateStr) {   // {week, day, left} for a date (default today)
   if (!S.profile.due) return null;
   const due = parseD(S.profile.due), d = dateStr ? parseD(dateStr) : today();
   const left = Math.round((due - d) / 864e5), pd = 280 - left;
-  if (pd < 0) return null;
+  if (pd < 0 || pd > 308) return null;
   return { week: Math.floor(pd / 7), day: pd % 7, left };
 }
+const isBorn = () => !!S.profile.born;
+const bornDays = () => S.profile.born ? Math.max(1, Math.round((today() - parseD(S.profile.born)) / 864e5) + 1) : 0;
+const cur = () => isBorn() ? null : preg();   // 임신 중일 때만 주수
+function dueOk(v) { if (!v) return true; const t = (parseD(v) - today()) / 864e5; return t >= -42 && t <= 287; }
 function ago(t) { const m = Math.floor((Date.now() - t) / 6e4); if (m < 1) return '방금'; if (m < 60) return m + '분 전'; const h = Math.floor(m / 60); if (h < 24) return h + '시간 전'; const d = Math.floor(h / 24); return d < 7 ? d + '일 전' : new Date(t).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }); }
 function weekLabel(date) { const p = preg(date); return p ? `${p.week}주 ${p.day}일` : ''; }
 function longDate(s) { const d = parseD(s); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; }
@@ -609,15 +642,18 @@ function tasks() {
   const out = [];
   allItems().filter(inList).forEach(it => {
     const s = st(it.id);
-    if (!s.done) out.push({ it, kind: 'get', label: it.name + ' 준비', sub: it.byWeek ? `${it.byWeek}주까지` : '언제든', w: it.byWeek || 99 });
+    if (isBorn() && itemPeriod(it) !== 'infant') return;
+    const pw = cur(), over = pw && it.byWeek && pw.week >= it.byWeek;
+    if (!s.done) out.push({ it, kind: 'get', label: it.name + ' 준비', sub: isBorn() ? '0-3개월' : it.byWeek ? `${it.byWeek}주까지${over ? ' · 지남' : ''}` : '언제든', w: it.byWeek || 99 });
     else if (afterDue(it)) out.push({ it, kind: 'after', label: `${it.name} ${AFTER[it.after][0]}`, sub: '첫 사용 전', w: 0 });
   });
   return out.sort((a, b) => a.w - b.w || (b.it.rec - a.it.rec));
 }
 function babyLine() {
-  const p = preg(), R = role() === '가족' ? '가족' : role();
-  if (!p) return { t: `${R}, 예정일을 알려주면 할 일을 챙겨줄게!`, b: '마이에서 출산 예정일 입력', go: '#my' };
-  if (p.left < 0) return { t: `${R}, 드디어 만났네!`, b: '이제 육아 기록 시작' };
+  const p = cur(), R = role() === '가족' ? '가족' : role();
+  if (isBorn()) return { t: `${R}, 드디어 만났네!`, b: `만난 지 ${bornDays()}일 · 육아 기록 시작` };
+  if (!p) return { t: `${R}, 예정일을 알려주면 할 일을 챙겨줄게!`, b: '예정일 입력하면 주수별 할 일', go: '#my' };
+  if (p.left < 0) return { t: `${R}, 조금만 더 기다려 줘!`, b: `예정일 +${-p.left}일 · 출산하면 출산일 기록` };
   const bagLeft = allItems().filter(i => i.cat === 'bag' && inList(i) && !isDone(i)).length;
   const wash = allItems().filter(afterDue).length;
   if (p.week >= 37) return { t: `${R}, 곧 만나! 가방은 준비됐지?`, b: bagLeft ? `출산가방 ${bagLeft}개 남음` : '남은 할 일만 가볍게 확인' };
@@ -925,6 +961,7 @@ function productsHTML(it) {
 }
 
 /* ================= router ================= */
+let NAVN = 0, FOCUS_Q = false;
 let route = 'home', param = null, prepTab = 0, prepQ = '', showSearch = false, roomV = 'baby', decoTab = 'furn', recTab = 0, comTab = 0;
 const TABS = ['home', 'prep', 'record', 'community', 'my'];
 function parseHash() {
@@ -936,9 +973,9 @@ function parseHash() {
   else { route = TABS.includes(h) ? h : 'home'; param = null; }
 }
 let ENTER = true, POP = null;
-addEventListener('error', e => { try { closeSheet(); toast('화면 오류 · ' + String(e.message || '').slice(0, 60)); } catch (x) { } });
-addEventListener('unhandledrejection', e => { try { closeSheet(); toast('처리 오류 · ' + String(e.reason && (e.reason.message || e.reason) || '').slice(0, 60)); } catch (x) { } });
-window.addEventListener('hashchange', () => { closeSheet(); parseHash(); ENTER = true; if (route === 'home') SAYOPEN = true; render(); window.scrollTo(0, 0); });
+addEventListener('error', e => { try { closeSheet(); console.error(e.error || e.message); toast('화면 오류 · 새로고침 후 다시 시도'); } catch (x) { } });
+addEventListener('unhandledrejection', e => { try { closeSheet(); console.error(e.reason); toast('처리 오류 · 다시 시도'); } catch (x) { } });
+window.addEventListener('hashchange', () => { closeSheet(); NAVN++; PREP_ORDER = null; parseHash(); ENTER = true; if (route === 'home') SAYOPEN = true; render(); window.scrollTo(0, 0); });
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function render() {
@@ -961,35 +998,41 @@ function avatarHTML(big) {
   return `<span class="avatar${big ? ' big' : ''}">${S.photo ? `<img src="${esc(S.photo)}" alt="프로필 사진">` : `<span style="color:var(--mute);display:flex">${svg('cam', big ? 26 : 18)}</span>`}</span>`;
 }
 function renderHome() {
-  const p = preg(), T = tasks().slice(0, 3), G = weekColumns(), L = babyLine(), c = count(allItems().filter(i => i.space === 'baby'));
-  const d = today(), posts = allPosts().filter(x => x.month === dueMonth()).slice(0, 3);
-  const per = p ? periodOf(p.week) : 'late';
-  const soon = allItems().filter(i => inList(i) && !i.custom && itemPeriod(i) === per).sort((a, b) => isDone(a) - isDone(b) || (a.byWeek || 99) - (b.byWeek || 99)).slice(0, 3);
+  const p = cur(), T = tasks().slice(0, 3), G = weekColumns(), d = today();
+  const today1 = todayPick();
+  const bd = isBorn() ? parseD(S.profile.born) : null;
+  const dd = bd ? ['태어난 날', `${bd.getMonth() + 1}.${bd.getDate()}`] : p ? ['임신', p.week + '주'] : [`${d.getMonth() + 1}월`, String(d.getDate())];
   $('view').innerHTML = `
   <header class="top">
     <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:700">${esc(home())}</span></button>
-    <button class="ib" data-go="prep" aria-label="준비물">${svg('search')}</button>
+    <button class="ib" data-gosearch aria-label="준비물 검색">${svg('search')}</button>
   </header>
-  <div class="hname rv"><span class="hd"><small>${d.getMonth() + 1}월</small><b>${d.getDate()}</b></span><h1 class="nmh">${esc(nick())}</h1></div>
+  <div class="hname rv"><span class="hd"><small>${dd[0]}</small><b>${dd[1]}</b></span><h1 class="nmh">${esc(nick())}</h1></div>
+  ${p || isBorn() ? '' : `<div class="hfirst rv"><p><b>준비물 체크하면 아기 방이 채워지는 미니홈</b><span>예정일 넣으면 주수별 할 일</span></p><label><span class="sr">출산 예정일</span><input class="inp" type="date" id="hDue"></label></div>`}
   <div class="hroom rv">
-    <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니룸. + 자리를 누르면 물건 놓기, 바닥을 누르면 이동"></canvas>
+    <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니홈. + 자리를 누르면 물건 놓기, 바닥을 누르면 이동"></canvas>
   </div>
   <div class="hbelow rv">
-    <span class="rbtns"><a class="rb" href="#room" aria-label="방 꾸미기">${svg('brush', 21)}</a><button class="rb" data-saveroom aria-label="방 사진 저장">${svg('down', 21)}</button><button class="rb" data-say aria-label="한마디 바꾸기">${svg('pen', 20)}</button></span>
-    ${p ? `<span class="hdd"><small>${p.left >= 0 ? `${p.week}주 ${p.day}일` : '만난 지'}</small><span>${p.left >= 0 ? '만나기까지' : ''}<b data-count="${Math.abs(p.left)}">${Math.abs(p.left)}</b>일</span></span>` : `<a class="btn pri sm" href="#my">예정일 입력</a>`}
+    <span class="rbtns"><a class="rb" href="#room" aria-label="미니홈 꾸미기">${svg('brush', 20)}<small>꾸미기</small></a><button class="rb" data-saveroom aria-label="방 사진 저장">${svg('down', 20)}<small>사진</small></button><button class="rb" data-say aria-label="한마디 바꾸기">${svg('pen', 19)}<small>한마디</small></button></span>
+    ${isBorn() ? `<span class="hdd"><small>${esc(nick())}</small><span>만난 지<b data-count="${bornDays()}">${bornDays()}</b>일</span></span>` : p ? `<span class="hdd"><small>${p.week}주 ${p.day}일${p.left < 0 ? ' · 예정일 지남' : ''}</small><span>${p.left >= 0 ? '만나기까지' : '예정일 +'}<b data-count="${Math.abs(p.left)}">${Math.abs(p.left)}</b>일</span></span>` : ''}
   </div>
-  <section class="card rv"><div class="quick">${[['list', '준비물', '#prep'], ['brush', '방 꾸미기', '#room'], ['diary', '일기', '#record'], ['book', '가이드', '#guides']].map(([k, l, h]) => `<a href="${h}"><span>${svg(k, 23)}</span>${l}</a>`).join('')}</div>
-    <a class="qnote" href="#record">태어나기 전부터 ${esc(nick())}에게 일기 쓰기</a></section>
-  <section class="card rv"><div class="ch"><h2>${p && p.left >= 0 ? `${p.week}주 할 일` : '이번 주 할 일'}</h2><a class="more" href="#prep">전체 보기${svg('chev', 14)}</a></div>
-  <div>${T.length ? T.map(taskRow).join('') : `<p class="empty">이번 주 할 일 모두 완료</p>`}</div></section>
-  ${soon.length ? `<section class="card rv"><a class="ch" href="#prep" style="text-decoration:none"><h2>${PERIOD_NAME[per]}에 준비하는 것</h2>${svg('chev', 18)}</a><div>${soon.map(it => checkRow(it, true)).join('')}</div></section>` : ''}
+  ${p && p.left <= 0 && !isBorn() ? `<button class="bornbar rv" data-born>출산했으면 출산일 기록${svg('chev', 15)}</button>` : ''}
+  <section class="card rv"><div class="ch"><h2>오늘의 한 가지</h2><a class="more" href="#prep">전체 ${T.length ? tasks().length + '개' : ''}${svg('chev', 14)}</a></div>
+  ${today1 ? todayCard(today1) : `<p class="empty">남은 할 일 없음 · 미니홈 구경하기</p>`}</section>
   <section class="card rv"><div class="ch"><h2>이번 주 가이드</h2><a class="more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
-  <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)} · ${G[0].read}분</span></a></section>
-  <section class="card rv"><div class="ch"><h2>${dueMonth() ? esc(monthName()) + ' 동기 이야기' : '동기 이야기'}</h2></div>
-  <div>${posts.length ? posts.map(postRow).join('') : `<p class="empty" style="padding:18px 0">아직 글 없음</p>`}</div>
-  <a class="btn wide ghost" href="#community">이야기 더 보기${svg('chev', 14)}</a></section>`;
+  <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)} · ${G[0].read}분</span></a></section>`;
+  const hd = $('hDue'); if (hd) hd.onchange = () => { const v = hd.value; if (!dueOk(v)) { hd.value = ''; toast('예정일 확인 · 오늘부터 41주 안의 날짜'); return; } S.profile.due = v; prepPer = null; persist(); ENTER = true; render(); toast('예정일 저장'); };
   const hr = $('homeRoom'), first = !HOMEL || !HOMEL.cv.isConnected && V0; HOMEL = liveRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40), { baby: true, sayOpen: SAYOPEN }); SPARK = null;
   if (SAYOPEN) { clearTimeout(SAYT); SAYT = setTimeout(() => { SAYOPEN = false; if (HOMEL && HOMEL.cv.isConnected) { HOMEL.sayOpen = false; overlays(HOMEL); } }, 6000); }
+}
+function todayPick() {   // 남은 할 일 중 급한 3개를 날마다 돌아가며 하나
+  const T = tasks().filter(t => t.kind === 'get').slice(0, 3); if (!T.length) return null;
+  const n = Math.floor(today() / 864e5); return T[n % T.length];
+}
+function todayCard(t) {
+  const it = t.it, room = it.space === 'baby' || it.space === 'mom';
+  return `<div class="today"><img src="${ic(it)}" alt=""><div><a class="cn" href="#item-${esc(it.slug)}">${esc(it.name)}${svg('chev', 15)}</a><p class="ct">${esc(t.sub)} · ${esc(tipOf(it))}</p></div></div>
+  <div class="tacts"><a class="btn" href="#item-${esc(it.slug)}">정보 보기</a><button class="btn pri" data-tog="${esc(it.id)}">${room ? '준비 완료 · 방에 놓기' : '준비 완료'}</button></div>`;
 }
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
@@ -1002,11 +1045,11 @@ function taskRow(t) {
 const PERIODS = [['late', '임신 후기'], ['birth', '출산 전후'], ['infant', '0-3개월']];
 const PERIOD_NAME = Object.fromEntries(PERIODS);
 const INFANT = new Set(['bouncer', 'play_mat', 'rattle', 'mobile', 'nail_clipper', 'nasal_aspirator', 'thermometer', 'bottle_warmer', 'carrier_wrap']);
-function itemPeriod(it) { if (it.cat === 'bag') return 'birth'; if (INFANT.has(it.id)) return 'infant'; return 'late'; }
-function periodOf(w) { return w >= 37 ? 'birth' : 'late'; }
+function itemPeriod(it) { if (it.per) return it.per; if (it.cat === 'bag') return 'birth'; if (INFANT.has(it.id)) return 'infant'; return 'late'; }
+function periodOf(w) { return isBorn() ? 'infant' : w >= 37 ? 'birth' : 'late'; }
 const isMom = it => it.cat === 'bag' || it.space === 'mom';
 function tipOf(it) { const h = it.info && it.info.how; if (!h) return it.why || ''; return String(h).split(/\s+·\s+|\.\s/)[0].replace(/\.$/, ''); }
-let prepPer = null, prepWho = 0;
+let prepPer = null, prepWho = 0, PREP_ORDER = null, KEEP = false, UNDO = null;
 function checkRow(it, compact) {
   const s = st(it.id), inl = inList(it);
   return `<div class="crow${inl ? '' : ' muted'}" data-href="#item-${esc(it.slug)}">${inl ? `<button class="chk l" aria-pressed="${!!s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="chk l add" data-inc="${esc(it.id)}" aria-label="${esc(it.name)} 담기">${svg('plus', 14)}</button>`}
@@ -1015,22 +1058,25 @@ function checkRow(it, compact) {
 }
 function renderPrep() {
   const all = allItems(), p = preg();
-  if (!prepPer) prepPer = p ? periodOf(p.week) : 'late';
+  if (!prepPer) prepPer = isBorn() ? 'infant' : p ? periodOf(p.week) : 'late';
   const q = prepQ.trim();
-  const inPer = it => it.custom ? prepPer === 'late' : itemPeriod(it) === prepPer;
+  const inPer = it => itemPeriod(it) === prepPer;
   const pool = all.filter(inPer), inc = pool.filter(inList), done = inc.filter(isDone).length, pct = inc.length ? Math.round(done / inc.length * 100) : 0;
-  const pass = it => (!q || it.name.includes(q) || (it.why || '').includes(q)) && (prepWho === 0 || (prepWho === 1 ? isMom(it) : prepWho === 2 ? !isMom(it) : inList(it) && !isDone(it)));
-  const list = (q ? all : pool).filter(pass).sort((a, b) => inList(b) - inList(a) || isDone(a) - isDone(b) || b.rec - a.rec || (a.byWeek || 99) - (b.byWeek || 99));
+  const key = prepPer + '|' + prepWho + '|' + q, keep = KEEP && PREP_ORDER && PREP_ORDER.key === key ? PREP_ORDER.ids : null;
+  const pass = it => (!q || it.name.includes(q) || (it.why || '').includes(q)) && (prepWho === 0 || (prepWho === 1 ? isMom(it) : prepWho === 2 ? !isMom(it) : inList(it) && !isDone(it) || !!keep && keep.includes(it.id)));
+  let list = (q ? all : pool).filter(pass).sort((a, b) => inList(b) - inList(a) || isDone(a) - isDone(b) || b.rec - a.rec || (a.byWeek || 99) - (b.byWeek || 99));
+  if (keep) { const ix = id => { const i = keep.indexOf(id); return i < 0 ? 1e4 : i; }; list = list.slice().sort((a, b) => ix(a.id) - ix(b.id)); }
+  PREP_ORDER = { key, ids: list.map(i => i.id) }; KEEP = false;
   $('view').innerHTML = `
   <header class="top"><h1 class="big" style="font-size:28px">준비물</h1><span style="display:flex"><button class="ib" data-search aria-label="품목 검색" aria-expanded="${showSearch}">${svg('search')}</button><button class="ib" data-additem aria-label="품목 추가">${svg('plus')}</button></span></header>
   ${showSearch ? `<label class="search">${svg('search', 18)}<span class="sr">품목 검색</span><input id="prepQ" value="${esc(prepQ)}" placeholder="품목 이름으로 찾기" autocomplete="off" enterkeyhint="search"></label>` : ''}
   <div class="ptabs" role="tablist">${PERIODS.map(([k, n]) => `<button role="tab" aria-selected="${prepPer === k}" data-per="${k}">${n}</button>`).join('')}</div>
   <div class="who4">${['전체', '엄마', '아기', '남은 것만'].map((l, i) => `<button aria-pressed="${prepWho === i}" data-who="${i}">${l}</button>`).join('')}</div>
   <div class="pcard rv"><img src="assets/baby_wave.png" alt=""><div><p class="pt"><b>${PERIOD_NAME[prepPer]} 준비</b><span>${pct}%</span></p><div class="bar"><i style="width:${pct}%"></i></div>
-    <a class="pa" href="#room">${done} / ${inc.length} · 체크한 물건은 ${esc(nick())} 방에${svg('chev', 13)}</a></div></div>
+    <a class="pa" href="#room">${PERIOD_NAME[prepPer]} ${done} / ${inc.length} · 체크하면 미니홈에 놓임${svg('chev', 13)}</a></div></div>
   <div class="note rv">${list.length ? list.map(it => checkRow(it)).join('') : `<p class="empty">${q ? '검색 결과 없음' : '남은 품목 없음'}</p>`}</div>
   <button class="btn line wide" style="margin-top:14px" data-additem>${svg('plus', 18)}직접 추가</button>`;
-  const qi = $('prepQ');
+  const qi = $('prepQ'); if (qi && FOCUS_Q) { FOCUS_Q = false; setTimeout(() => qi.focus(), 30); }
   if (qi) { qi.oninput = e => { prepQ = e.target.value; const pos = e.target.selectionStart; renderPrep(); const n = $('prepQ'); n.focus(); n.setSelectionRange(pos, pos); }; }
 }
 function prepRow(it) {
@@ -1064,7 +1110,7 @@ function renderItem() {
     <h1 class="big" style="margin-top:8px">${esc(it.name)}</h1>
     <p class="para" style="margin-top:10px">${esc(g ? g.what : '직접 추가한 품목')}</p>
     ${(it.space === 'baby' || it.space === 'mom') ? `<div class="stage sm rv"><canvas class="roomcv" id="itemRoom" role="img" aria-label="${esc(it.name)}이 놓인 방"></canvas>
-      <div class="roombar"><span>${isDone(it) ? `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 있음` : `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 놓으면`}</span>${isDone(it) ? `<a class="pill" href="${it.space === 'mom' ? '#room-mom' : '#room'}">방 보기${svg('chev', 14)}</a>` : `<button class="pill on" data-place="${esc(it.id)}">내 방에 놓기</button>`}</div></div>` : ''}
+      <div class="roombar"><span>${isDone(it) ? `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 있음` : `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 놓으면`}</span>${isDone(it) ? `<a class="pill" href="${it.space === 'mom' ? '#room-mom' : '#room'}">방 보기${svg('chev', 14)}</a>` : `<span class="meta" style="font-size:13px">준비 완료하면 이 자리에</span>`}</div></div>` : ''}
     <div class="h2"><h2>한눈에 보기</h2></div>
     <dl class="facts">${facts.map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>
     ${inl && it.after && s.done ? `<div class="sec" style="margin-top:14px;background:var(--soft)"><div class="row"><span class="tx"><span class="nm">${AFTER[it.after][0]}</span><span class="sm">첫 사용 전</span></span><button class="chk" aria-pressed="${!!s.after}" data-after="${esc(it.id)}" aria-label="${AFTER[it.after][0]} 완료">${CHK}</button></div></div>` : ''}
@@ -1104,11 +1150,11 @@ function renderRoom() {
   if (decoTab === 'wd') opts = ['L', 'R'].map(sd => Object.entries(WDS).map(([k, n]) => swatch('wd' + sd, k, `${sd === 'L' ? '왼쪽' : '오른쪽'} ${n}`, 'background:var(--soft)', D[sd] === k, k === 'none' ? svg('x', 18) : `<img src="${M.wallDeco[k].icon}" alt="">`)).join('')).join('');
   if (decoTab === 'deco') opts = Object.entries(M.deco).map(([k, d]) => swatch('deco', k, d.label, 'background:var(--soft)', (D.items || []).some(x => x.t === k), `<img src="${d.src}" alt="" style="width:auto;height:34px">`)).join('');
   $('view').innerHTML = `
-  <header class="top back"><a class="ib" href="#home" aria-label="뒤로">${svg('back')}</a><span style="font-size:17px;font-weight:600">미니룸</span><button class="ib" data-snap aria-label="방 사진 저장">${svg('share', 20)}</button></header>
+  <header class="top back"><button class="ib" data-back="home" aria-label="뒤로">${svg('back')}</button><span style="font-size:17px;font-weight:600">미니홈</span><button class="ib" data-snap aria-label="방 사진 저장">${svg('share', 20)}</button></header>
   <div class="tabs" role="tablist">${[['baby', `${nick()} 방`], ['mom', `${role() === '아빠' ? '엄마' : role()} 방`]].map(([k, l]) => `<button role="tab" aria-selected="${v === k}" data-room="${k}">${esc(l)}</button>`).join('')}</div>
   <div style="margin-top:22px"><canvas class="roomcv" id="bigRoom" role="img" aria-label="${v === 'baby' ? esc(nick()) + ' 방' : '엄마 방'}. 가구를 누르면 품목 정보로 이동"></canvas></div>
   <p class="rhint">+ 자리나 가구 탭에서 놓기 · 소품은 끌어서 옮기기</p>
-  <div class="roombar" style="margin-top:10px"><span><b style="font:var(--hw) 22px/1 var(--head)">${c.done}</b> / ${c.total}</span><a class="go" href="#prep" style="text-decoration:none">추가${svg('chev', 15)}</a></div>
+  <div class="roombar" style="margin-top:10px"><span>${v === 'baby' ? esc(nick()) + ' 방' : '엄마 방'} 물건 <b style="font:var(--hw) 22px/1 var(--head)">${c.done}</b> / ${c.total}</span><a class="go" href="#prep" style="text-decoration:none">추가${svg('chev', 15)}</a></div>
   ${newest.length ? `<div class="h2"><h2>새로 들어온 것</h2></div><div class="newin">${newest.map(i => `<div><img src="${ic(i)}" alt="">${esc(i.name)}</div>`).join('')}</div>` : ''}
   <div class="decosheet">
     <h2 style="margin:0;font:var(--hw) 19px/1.3 var(--head)">꾸미기</h2>
@@ -1220,9 +1266,9 @@ function roomTap(cv, v, e) {
 function openRoomItem(it) {
   const s = st(it.id), room = it.space === 'mom' ? '엄마 방' : `${nick()} 방`, done = isDone(it);
   const head = `<div class="pitem"><img src="${ic(it)}" alt=""><div><b>${esc(it.name)}</b><span>${done ? (afterDue(it) ? `준비 완료 · ${AFTER[it.after][0]} 남음` : '준비 완료') : '준비 전'}</span></div></div>`;
-  if (!done) return openPop('알림', `${head}<p>${esc(josa(it.name, '을', '를'))} ${esc(room)}에 놓을까?</p><small>놓으면 준비물에도 준비 완료로 체크</small>`,
+  if (!done) return openPop('미니홈', `${head}<p>${esc(room)}에 놓기</p><small>놓으면 준비물도 준비 완료로 체크</small>`,
     `<button class="pb" data-close>취소</button><a class="pb ln" href="#item-${esc(it.slug)}">정보</a><button class="pb pri" data-place="${esc(it.id)}">놓기</button>`);
-  openPop('알림', `${head}${it.after ? `<button class="prow" data-after="${esc(it.id)}" data-reopen="1" aria-pressed="${!!s.after}">${CHK}<span>${AFTER[it.after][0]} 완료</span></button>` : ''}<p>${esc(josa(it.name, '을', '를'))} ${esc(room)}에서 뺄까?</p><small>빼면 준비물에서 준비 전으로 변경</small>`,
+  openPop('알림', `${head}${it.after ? `<button class="prow" data-after="${esc(it.id)}" data-reopen="1" aria-pressed="${!!s.after}">${CHK}<span>${AFTER[it.after][0]} 완료</span></button>` : ''}<p>${esc(room)}에서 빼기</p><small>빼면 준비물도 준비 전으로 변경</small>`,
     `<button class="pb" data-close>취소</button><a class="pb ln" href="#item-${esc(it.slug)}">정보</a><button class="pb warn" data-unroom="${esc(it.id)}">빼기</button>`);
 }
 function swatch(kind, k, label, style, on, inner = '') {
@@ -1410,27 +1456,24 @@ async function webClick(d) {
 
 /* ================= 마이 ================= */
 function renderMy() {
-  Object.keys(FONTS).forEach(loadFont);
-  const p = preg();
+  const p = cur();
   $('view').innerHTML = `
   <header class="top"><span></span><span></span></header>
   <h1 class="big">마이</h1>
   <div class="sec" style="margin-top:20px;padding:20px 18px">
     <div style="display:flex;align-items:center;gap:16px">
       <button data-myphoto aria-label="프로필 사진 바꾸기" style="position:relative">${avatarHTML(true)}</button>
-      <div style="flex:1;min-width:0"><p style="margin:0;font:var(--hw) 22px/1.3 var(--head)">${esc(home())}</p><p class="meta" style="margin-top:4px;font-size:14px">${p ? `${p.week}주 ${p.day}일 · ${esc(shortDue())} 예정` : '출산 예정일 미입력'}</p></div>
+      <div style="flex:1;min-width:0"><p style="margin:0;font:var(--hw) 22px/1.3 var(--head)">${esc(home())}</p><p class="meta" style="margin-top:4px;font-size:14px">${isBorn() ? `만난 지 ${bornDays()}일` : p ? `${p.week}주 ${p.day}일 · ${esc(shortDue())} 예정` : '출산 예정일 미입력'}</p></div>
     </div>
     ${S.photo ? `<button class="more" data-unmyphoto style="margin-top:8px">사진 지우기</button>` : `<p class="meta" style="font-size:13px;margin-top:12px">프로필 사진 추가</p>`}
     <label class="field"><span>태명</span><input class="inp" id="mNick" maxlength="10" value="${esc(S.profile.nick)}" placeholder="예: 콩이" autocomplete="off"></label>
     <label class="field"><span>출산 예정일</span><input class="inp" type="date" id="mDue" value="${esc(S.profile.due)}"></label>
+    ${isBorn() || (p && p.left <= 28) ? `<label class="field"><span>출산일</span><input class="inp" type="date" id="mBorn" value="${esc(S.profile.born || '')}" max="${ymd(today())}"></label>` : ''}
     <div class="field"><span>나는</span><div class="seg" id="mRole">${['엄마', '아빠', '가족'].map(r => `<button aria-pressed="${role() === r}" data-role="${r}">${r}</button>`).join('')}</div></div>
   </div>
   <div class="h2"><h2>화면 설정</h2></div>
   <div class="sec" style="padding:18px">
-    <p style="margin:0 0 12px;font-size:13px;font-weight:600;color:var(--sub)">배경 색</p>
-    <div class="swatches" style="grid-template-columns:repeat(6,minmax(0,1fr))">${Object.entries(BGS).map(([k, b]) => `<button class="sw" data-bg="${k}" aria-pressed="${S.theme.bg === k}"><span style="background:${b.bg};width:44px;height:44px"></span>${b.name}</button>`).join('')}</div>
-    <p style="margin:24px 0 4px;font-size:13px;font-weight:600;color:var(--sub)">글씨체</p>
-    <div>${Object.entries(FONTS).map(([k, f]) => `<button class="fontrow" data-font="${k}" aria-pressed="${S.theme.font === k}"><span class="tx"><span class="smp" style="font-family:${f.head};font-weight:${f.w}">${esc(home())} 34주</span><small>${f.name} · ${f.desc}</small></span><span class="radio"></span></button>`).join('')}</div>
+    <div class="presets">${PRESETS.map(([k, n, bg, font]) => { const B = BGS[bg], on = S.theme.bg === bg && S.theme.font === font; return `<button class="preset" data-preset="${k}" aria-pressed="${on}"><span style="background:${B.bg};border-color:${B.acc}"><b style="font-family:${FONTS[font].head};font-weight:${FONTS[font].w};color:${B.acc}">가</b></span>${n}</button>`; }).join('')}</div>
   </div>
   ${WEB ? accountHTML() : ''}
   <div class="h2"><h2>데이터</h2></div>
@@ -1439,16 +1482,18 @@ function renderMy() {
     <button class="menu danger" data-reset>모든 기록 지우기${svg('chev', 18)}</button>
   </div>
   <p class="src" style="text-align:center;margin-top:28px">${SYNC.on ? (SYNC.ready ? '내 계정에 저장 · 다른 기기에서도 그대로' : '계정 기록 불러오는 중') : storageOk ? '기록은 이 기기에 저장됨 · 로그인 시 계정에 저장' : '이 기기에 저장 불가'}</p>`;
-  const save = () => { S.profile.nick = $('mNick').value.trim().slice(0, 10); S.profile.due = $('mDue').value || ''; persist(); };
-  $('mNick').onchange = () => { save(); renderMy(); toast('저장 완료'); };
-  $('mDue').onchange = () => { save(); renderMy(); toast('저장 완료'); };
+  $('mNick').onchange = () => { S.profile.nick = $('mNick').value.trim().slice(0, 10); persist(); renderMy(); toast('저장 완료'); };
+  $('mDue').onchange = () => { const v = $('mDue').value || ''; if (v === (S.profile.due || '')) return; if (!dueOk(v)) { $('mDue').value = S.profile.due || ''; toast('예정일 확인 · 오늘부터 41주 안의 날짜'); return; } S.profile.due = v; prepPer = null; persist(); renderMy(); toast('저장 완료'); };
+  const mb = $('mBorn'); if (mb) mb.onchange = () => { const v = mb.value || ''; if (v && parseD(v) > today()) { mb.value = S.profile.born || ''; toast('출산일 확인 · 오늘 이전 날짜'); return; } S.profile.born = v; prepPer = null; persist(); renderMy(); toast(v ? '출산일 저장 · 육아 모드' : '출산일 지움'); };
 }
 
 /* ================= sheet ================= */
-function openSheet(html, pop) { $('sheetBody').innerHTML = html; const d = $('sheet'); d.classList.toggle('pop', !!pop); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); }
+let SHEET_AT = 0;
+let SHEET_T = 0;
+function openSheet(html, pop) { SHEET_T = performance.now(); const ev = window.event; SHEET_AT = ev && /^(pointer|touch|mouse)(up|down|end|start)$/.test(ev.type) ? performance.now() : 0; $('sheetBody').innerHTML = html; const d = $('sheet'); d.classList.toggle('pop', !!pop); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); }
 function openPop(title, body, acts) { openSheet(`<div class="ptitle"><span id="sheetTitle">${esc(title)}</span><button class="px" data-close aria-label="닫기">${svg('x', 16)}</button></div><div class="pbody">${body}</div><div class="pacts">${acts}</div>`, true); }
 function closeSheet() { const d = $('sheet'); if (d.open) d.close(); }
-$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
+$('sheet').addEventListener('click', e => { if (performance.now() - SHEET_T < 250) { e.preventDefault(); e.stopPropagation(); return; } if (SHEET_AT && performance.now() - SHEET_AT < 700) { SHEET_AT = 0; e.preventDefault(); e.stopPropagation(); return; } SHEET_AT = 0; if (e.target === $('sheet')) closeSheet(); });
 function confirmSheet(title, msg, okLabel, fn) {
   openSheet(`<h3 id="sheetTitle">${esc(title)}</h3><p class="para" style="margin-top:8px">${esc(msg)}</p><div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-ok>${esc(okLabel)}</button></div>`);
   $('sheetBody').querySelector('[data-ok]').onclick = fn;
@@ -1459,20 +1504,24 @@ let pickFor = null;
 document.addEventListener('click', async e => {
   const b = e.target.closest('button,a'); if (!b) { const row = e.target.closest('.crow[data-href]'); if (row && !$('sheet').open) location.hash = row.dataset.href; return; }
   const d = b.dataset;
+  if ('born' in d) { openPop('출산 기록', `<p>${esc(nick())} 만난 날</p><label><span class="sr">출산일</span><input class="inp" type="date" id="bornIn" value="${ymd(today())}" max="${ymd(today())}" style="margin-top:10px"></label><small>기록하면 신생아 준비물과 육아 일기로 전환</small>`, `<button class="pb" data-close>취소</button><button class="pb pri" data-bornsave>기록</button>`); return; }
+  if ('bornsave' in d) { const v = $('bornIn').value; if (!v || parseD(v) > today()) { toast('출산일 확인'); return; } S.profile.born = v; prepPer = null; persist(); closeSheet(); ENTER = true; render(); toast('출산일 저장 · 육아 모드'); return; }
+  if ('gosearch' in d) { showSearch = true; FOCUS_Q = true; go('prep'); return; }
   if (d.go) { go(d.go); return; }
   if ('close' in d) { closeSheet(); return; }
   if ('baby' in d) { SAYOPEN = !SAYOPEN; clearTimeout(SAYT); if (HOMEL) { HOMEL.sayOpen = SAYOPEN; overlays(HOMEL); } return; }
   if (d.spot) { openRoomItem(byId(d.spot)); return; }
   if (d.cont) { openContainer(d.cont); return; }
   if (d.place) { const it = byId(d.place); SPARK = it.id; setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); syncNow(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
-  if (d.tog) { const it = byId(d.tog), on = !isDone(it); setItem(it.id, { done: on }); if (on) POP = it.id; if (on) { const inRoom = (it.space === 'baby' || it.space === 'mom') && route !== 'room'; toast(it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`, inRoom ? { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' } : null); } render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
+  if (d.tog) { const it = byId(d.tog), on = !isDone(it), prev = clone(S.items[it.id]); setItem(it.id, { done: on }); KEEP = route === 'prep'; if (on) POP = it.id; UNDO = () => { const v = { ...S.items }; if (prev) v[it.id] = prev; else delete v[it.id]; S.items = v; persist(); KEEP = route === 'prep'; render(); toast('되돌림'); }; toast(on ? (it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`) : `${it.name} 체크 해제`, { label: '되돌리기', undo: true }); render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
   if (d.after) { const it = byId(d.after); setItem(it.id, { after: !st(it.id).after }); render(); if (d.reopen) openRoomItem(it); return; }
   if (d.unroom) { const it = byId(d.unroom); setItem(it.id, { done: false, after: false }); closeSheet(); render(); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); return; }
-  if (d.inc) { const it = byId(d.inc); setItem(it.id, { decision: 'include' }); toast(`${it.name} 담기 완료`); render(); return; }
+  if (d.inc) { const it = byId(d.inc), prev = clone(S.items[it.id]); setItem(it.id, { decision: 'include' }); KEEP = route === 'prep'; UNDO = () => { const v = { ...S.items }; if (prev) v[it.id] = prev; else delete v[it.id]; S.items = v; persist(); KEEP = route === 'prep'; render(); toast('되돌림'); }; toast(`${it.name} 담기 완료`, { label: '되돌리기', undo: true }); render(); return; }
+  if ('undo' in d) { const f = UNDO; UNDO = null; $('toast').hidden = true; if (f) f(); return; }
   if (d.exclude) { const it = byId(d.exclude); confirmSheet(`${it.name} 제외`, '준비물 목록과 방에서 제외 · 다시 담기 가능', '제외', () => { setItem(it.id, { decision: 'excluded', done: false }); closeSheet(); toast('제외 완료'); go('prep'); }); return; }
   if (d.itemmenu) { const it = byId(d.itemmenu), inl = inList(it); openSheet(`<h3 id="sheetTitle">${esc(it.name)}</h3><div style="margin-top:8px">${inl ? `<button class="menu" data-exclude="${esc(it.id)}">내 준비물에서 제외</button>` : `<button class="menu" data-inc="${esc(it.id)}">내 준비물에 담기</button>`}${it.custom ? `<button class="menu danger" data-delcustom="${esc(it.id)}">품목 삭제</button>` : ''}</div>`); return; }
   if (d.delcustom) { confirmSheet('품목 삭제', '직접 추가한 품목 삭제', '삭제', () => { S.custom = S.custom.filter(c => c.id !== d.delcustom); delete S.items[d.delcustom]; persist(); closeSheet(); go('prep'); }); return; }
-  if ('back' in d) { history.length > 1 ? history.back() : go('prep'); return; }
+  if ('back' in d) { NAVN > 0 ? history.back() : go(d.back || 'prep'); return; }
   if (WEB && await webClick(d)) return;
   if ('share' in d) { const url = location.href; try { if (navigator.share) { await navigator.share({ title: document.title, url }); return; } await navigator.clipboard.writeText(url); toast('링크 복사 완료'); } catch (err) { } return; }
   if (d.ptab) { prepTab = +d.ptab; renderPrep(); return; }
@@ -1488,8 +1537,9 @@ document.addEventListener('click', async e => {
       <div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-addsave>추가</button></div>`);
     setTimeout(() => $('aName') && $('aName').focus(), 50); return;
   }
-  if ('addsave' in d) { const name = $('aName').value.trim(); if (!name) { $('aName').focus(); return; } const cat = $('aCat').querySelector('[aria-pressed="true"]').dataset.k, id = 'custom_' + Date.now().toString(36); S.custom.push({ id, name, cat }); S.items[id] = { decision: 'include', done: false, after: false }; persist(); closeSheet(); toast(`${name} 추가 완료`); render(); return; }
+  if ('addsave' in d) { const name = $('aName').value.trim(); if (!name) { $('aName').focus(); return; } const cat = $('aCat').querySelector('[aria-pressed="true"]').dataset.k, id = 'custom_' + Date.now().toString(36); S.custom.push({ id, name, cat, per: route === 'prep' && prepPer ? prepPer : 'late' }); S.items[id] = { decision: 'include', done: false, after: false }; persist(); closeSheet(); toast(`${name} 추가 완료`); render(); return; }
   if (b.closest('#aCat,#pKind')) { b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
+  if (d.preset) { const pr = PRESETS.find(x => x[0] === d.preset); if (pr) { S.theme = { ...S.theme, bg: pr[2], font: pr[3] }; applyTheme(); persist(); renderMy(); } return; }
   if (d.role) { S.profile.role = d.role; persist(); renderMy(); return; }
   if (d.room) { roomV = d.room; go(d.room === 'mom' ? 'room-mom' : 'room'); return; }
   if (d.dtab) { decoTab = d.dtab; renderRoom(); return; }
@@ -1521,7 +1571,7 @@ document.addEventListener('click', async e => {
   if (d.bg) { S.theme.bg = d.bg; persist(); applyTheme(); renderMy(); return; }
   if (d.font) { S.theme.font = d.font; persist(); applyTheme(); renderMy(); return; }
   if ('csv' in d) { await offer('준비물.csv', csvText()); return; }
-  if ('reset' in d) { confirmSheet('모든 기록 삭제', '준비물 체크, 방 꾸미기, 일기 전체 삭제 · 복구 불가', '모두 삭제', () => { const th = S.theme, ids = S.diary.map(x => x.id); S = blank(); S.theme = th; persist(); if (diaryCol) ids.forEach(id => diaryCol.doc(id).delete().catch(() => {})); closeSheet(); toast('삭제 완료'); go('home'); }); return; }
+  if ('reset' in d) { confirmSheet('모든 기록 삭제', '준비물 체크, 방 꾸미기, 일기, 가족 글, 이야기 글, 프로필 사진 전체 삭제 · 복구 불가', '모두 삭제', () => { const th = S.theme, ids = S.diary.map(x => x.id); S = blank(); S.theme = th; persist(); if (diaryCol) ids.forEach(id => diaryCol.doc(id).delete().catch(() => {})); closeSheet(); toast('삭제 완료'); go('home'); }); return; }
 });
 $('fileIn').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1587,7 +1637,7 @@ async function flushMain() {
   const p = mainPayload(), key = JSON.stringify(p); if (key === SYNC.last) return;
   SYNC.saving = true;
   try { await mainRef.set({ ...p, up: S.up || Date.now() }); SYNC.last = key; }
-  catch (e) { toast(e && e.code === 'quota_exceeded' ? '저장 공간 부족' : `계정 저장 실패 · 이 기기에만 보관 (${String(e && (e.code || e.message) || '').slice(0, 30)})`); }
+  catch (e) { toast(e && e.code === 'quota_exceeded' ? '저장 공간 부족' : '계정 저장 실패 · 이 기기에만 보관'); }
   SYNC.saving = false;
   if (SYNC.again) { SYNC.again = false; flushMain(); }
 }
