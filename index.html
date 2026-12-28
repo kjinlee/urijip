@@ -476,6 +476,103 @@ dialog.sheet.pop .grip{display:none}
 .preset span{width:56px;height:56px;border-radius:16px;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:22px}
 .preset[aria-pressed="true"]{background:var(--soft);color:var(--ink)}
 .tact{font:inherit;color:inherit}
+/* ===== A ===== */
+.a-hname{margin-top:4px}
+.a-statrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.a-stat{margin:0;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.a-stat b{font-weight:700;color:var(--acc)}
+.a-bornlink{display:flex;align-items:center;gap:2px;min-height:44px;margin:-8px -6px -8px 0;padding:0 6px;font-size:13px;font-weight:600;color:var(--acc);white-space:nowrap}
+.a-hname .nmh{margin:2px 0 0;font-size:40px;line-height:1.1;word-break:keep-all;overflow-wrap:anywhere}
+.a-hname .nmh.a-long{font-size:30px}
+.a-ic{position:relative;flex:none;display:flex}
+.a-ic>span{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--acc);border:2px solid var(--card)}
+.today.a-done .cn{color:var(--ink)}
+.tacts .btn{padding-left:10px;padding-right:10px;white-space:nowrap}
+.tacts .btn.pri{flex:2}
+.hfirst b{word-break:keep-all}
+.tacts.a-wait{pointer-events:none}
+.today .ct,.today .cn,.a-guide .tt,.a-guide .mt{word-break:keep-all;overflow-wrap:anywhere}
+.today .cn{min-height:44px;margin:-9px 0}
+.a-more{min-height:44px;margin:-4px 0}
+/* ===== B ===== */
+.ptabs button{height:44px}
+.ptabs button[aria-selected="true"]{height:46px}
+.pcard .pa{min-height:44px;margin:0 0 -8px}
+.b-filter{gap:4px;margin-top:8px}
+.b-filter button{min-width:44px;min-height:44px;padding:0 10px}
+.b-filter button:first-child{margin-left:-10px}
+.b-row{align-items:center;padding:8px 0;min-height:64px}
+.b-row .chk.l{width:44px;height:44px;margin:0 0 0 -10px;justify-content:center}
+.b-row .cl{gap:6px}
+.b-row .cn{min-height:44px;margin:-12px 0;padding-right:4px}
+.b-row .sp{flex:1}
+.b-row .kb{margin:-12px -12px -12px -4px}
+.b-row .ct{margin-top:2px}
+.b-out .cn{color:var(--sub)}
+.b-add,.addbtn.b-add2{flex:none;min-width:56px;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--edge);background:var(--card);font-size:14px;font-weight:700;color:var(--acc)}
+.b-out .b-add{margin-right:-4px}
+.b-more{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:12px;border:1px dashed #B9CCE0;border-radius:14px;background:var(--card);font-size:14px;font-weight:700;color:var(--sub)}
+.b-more svg{transform:rotate(90deg);color:var(--mute)}
+.b-more[aria-expanded="true"] svg{transform:rotate(-90deg)}
+.b-morelist{margin-top:8px}
+.b-lab{margin:16px 2px 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.b-lab:empty{display:none}
+.b-addbtn{flex:none;height:52px;min-height:52px;margin-top:14px}
+.b-addq{flex:none;height:52px;margin:0 0 14px;color:var(--acc);font-weight:700;overflow-wrap:anywhere}
+.b-ph{flex-wrap:wrap;gap:4px 12px}
+.b-pnote{font-size:12.5px;color:var(--sub)}
+.b-prods{border-top:1px solid var(--line)}
+.b-prod{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.b-ptx{flex:1;min-width:0;display:flex;flex-direction:column}
+.b-pbr{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.b-ad{font-style:normal;padding:1px 5px;border-radius:5px;border:1px solid var(--edge);background:var(--soft);font-size:10.5px;font-weight:700;color:var(--sub)}
+.b-pnm{font-size:15px;font-weight:600;line-height:1.35;margin-top:2px}
+.b-ptg{font-size:12.5px;color:var(--sub);margin-top:2px}
+.b-go{flex:none;display:flex;align-items:center;gap:1px;font-size:13px;font-weight:700;color:var(--acc)}
+.b-prods+.art{border-top:0}
+/* ===== C ===== */
+.c-stage{margin-top:8px}
+.c-count{margin-top:6px}
+.c-count b{font:var(--hw) 22px/1 var(--head);color:var(--ink)}
+.c-deco{margin-top:14px;padding-top:14px}
+.c-sws{padding:12px 0 6px;row-gap:10px}
+.c-swh{grid-column:1/-1;margin:2px 0 -4px;font-size:12px;font-weight:700;color:var(--sub)}
+.c-swh~.c-swh{margin-top:6px}
+.c-sws .sw{min-width:0;white-space:nowrap;letter-spacing:-.03em}
+.c-deco .tabs button{min-width:44px;margin-right:6px;padding:0 9px}
+.c-deco .tabs button:first-child{margin-left:-9px}
+.c-count .go{min-height:44px;min-width:44px;margin:-11px -6px -11px 0;padding:0 6px 0 10px;justify-content:flex-end}
+.hs.c-bag{height:28px;margin-top:-32px}
+.hs.c-bag::before{inset:-9px -4px}
+.c-pl{font-size:14px!important}
+body:has(.c-deco) .toast:not(:has(.tact)){pointer-events:none}
+.hs.c-today{background:var(--acc);color:#FFFFFF;border-color:var(--acc)}
+.c-tchip{margin:-36px 0 0;transform:translateX(-50%);padding:0 7px;border-radius:9px;background:var(--acc);color:#FFFFFF;font-size:11px;font-weight:700;line-height:18px;white-space:nowrap;pointer-events:none!important}
+.c-cal{width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:10px;background:transparent}
+.c-cal:focus-visible{outline:2px solid var(--acc)}
+.ksay.c-say{padding:7px 11px;background:#FFFFFF;box-shadow:0 3px 0 rgba(59,116,181,.12)}
+.ksay.c-say::after{background:#FFFFFF}
+.c-sayt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ksay.c-band{top:0!important;padding:5px 10px}
+.ksay.c-band .c-sayt{display:block;white-space:nowrap;text-overflow:ellipsis}
+.ksay.c-band::after{display:none}
+@media (prefers-reduced-motion:no-preference){
+.hs.c-today{animation:c-hsp 1.8s ease-in-out infinite}
+@keyframes c-hsp{0%,100%{box-shadow:0 0 0 0 rgba(59,116,181,.45)}50%{box-shadow:0 0 0 11px rgba(59,116,181,0)}}
+}
+/* ===== D ===== */
+h1.big.d-rtitle{margin-top:28px}
+.entry .b.d-clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.d-more{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:14px;font-weight:600;color:var(--acc)}
+.d-addph{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-size:14px;font-weight:600;color:var(--acc)}
+.d-vmenu{margin-top:14px}
+.d-vmenu .menu{border-top:0}
+.d-ver{margin:6px 0 0;text-align:center;font-size:11px;color:var(--mute);opacity:.8}
+.d-visit{padding-top:28px}
+.d-vstage{margin-top:18px}
+.d-vstage .roomcv{margin:0 auto}
+.d-vbaby{height:64px;image-rendering:pixelated;margin-bottom:14px}
+.d-vurl{height:auto;min-height:96px;margin-top:12px;padding:12px 14px;font-size:13px;word-break:break-all;resize:none}
 </style>
 </head>
 <body>
@@ -496,8 +593,8 @@ dialog.sheet.pop .grip{display:none}
 <script src="config.js"></script>
 <script src="uj.js"></script>
 <script>
-const M = {"rooms": {"baby": {"size": [244, 196], "walls": {"cream": "assets/baby_wall_cream.png", "peach_dot": "assets/baby_wall_peach_dot.png", "pink_stripe": "assets/baby_wall_pink_stripe.png", "butter_check": "assets/baby_wall_butter_check.png", "sky_star": "assets/baby_wall_sky_star.png"}, "floors": {"oak": "assets/baby_floor_oak.png", "walnut": "assets/baby_floor_walnut.png", "tile": "assets/baby_floor_tile.png", "carpet": "assets/baby_floor_carpet.png"}, "rugs": {"beige": "assets/baby_rug_beige.png", "round_pink": "assets/baby_rug_round_pink.png", "stripe": "assets/baby_rug_stripe.png"}, "wallDeco": {"L": {"frame": "assets/baby_wd_L_frame.png", "garland": "assets/baby_wd_L_garland.png", "clock": "assets/baby_wd_L_clock.png", "shelf": "assets/baby_wd_L_shelf.png"}, "R": {"frame": "assets/baby_wd_R_frame.png", "garland": "assets/baby_wd_R_garland.png", "clock": "assets/baby_wd_R_clock.png", "shelf": "assets/baby_wd_R_shelf.png"}}, "draw": [{"name": "crib_marker", "src": "assets/baby_crib_marker.png", "bbox": [130, 82, 201, 118], "depth": -2, "show": {"item": "crib", "done": false}, "hit": {"item": "crib"}}, {"name": "table_marker", "src": "assets/baby_table_marker.png", "bbox": [186, 109, 229, 131], "depth": -2, "show": {"item": "changing_table", "done": false}, "hit": {"item": "changing_table"}}, {"name": "play_mat", "src": "assets/baby_play_mat.png", "bbox": [73, 122, 122, 152], "depth": -1, "show": {"item": "play_mat", "done": true}, "hit": {"item": "play_mat"}}, {"name": "wardrobe", "src": "assets/baby_wardrobe.png", "bbox": [81, 10, 140, 99], "depth": 38.0, "show": {"group": "wardrobe", "stored": false}, "hit": {"container": "wardrobe"}}, {"name": "wardrobe_ajar", "src": "assets/baby_wardrobe_ajar.png", "bbox": [81, 10, 140, 106], "depth": 38.0, "show": {"group": "wardrobe", "stored": true}, "hit": {"container": "wardrobe"}}, {"name": "dresser", "src": "assets/baby_dresser.png", "bbox": [41, 64, 94, 118], "depth": 79.0, "show": {"always": true}, "hit": {"container": "shelf"}}, {"name": "bottle_ghost", "src": "assets/baby_bottle_ghost.png", "bbox": [69, 64, 73, 76], "depth": 79.1, "show": {"item": "bottle", "done": false}, "hit": {"item": "bottle"}}, {"name": "bottle", "src": "assets/baby_bottle.png", "bbox": [68, 63, 74, 77], "depth": 79.1, "show": {"item": "bottle", "done": true}, "hit": {"item": "bottle"}}, {"name": "steril", "src": "assets/baby_steril.png", "bbox": [53, 69, 65, 80], "depth": 79.2, "show": {"item": "sterilizer", "done": true}, "hit": {"item": "sterilizer"}}, {"name": "crib", "src": "assets/baby_crib.png", "bbox": [128, 49, 203, 120], "depth": 71.0, "show": {"item": "crib", "done": true}, "hit": {"item": "crib"}}, {"name": "mobile", "src": "assets/baby_mobile.png", "bbox": [155, 40, 176, 64], "depth": 71.1, "show": {"item": "mobile", "done": true}, "hit": {"item": "mobile"}}, {"name": "table", "src": "assets/baby_table.png", "bbox": [185, 78, 230, 132], "depth": 111.0, "show": {"item": "changing_table", "done": true}, "hit": {"item": "changing_table"}}, {"name": "tub", "src": "assets/baby_tub.png", "bbox": [149, 118, 186, 146], "depth": 143.0, "show": {"item": "baby_tub", "done": true}, "hit": {"item": "baby_tub"}}, {"name": "bouncer", "src": "assets/baby_bouncer.png", "bbox": [71, 97, 98, 125], "depth": 106.0, "show": {"item": "bouncer", "done": true}, "hit": {"item": "bouncer"}}, {"name": "stroller", "src": "assets/baby_stroller.png", "bbox": [128, 125, 155, 161], "depth": 179.0, "show": {"item": "stroller", "done": true}, "hit": {"item": "stroller"}}, {"name": "basket1", "src": "assets/baby_basket1.png", "bbox": [55, 120, 84, 146], "depth": 147.0, "show": {"group": "wardrobe", "unwashed": 1}, "hit": {"group": "wash"}}, {"name": "basket2", "src": "assets/baby_basket2.png", "bbox": [55, 120, 84, 146], "depth": 147.0, "show": {"group": "wardrobe", "unwashed": 2}, "hit": {"group": "wash"}}, {"name": "basket3", "src": "assets/baby_basket3.png", "bbox": [55, 120, 84, 146], "depth": 147.0, "show": {"group": "wardrobe", "unwashed": 3}, "hit": {"group": "wash"}}], "structure": "assets/baby_structure.png", "home": [60, 62], "spots": {"wardrobe": [32, 26], "shelf": [30, 68], "crib": [57, 34], "mobile": [57, 34], "changing_table": [98, 32], "bottle": [30, 62], "sterilizer": [30, 74], "wash": [60, 104], "baby_tub": [94, 64], "bouncer": [46, 74], "play_mat": [62, 92], "stroller": [86, 80]}, "floorCenter": [58, 66]}, "mom": {"size": [244, 196], "walls": {"cream": "assets/mom_wall_cream.png", "peach_dot": "assets/mom_wall_peach_dot.png", "pink_stripe": "assets/mom_wall_pink_stripe.png", "butter_check": "assets/mom_wall_butter_check.png", "sky_star": "assets/mom_wall_sky_star.png"}, "floors": {"oak": "assets/mom_floor_oak.png", "walnut": "assets/mom_floor_walnut.png", "tile": "assets/mom_floor_tile.png", "carpet": "assets/mom_floor_carpet.png"}, "rugs": {"beige": "assets/mom_rug_beige.png", "round_pink": "assets/mom_rug_round_pink.png", "stripe": "assets/mom_rug_stripe.png"}, "wallDeco": {"L": {"frame": "assets/mom_wd_L_frame.png", "garland": "assets/mom_wd_L_garland.png", "clock": "assets/mom_wd_L_clock.png", "shelf": "assets/mom_wd_L_shelf.png"}, "R": {"frame": "assets/mom_wd_R_frame.png", "garland": "assets/mom_wd_R_garland.png", "clock": "assets/mom_wd_R_clock.png", "shelf": "assets/mom_wd_R_shelf.png"}}, "draw": [{"name": "nightstand", "src": "assets/mom_nightstand.png", "bbox": [85, 52, 116, 91], "depth": 36.0, "show": {"always": true}}, {"name": "bed", "src": "assets/mom_bed.png", "bbox": [35, 53, 128, 131], "depth": 85.0, "show": {"always": true}}, {"name": "nursing_pillow", "src": "assets/mom_nursing_pillow.png", "bbox": [63, 88, 96, 110], "depth": 85.1, "show": {"item": "nursing_pillow", "done": true}, "hit": {"item": "nursing_pillow"}}, {"name": "suitcase", "src": "assets/mom_suitcase.png", "bbox": [79, 103, 135, 154], "depth": 151.0, "show": {"packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_mom_underwear", "src": "assets/mom_sc_mom_underwear.png", "bbox": [91, 119, 112, 134], "depth": 151.1, "show": {"item": "mom_underwear", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_toiletries", "src": "assets/mom_sc_toiletries.png", "bbox": [104, 126, 127, 142], "depth": 151.1, "show": {"item": "toiletries", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_phone_charger", "src": "assets/mom_sc_phone_charger.png", "bbox": [83, 124, 103, 138], "depth": 151.1, "show": {"item": "phone_charger", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_maternity_pad", "src": "assets/mom_sc_maternity_pad.png", "bbox": [96, 131, 118, 146], "depth": 151.1, "show": {"item": "maternity_pad", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "suitcase_closed", "src": "assets/mom_suitcase_closed.png", "bbox": [191, 84, 224, 132], "depth": 117.0, "show": {"packed": true}, "hit": {"container": "carrier"}}], "structure": "assets/mom_structure.png", "home": [70, 56], "spots": {"carrier": [66, 100], "carrier_packed": [94, 34], "nursing_pillow": [52, 64]}, "floorCenter": [70, 52]}}, "interiors": {"wardrobe": {"size": [195, 186], "bg": "assets/wardrobe_bg.png", "slots": [[46, 40], [72, 40], [98, 40], [124, 40], [150, 40], [46, 78], [72, 78], [98, 78], [124, 78], [150, 78], [46, 105], [72, 105], [98, 105], [124, 105], [150, 105]], "hang": 1}, "shelf": {"size": [195, 186], "bg": "assets/shelf_bg.png", "slots": [[44, 33], [71, 33], [98, 33], [125, 33], [152, 33], [44, 67], [71, 67], [98, 67], [125, 67], [152, 67], [44, 101], [71, 101], [98, 101], [125, 101], [152, 101], [44, 135], [71, 135], [98, 135], [125, 135], [152, 135]]}, "carrier": {"size": [195, 186], "bg": "assets/carrier_bg.png", "slots": [[30, 108], [57, 108], [84, 108], [111, 108], [138, 108], [165, 108], [30, 130], [57, 130], [84, 130], [111, 130], [138, 130], [165, 130], [30, 67], [57, 67], [84, 67], [111, 67], [138, 67], [165, 67]]}}, "deco": {"plant": {"src": "assets/deco_plant.png", "size": [14, 21], "anchor": [7, 18], "label": "화분"}, "bear": {"src": "assets/deco_bear.png", "size": [13, 21], "anchor": [6, 18], "label": "곰 인형"}, "cushion": {"src": "assets/deco_cushion.png", "size": [16, 12], "anchor": [8, 9], "label": "방석"}, "blocks": {"src": "assets/deco_blocks.png", "size": [14, 16], "anchor": [7, 13], "label": "쌓기 블록"}, "lamp": {"src": "assets/deco_lamp.png", "size": [11, 29], "anchor": [5, 26], "label": "스탠드"}, "horse": {"src": "assets/deco_horse.png", "size": [16, 23], "anchor": [8, 20], "label": "흔들말"}, "duck": {"src": "assets/deco_duck.png", "size": [11, 13], "anchor": [5, 10], "label": "오리 인형"}}, "wallDeco": {"frame": {"icon": "assets/wdicon_frame.png"}, "garland": {"icon": "assets/wdicon_garland.png"}, "clock": {"icon": "assets/wdicon_clock.png"}, "shelf": {"icon": "assets/wdicon_shelf.png"}}, "skins": {"plain": {"src": "assets/skin_plain.png", "color": "#F4F1EA"}, "cloud": {"src": "assets/skin_cloud.png", "color": "#DCEAF4"}, "dot": {"src": "assets/skin_dot.png", "color": "#F8E8EA"}, "night": {"src": "assets/skin_night.png", "color": "#2F3652"}}, "tiles": {}};
-const DATA = {"cats": [["sleep", "수면"], ["feed", "수유"], ["hygiene", "위생"], ["bath", "목욕"], ["clothes", "옷"], ["out", "외출"], ["play", "놀이"], ["bag", "출산가방"], ["etc", "기타"]], "catIntro": {"sleep": "아기 잠자리와 침구. 안전한 수면 환경이 우선.", "feed": "젖병·세척·수유 보조용품. 수유 방식에 따라 필요량이 크게 다름.", "hygiene": "기저귀·건강 관리용품. 매일 쓰는 소모품 위주.", "bath": "신생아 목욕용품. 공간과 동선 먼저 확인.", "clothes": "신생아 옷. 첫 사용 전 세탁 권장.", "out": "퇴원·외출 이동용품. 카시트는 퇴원 전 준비.", "play": "깨어 있는 시간용 놀이용품. 대부분 선택.", "bag": "입원·조리원용 출산가방. 병원·조리원 제공 물품 먼저 확인."}, "items": [{"id": "crib", "name": "아기침대", "cat": "sleep", "place": "room:baby", "rec": true, "after": null, "byWeek": 34, "why": "아기 전용 잠자리", "slug": "baby-crib", "info": {"what": "아기 혼자 자는 평평한 잠자리", "why": "어른 침대와 분리된 아기 전용 수면 공간", "when": "조립·설치 시간 고려해 출산 몇 주 전", "how": "매트리스가 프레임에 빈틈없이 맞는지 · 조립 설명서대로 고정", "warn": "똑바로 눕혀 재우기 · 잠자리에 베개·쿠션·인형 두지 않기 · 너무 폭신한 침구 피하기 · 같은 방이어도 아기 침대는 따로", "src": {"label": "질병관리청 국가건강정보포털 · 영아돌연사증후군", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5467", "checked": "2026-12-18"}}}, {"id": "swaddle", "name": "속싸개", "cat": "sleep", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 34, "why": "신생아 감싸기용 얇은 천", "slug": "swaddle", "info": {"what": "신생아를 감싸는 얇은 천", "why": "신생아 시기 안기·재우기에 사용", "when": "출산 전 · 첫 사용 전 세탁", "how": "통기성 좋은 면 소재 · 계절에 맞는 두께"}}, {"id": "outer_wrap", "name": "겉싸개", "cat": "sleep", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "외출·퇴원 때 감싸는 두꺼운 천", "slug": "outer-wrap", "info": {"what": "속싸개 위로 감싸는 두꺼운 천", "why": "퇴원·외출 때 보온", "when": "퇴원 날짜 전", "how": "계절 확인 · 카시트에 태울 땐 두께 고려"}}, {"id": "sleep_sack", "name": "수면조끼", "cat": "sleep", "place": "wardrobe", "rec": false, "after": "wash", "byWeek": 36, "why": "이불 대신 입히는 잠옷 조끼", "slug": "sleep-sack", "info": {"what": "이불 대신 입히는 조끼형 잠옷", "why": "덮는 이불 없이 보온", "when": "출산 후 상황 보고 준비해도 됨", "how": "월령·체중 표기 사이즈 · 실내 온도에 맞는 두께"}}, {"id": "mobile", "name": "모빌", "cat": "sleep", "place": "room:baby", "rec": false, "after": null, "byWeek": 36, "why": "침대 위 시각 자극 장난감", "slug": "baby-mobile", "info": {"what": "침대 위에 매다는 장난감", "why": "깨어 있을 때 시각 자극", "when": "선택 · 출산 후 준비해도 됨", "how": "단단한 고정 방식 · 아기 손이 닿지 않는 높이", "warn": "고정 상태 수시 확인"}}, {"id": "waterproof_pad", "name": "방수패드", "cat": "sleep", "place": "shelf", "rec": true, "after": "wash", "byWeek": 35, "why": "매트리스 오염 방지", "slug": "waterproof-pad", "info": {"what": "매트리스 위에 까는 방수 시트", "why": "기저귀 샘·토사물로부터 매트리스 보호", "when": "침대와 함께 · 첫 사용 전 세탁", "how": "매트리스 크기에 맞는 제품 · 여분 1장 이상"}}, {"id": "bottle", "name": "젖병", "cat": "feed", "place": "room:baby", "rec": true, "after": "clean", "byWeek": 35, "why": "수유 방식에 따라 개수 다름", "slug": "baby-bottle", "info": {"what": "분유·유축 모유를 먹이는 병", "why": "수유 방식(모유·분유·혼합)에 따라 필요량 다름", "when": "수유 방식 미정이면 소량 먼저", "how": "첫 사용 전 세척·소독 · 소재별 소독 방법은 제품 설명서 확인"}}, {"id": "nipple", "name": "젖꼭지", "cat": "feed", "place": "shelf", "rec": true, "after": "clean", "byWeek": 35, "why": "젖병 교체용 꼭지", "slug": "bottle-nipple", "info": {"what": "젖병에 끼우는 꼭지", "why": "월령에 따라 단계(구멍 크기)가 다름", "when": "젖병과 함께", "how": "젖병과 호환 규격 확인 · 변형·끈적임 시 교체"}}, {"id": "sterilizer", "name": "젖병소독기", "cat": "feed", "place": "room:baby", "rec": false, "after": null, "byWeek": 36, "why": "열탕 소독으로 대체 가능", "slug": "bottle-sterilizer", "info": {"what": "젖병·젖꼭지 소독·건조 기기", "why": "매일 여러 개 소독할 때 편리", "when": "분유 수유 계획 시 미리", "how": "젖병 소재가 소독 방식(스팀·자외선 등)에 맞는지 확인 · 열탕 소독으로 대체 가능"}}, {"id": "bottle_brush", "name": "젖병솔", "cat": "feed", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "젖병 안쪽 세척", "slug": "bottle-brush", "info": {"what": "젖병 안쪽 세척 솔", "why": "젖병 바닥·목 부분 세척", "when": "젖병과 함께", "how": "젖꼭지용 작은 솔 포함 제품"}}, {"id": "bottle_cleanser", "name": "젖병세정제", "cat": "feed", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "수유용품 전용 세제", "slug": "bottle-cleanser", "info": {"what": "수유용품 전용 세제", "why": "젖병·젖꼭지 세척", "when": "젖병과 함께", "how": "세척 후 충분히 헹구기"}}, {"id": "formula", "name": "분유", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 37, "why": "분유·혼합 수유 시", "slug": "formula", "info": {"what": "분유", "why": "분유·혼합 수유 시 필요", "when": "수유 방식 정한 뒤", "how": "단계(월령) 표기 확인 · 조유 방법은 제품 표기 따르기"}}, {"id": "breast_pump", "name": "유축기", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "모유 유축용", "slug": "breast-pump", "info": {"what": "모유를 짜는 기기", "why": "직수가 어려울 때·외출·복직 대비", "when": "출산 후 필요 확인 뒤 구매·대여 가능", "how": "전동·수동 · 깔때기 사이즈 · 대여 가능 여부"}}, {"id": "nursing_pillow", "name": "수유쿠션", "cat": "feed", "place": "room:mom", "rec": false, "after": null, "byWeek": 36, "why": "수유 자세 보조", "slug": "nursing-pillow", "info": {"what": "수유 자세를 받치는 쿠션", "why": "팔·허리 부담 줄이기", "when": "선택 · 출산 전 또는 후", "how": "커버 분리 세탁 가능 제품", "warn": "수면용 아님 · 쿠션 위에서 재우지 않기"}}, {"id": "burp_cloth", "name": "가제손수건", "cat": "feed", "place": "shelf", "rec": true, "after": "wash", "byWeek": 34, "why": "트림·침 닦기", "slug": "gauze-cloth", "info": {"what": "얇은 면 손수건", "why": "트림·침·수유 때 수시로 사용", "when": "출산 전 · 첫 사용 전 세탁", "how": "넉넉히 준비 · 면 소재"}}, {"id": "bottle_warmer", "name": "보틀워머", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 37, "why": "젖병 데우기", "slug": "bottle-warmer", "info": {"what": "젖병을 데우는 기기", "why": "야간 수유 편의", "when": "선택 · 출산 후 판단", "how": "온도 설정 기능 확인"}}, {"id": "diaper", "name": "기저귀", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "신생아용 사이즈 확인", "slug": "newborn-diaper", "info": {"what": "신생아 기저귀", "why": "하루 여러 번 교체", "when": "출산 전 소량", "how": "신생아용 사이즈 · 금방 사이즈 바뀌니 대량 구매 주의"}}, {"id": "wipes", "name": "물티슈", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "기저귀 교체·손 닦기", "slug": "baby-wipes", "info": {"what": "아기용 물티슈", "why": "기저귀 교체·손 닦기", "when": "출산 전", "how": "성분·두께 확인 · 외출용 소포장"}}, {"id": "changing_table", "name": "기저귀갈이대", "cat": "hygiene", "place": "room:baby", "rec": false, "after": null, "byWeek": 35, "why": "매트로 대체 가능", "slug": "changing-table", "info": {"what": "기저귀 교체용 높은 받침대", "why": "허리 부담 줄이기", "when": "선택 · 공간 보고 결정", "how": "침대나 바닥 매트로 대체 가능", "warn": "아기를 올려 둔 채 자리 비우지 않기"}}, {"id": "diaper_bin", "name": "기저귀 휴지통", "cat": "hygiene", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "냄새 차단 휴지통", "slug": "diaper-bin", "info": {"what": "냄새 차단 휴지통", "why": "기저귀 냄새 관리", "when": "선택", "how": "전용 리필 봉투 가격 확인"}}, {"id": "nail_clipper", "name": "아기 손톱깎이", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 36, "why": "아기 전용 손톱깎이·가위", "slug": "baby-nail-clipper", "info": {"what": "아기 전용 손톱깎이·가위", "why": "손톱이 빨리 자라 얼굴 긁힘", "when": "출산 전", "how": "끝이 둥근 제품 · 자는 동안 깎기 편함"}}, {"id": "thermometer", "name": "체온계", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "아기 체온 확인", "slug": "baby-thermometer", "info": {"what": "아기 체온계", "why": "체온 확인", "when": "출산 전", "how": "측정 방식(귀·이마 등)별 사용법 확인"}}, {"id": "nasal_aspirator", "name": "콧물흡입기", "cat": "hygiene", "place": "shelf", "rec": false, "after": null, "byWeek": 37, "why": "코막힘 때 사용", "slug": "nasal-aspirator", "info": {"what": "콧물을 빼는 도구", "why": "코막힘 때 사용", "when": "선택 · 필요 시", "how": "분리 세척 가능 제품"}}, {"id": "baby_lotion", "name": "아기 로션", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 36, "why": "목욕 후 보습", "slug": "baby-lotion", "info": {"what": "아기용 보습제", "why": "목욕 후 보습", "when": "출산 전", "how": "향·성분 확인 · 소용량부터"}}, {"id": "baby_tub", "name": "아기욕조", "cat": "bath", "place": "room:baby", "rec": true, "after": null, "byWeek": 35, "why": "신생아 목욕", "slug": "baby-bathtub", "info": {"what": "신생아 목욕용 욕조", "why": "신생아를 안정적으로 씻기기", "when": "출산 전", "how": "설치 공간·배수 방법 확인", "warn": "목욕 중 아기에게서 손과 눈 떼지 않기"}}, {"id": "bath_thermometer", "name": "탕온계", "cat": "bath", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "목욕물 온도 확인", "slug": "bath-thermometer", "info": {"what": "목욕물 온도계", "why": "물 온도 확인", "when": "선택", "how": "손목·팔꿈치로도 한 번 더 확인"}}, {"id": "towel", "name": "아기 수건", "cat": "bath", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "목욕 후 감싸기", "slug": "baby-towel", "info": {"what": "아기 목욕 수건", "why": "목욕 후 감싸서 물기 닦기", "when": "출산 전 · 첫 사용 전 세탁", "how": "부드러운 면 · 모자 달린 형태가 편함"}}, {"id": "baby_wash", "name": "아기 바디워시", "cat": "bath", "place": "shelf", "rec": true, "after": null, "byWeek": 36, "why": "아기용 세정제", "slug": "baby-wash", "info": {"what": "아기용 세정제", "why": "목욕용", "when": "출산 전", "how": "소용량부터 · 피부 반응 확인"}}, {"id": "newborn_top", "name": "배냇저고리", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 34, "why": "신생아 첫 옷", "slug": "newborn-gown", "info": {"what": "앞섶을 여며 입히는 신생아 첫 옷", "why": "머리로 넣지 않고 입히기", "when": "출산 전 · 첫 사용 전 세탁", "how": "선물로 받는 경우 많음 · 확인 후 준비"}}, {"id": "bodysuit", "name": "바디수트", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "기저귀 위로 여미는 옷", "slug": "bodysuit", "info": {"what": "가랑이를 똑딱이로 여미는 옷", "why": "배가 드러나지 않음 · 오래 입음", "when": "출산 전 · 첫 사용 전 세탁", "how": "앞트임·어깨트임이 입히기 편함 · 사이즈 섞어 준비"}}, {"id": "bib", "name": "턱받이", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 36, "why": "침·수유 때 옷 보호", "slug": "baby-bib", "info": {"what": "침·수유 때 거는 천", "why": "옷 젖음 방지", "when": "처음엔 몇 개만", "how": "똑딱이·벨크로 여밈 확인", "warn": "목에 두르는 물건 · 재울 때 빼 두기"}}, {"id": "mittens", "name": "손싸개", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "얼굴 긁힘 방지", "slug": "baby-mittens", "info": {"what": "신생아 손을 감싸는 천", "why": "손톱으로 얼굴 긁힘 방지", "when": "출산 전 · 첫 사용 전 세탁", "how": "손목 조임이 느슨한 제품"}}, {"id": "socks", "name": "아기 양말", "cat": "clothes", "place": "wardrobe", "rec": false, "after": "wash", "byWeek": 36, "why": "발 보온", "slug": "baby-socks", "info": {"what": "아기 양말", "why": "발 보온", "when": "선택", "how": "미끄럼 방지·조임 정도 확인"}}, {"id": "hat", "name": "아기 모자", "cat": "clothes", "place": "wardrobe", "rec": false, "after": "wash", "byWeek": 36, "why": "외출·보온용", "slug": "baby-hat", "info": {"what": "아기 모자", "why": "외출 보온·햇빛 가리기", "when": "선택", "how": "계절 맞춤 소재"}}, {"id": "car_seat", "name": "카시트", "cat": "out", "place": "out", "rec": true, "after": null, "byWeek": 35, "why": "퇴원 차량 이동 시", "slug": "infant-car-seat", "info": {"what": "아기용 차량 안전 시트", "why": "퇴원부터 차량 이동에 사용", "when": "퇴원 전 설치 완료", "how": "신생아 사용 가능 여부·차량 호환 확인 · 설치는 제품 설명서대로"}}, {"id": "stroller", "name": "유모차", "cat": "out", "place": "room:baby", "rec": false, "after": null, "byWeek": 36, "why": "외출 이동", "slug": "stroller", "info": {"what": "아기 이동용 유모차", "why": "외출 이동", "when": "선택 · 출산 전후", "how": "신생아 사용 가능 여부 · 접이·무게 · 현관·차 트렁크 크기"}}, {"id": "carrier_wrap", "name": "아기띠", "cat": "out", "place": "out", "rec": false, "after": null, "byWeek": 37, "why": "안고 이동", "slug": "baby-carrier", "info": {"what": "안고 이동하는 띠", "why": "손이 자유로운 이동", "when": "선택", "how": "신생아 사용 가능 여부 · 사용 월령 표기 확인"}}, {"id": "diaper_bag", "name": "기저귀가방", "cat": "out", "place": "out", "rec": false, "after": null, "byWeek": 37, "why": "외출 짐 수납", "slug": "diaper-bag", "info": {"what": "외출용 수납 가방", "why": "기저귀·물티슈·여벌옷 휴대", "when": "선택", "how": "수납칸·보온 주머니 확인"}}, {"id": "bouncer", "name": "바운서", "cat": "play", "place": "room:baby", "rec": false, "after": null, "byWeek": 38, "why": "깨어 있을 때 잠깐 앉히기", "slug": "baby-bouncer", "info": {"what": "아기를 잠깐 앉히는 흔들 의자", "why": "깨어 있는 시간 보조", "when": "선택 · 출산 후 판단", "how": "사용 월령·체중 표기 확인", "warn": "수면용 아님 · 잠들면 평평한 잠자리로 옮기기"}}, {"id": "rattle", "name": "딸랑이", "cat": "play", "place": "shelf", "rec": false, "after": null, "byWeek": 38, "why": "소리 장난감", "slug": "rattle", "info": {"what": "흔들면 소리 나는 장난감", "why": "청각·시각 자극", "when": "선택", "how": "아기 입에 들어가지 않는 크기"}}, {"id": "play_mat", "name": "놀이매트", "cat": "play", "place": "room:baby", "rec": false, "after": null, "byWeek": 38, "why": "바닥 놀이 공간", "slug": "play-mat", "info": {"what": "바닥에 까는 놀이 매트", "why": "깨어 있을 때 바닥 놀이", "when": "선택", "how": "세척 가능 · 두께·미끄럼 확인"}}, {"id": "mom_underwear", "name": "산모용 속옷", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 36, "why": "입원 기간 착용", "slug": "maternity-underwear", "info": {"what": "출산 후 입는 산모 속옷", "why": "산모용 패드와 함께 착용", "when": "출산가방 · 미리 싸 두기", "how": "넉넉한 형태 · 병원·조리원 제공 여부 확인"}}, {"id": "maternity_pad", "name": "산모용 패드", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 36, "why": "출산 후 위생", "slug": "maternity-pad", "info": {"what": "출산 후 산모 위생 패드", "why": "출산 후 한동안 필요", "when": "출산가방 · 미리 싸 두기", "how": "병원·조리원 제공 여부 확인"}}, {"id": "toiletries", "name": "세면도구", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 36, "why": "칫솔·세안용품", "slug": "hospital-toiletries", "info": {"what": "칫솔·치약·세안용품", "why": "입원 기간 사용", "when": "출산가방 · 미리 싸 두기", "how": "작은 용량 · 파우치 하나에"}}, {"id": "phone_charger", "name": "휴대폰 충전기", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 37, "why": "긴 케이블 추천", "slug": "phone-charger", "info": {"what": "휴대폰 충전기·케이블", "why": "입원 중 연락·사진", "when": "출산가방 · 여분 하나 넣어 두기", "how": "침대에서 쓰기 좋은 긴 케이블"}}, {"id": "nursing_bra", "name": "수유브라", "cat": "bag", "place": "carrier", "rec": false, "after": null, "byWeek": 36, "why": "수유 편한 속옷", "slug": "nursing-bra", "info": {"what": "수유 편한 속옷", "why": "수유 시 여닫기 편함", "when": "선택 · 출산가방", "how": "출산 후 사이즈 변화 고려"}}, {"id": "slippers", "name": "실내화", "cat": "bag", "place": "carrier", "rec": false, "after": null, "byWeek": 37, "why": "병원·조리원용", "slug": "hospital-slippers", "info": {"what": "병원·조리원용 실내화", "why": "입원 중 이동", "when": "선택 · 출산가방", "how": "미끄럼 방지 밑창"}}, {"id": "breast_pads", "name": "수유패드", "cat": "bag", "place": "carrier", "rec": false, "after": null, "byWeek": 36, "why": "모유 샘 방지", "slug": "breast-pads", "info": {"what": "속옷 안에 대는 패드", "why": "모유 샘 방지", "when": "선택 · 출산가방", "how": "일회용·세탁용 선택"}}]};
+const M = {"rooms": {"baby": {"size": [244, 196], "walls": {"cream": "assets/baby_wall_cream.png", "peach_dot": "assets/baby_wall_peach_dot.png", "pink_stripe": "assets/baby_wall_pink_stripe.png", "butter_check": "assets/baby_wall_butter_check.png", "sky_star": "assets/baby_wall_sky_star.png"}, "floors": {"oak": "assets/baby_floor_oak.png", "walnut": "assets/baby_floor_walnut.png", "tile": "assets/baby_floor_tile.png", "carpet": "assets/baby_floor_carpet.png"}, "rugs": {"beige": "assets/baby_rug_beige.png", "round_pink": "assets/baby_rug_round_pink.png", "stripe": "assets/baby_rug_stripe.png"}, "wallDeco": {"L": {"frame": "assets/baby_wd_L_frame.png", "garland": "assets/baby_wd_L_garland.png", "clock": "assets/baby_wd_L_clock.png", "shelf": "assets/baby_wd_L_shelf.png"}, "R": {"frame": "assets/baby_wd_R_frame.png", "garland": "assets/baby_wd_R_garland.png", "clock": "assets/baby_wd_R_clock.png", "shelf": "assets/baby_wd_R_shelf.png"}}, "draw": [{"name": "crib_marker", "src": "assets/baby_crib_marker.png", "bbox": [130, 82, 201, 118], "depth": -2, "show": {"item": "crib", "done": false}, "hit": {"item": "crib"}}, {"name": "table_marker", "src": "assets/baby_table_marker.png", "bbox": [186, 109, 229, 131], "depth": -2, "show": {"item": "changing_table", "done": false}, "hit": {"item": "changing_table"}}, {"name": "play_mat", "src": "assets/baby_play_mat.png", "bbox": [73, 122, 122, 152], "depth": -1, "show": {"item": "play_mat", "done": true}, "hit": {"item": "play_mat"}}, {"name": "wardrobe", "src": "assets/baby_wardrobe.png", "bbox": [81, 10, 140, 99], "depth": 38.0, "show": {"group": "wardrobe", "stored": false}, "hit": {"container": "wardrobe"}}, {"name": "wardrobe_ajar", "src": "assets/baby_wardrobe_ajar.png", "bbox": [81, 10, 140, 106], "depth": 38.0, "show": {"group": "wardrobe", "stored": true}, "hit": {"container": "wardrobe"}}, {"name": "dresser", "src": "assets/baby_dresser.png", "bbox": [41, 64, 94, 118], "depth": 79.0, "show": {"always": true}, "hit": {"container": "shelf"}}, {"name": "bottle_ghost", "src": "assets/baby_bottle_ghost.png", "bbox": [69, 64, 73, 76], "depth": 79.1, "show": {"item": "bottle", "done": false}, "hit": {"item": "bottle"}}, {"name": "bottle", "src": "assets/baby_bottle.png", "bbox": [68, 63, 74, 77], "depth": 79.1, "show": {"item": "bottle", "done": true}, "hit": {"item": "bottle"}}, {"name": "steril", "src": "assets/baby_steril.png", "bbox": [53, 69, 65, 80], "depth": 79.2, "show": {"item": "sterilizer", "done": true}, "hit": {"item": "sterilizer"}}, {"name": "crib", "src": "assets/baby_crib.png", "bbox": [128, 49, 203, 120], "depth": 71.0, "show": {"item": "crib", "done": true}, "hit": {"item": "crib"}}, {"name": "mobile", "src": "assets/baby_mobile.png", "bbox": [155, 40, 176, 64], "depth": 71.1, "show": {"item": "mobile", "done": true}, "hit": {"item": "mobile"}}, {"name": "table", "src": "assets/baby_table.png", "bbox": [185, 78, 230, 132], "depth": 111.0, "show": {"item": "changing_table", "done": true}, "hit": {"item": "changing_table"}}, {"name": "tub", "src": "assets/baby_tub.png", "bbox": [149, 118, 186, 146], "depth": 143.0, "show": {"item": "baby_tub", "done": true}, "hit": {"item": "baby_tub"}}, {"name": "bouncer", "src": "assets/baby_bouncer.png", "bbox": [71, 97, 98, 125], "depth": 106.0, "show": {"item": "bouncer", "done": true}, "hit": {"item": "bouncer"}}, {"name": "stroller", "src": "assets/baby_stroller.png", "bbox": [128, 125, 155, 161], "depth": 179.0, "show": {"item": "stroller", "done": true}, "hit": {"item": "stroller"}}, {"name": "basket1", "src": "assets/baby_basket1.png", "bbox": [55, 120, 84, 146], "depth": 147.0, "show": {"group": "wardrobe", "unwashed": 1}, "hit": {"group": "wash"}}, {"name": "basket2", "src": "assets/baby_basket2.png", "bbox": [55, 120, 84, 146], "depth": 147.0, "show": {"group": "wardrobe", "unwashed": 2}, "hit": {"group": "wash"}}, {"name": "basket3", "src": "assets/baby_basket3.png", "bbox": [55, 120, 84, 146], "depth": 147.0, "show": {"group": "wardrobe", "unwashed": 3}, "hit": {"group": "wash"}}, {"name": "suitcase", "src": "assets/baby_suitcase.png", "bbox": [19, 99, 41, 131], "depth": 119.5, "show": {"always": true}, "hit": {"container": "carrier"}}], "structure": "assets/baby_structure.png", "home": [60, 62], "spots": {"wardrobe": [32, 26], "shelf": [30, 68], "crib": [57, 34], "mobile": [57, 34], "changing_table": [98, 32], "bottle": [30, 62], "sterilizer": [30, 74], "wash": [60, 104], "baby_tub": [94, 64], "bouncer": [46, 74], "play_mat": [62, 92], "stroller": [86, 80]}, "floorCenter": [58, 66]}, "mom": {"size": [244, 196], "walls": {"cream": "assets/mom_wall_cream.png", "peach_dot": "assets/mom_wall_peach_dot.png", "pink_stripe": "assets/mom_wall_pink_stripe.png", "butter_check": "assets/mom_wall_butter_check.png", "sky_star": "assets/mom_wall_sky_star.png"}, "floors": {"oak": "assets/mom_floor_oak.png", "walnut": "assets/mom_floor_walnut.png", "tile": "assets/mom_floor_tile.png", "carpet": "assets/mom_floor_carpet.png"}, "rugs": {"beige": "assets/mom_rug_beige.png", "round_pink": "assets/mom_rug_round_pink.png", "stripe": "assets/mom_rug_stripe.png"}, "wallDeco": {"L": {"frame": "assets/mom_wd_L_frame.png", "garland": "assets/mom_wd_L_garland.png", "clock": "assets/mom_wd_L_clock.png", "shelf": "assets/mom_wd_L_shelf.png"}, "R": {"frame": "assets/mom_wd_R_frame.png", "garland": "assets/mom_wd_R_garland.png", "clock": "assets/mom_wd_R_clock.png", "shelf": "assets/mom_wd_R_shelf.png"}}, "draw": [{"name": "nightstand", "src": "assets/mom_nightstand.png", "bbox": [85, 52, 116, 91], "depth": 36.0, "show": {"always": true}}, {"name": "bed", "src": "assets/mom_bed.png", "bbox": [35, 53, 128, 131], "depth": 85.0, "show": {"always": true}}, {"name": "nursing_pillow", "src": "assets/mom_nursing_pillow.png", "bbox": [63, 88, 96, 110], "depth": 85.1, "show": {"item": "nursing_pillow", "done": true}, "hit": {"item": "nursing_pillow"}}, {"name": "suitcase", "src": "assets/mom_suitcase.png", "bbox": [79, 103, 135, 154], "depth": 151.0, "show": {"packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_mom_underwear", "src": "assets/mom_sc_mom_underwear.png", "bbox": [91, 119, 112, 134], "depth": 151.1, "show": {"item": "mom_underwear", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_toiletries", "src": "assets/mom_sc_toiletries.png", "bbox": [104, 126, 127, 142], "depth": 151.1, "show": {"item": "toiletries", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_phone_charger", "src": "assets/mom_sc_phone_charger.png", "bbox": [83, 124, 103, 138], "depth": 151.1, "show": {"item": "phone_charger", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "sc_maternity_pad", "src": "assets/mom_sc_maternity_pad.png", "bbox": [96, 131, 118, 146], "depth": 151.1, "show": {"item": "maternity_pad", "done": true, "packed": false}, "hit": {"container": "carrier"}}, {"name": "suitcase_closed", "src": "assets/mom_suitcase_closed.png", "bbox": [191, 84, 224, 132], "depth": 117.0, "show": {"packed": true}, "hit": {"container": "carrier"}}], "structure": "assets/mom_structure.png", "home": [70, 56], "spots": {"carrier": [66, 100], "carrier_packed": [94, 34], "nursing_pillow": [52, 64]}, "floorCenter": [70, 52]}}, "interiors": {"wardrobe": {"size": [195, 186], "bg": "assets/wardrobe_bg.png", "slots": [[46, 40], [72, 40], [98, 40], [124, 40], [150, 40], [46, 78], [72, 78], [98, 78], [124, 78], [150, 78], [46, 105], [72, 105], [98, 105], [124, 105], [150, 105]], "hang": 1}, "shelf": {"size": [195, 186], "bg": "assets/shelf_bg.png", "slots": [[44, 33], [71, 33], [98, 33], [125, 33], [152, 33], [44, 67], [71, 67], [98, 67], [125, 67], [152, 67], [44, 101], [71, 101], [98, 101], [125, 101], [152, 101], [44, 135], [71, 135], [98, 135], [125, 135], [152, 135]]}, "carrier": {"size": [195, 186], "bg": "assets/carrier_bg.png", "slots": [[30, 108], [57, 108], [84, 108], [111, 108], [138, 108], [165, 108], [30, 130], [57, 130], [84, 130], [111, 130], [138, 130], [165, 130], [30, 67], [57, 67], [84, 67], [111, 67], [138, 67], [165, 67]]}}, "deco": {"plant": {"src": "assets/deco_plant.png", "size": [14, 21], "anchor": [7, 18], "label": "화분"}, "bear": {"src": "assets/deco_bear.png", "size": [13, 21], "anchor": [6, 18], "label": "곰 인형"}, "cushion": {"src": "assets/deco_cushion.png", "size": [16, 12], "anchor": [8, 9], "label": "방석"}, "blocks": {"src": "assets/deco_blocks.png", "size": [14, 16], "anchor": [7, 13], "label": "쌓기 블록"}, "lamp": {"src": "assets/deco_lamp.png", "size": [11, 29], "anchor": [5, 26], "label": "스탠드"}, "horse": {"src": "assets/deco_horse.png", "size": [16, 23], "anchor": [8, 20], "label": "흔들말"}, "duck": {"src": "assets/deco_duck.png", "size": [11, 13], "anchor": [5, 10], "label": "오리 인형"}}, "wallDeco": {"frame": {"icon": "assets/wdicon_frame.png"}, "garland": {"icon": "assets/wdicon_garland.png"}, "clock": {"icon": "assets/wdicon_clock.png"}, "shelf": {"icon": "assets/wdicon_shelf.png"}}, "skins": {"plain": {"src": "assets/skin_plain.png", "color": "#F4F1EA"}, "cloud": {"src": "assets/skin_cloud.png", "color": "#DCEAF4"}, "dot": {"src": "assets/skin_dot.png", "color": "#F8E8EA"}, "night": {"src": "assets/skin_night.png", "color": "#2F3652"}}, "tiles": {}};
+const DATA = {"cats": [["sleep", "수면"], ["feed", "수유"], ["hygiene", "위생"], ["bath", "목욕"], ["clothes", "옷"], ["out", "외출"], ["play", "놀이"], ["bag", "출산가방"], ["etc", "기타"]], "catIntro": {"sleep": "아기 잠자리와 침구. 안전한 수면 환경이 우선.", "feed": "젖병·세척·수유 보조용품. 수유 방식에 따라 필요량이 크게 다름.", "hygiene": "기저귀·건강 관리용품. 매일 쓰는 소모품 위주.", "bath": "신생아 목욕용품. 공간과 동선 먼저 확인.", "clothes": "신생아 옷. 첫 사용 전 세탁 권장.", "out": "퇴원·외출 이동용품. 카시트는 퇴원 전 준비.", "play": "깨어 있는 시간용 놀이용품. 대부분 선택.", "bag": "입원·조리원용 출산가방. 병원·조리원 제공 물품 먼저 확인."}, "items": [{"id": "crib", "name": "아기침대", "cat": "sleep", "place": "room:baby", "rec": true, "after": null, "byWeek": 34, "why": "아기 전용 잠자리", "slug": "baby-crib", "info": {"what": "아기 혼자 자는 평평한 잠자리", "why": "어른 침대와 분리된 아기 전용 수면 공간", "when": "조립·설치 시간 고려해 출산 몇 주 전", "how": "매트리스가 프레임에 빈틈없이 맞는지 · 조립 설명서대로 고정", "warn": "똑바로 눕혀 재우기 · 잠자리에 베개·쿠션·인형 두지 않기 · 너무 폭신한 침구 피하기 · 같은 방이어도 아기 침대는 따로", "src": {"label": "질병관리청 국가건강정보포털 · 영아돌연사증후군", "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5467", "checked": "2026-12-18"}}}, {"id": "swaddle", "name": "속싸개", "cat": "sleep", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 34, "why": "신생아 감싸기용 얇은 천", "slug": "swaddle", "info": {"what": "신생아를 감싸는 얇은 천", "why": "신생아 시기 안기·재우기에 사용", "when": "출산 전 · 첫 사용 전 세탁", "how": "통기성 좋은 면 소재 · 계절에 맞는 두께"}}, {"id": "outer_wrap", "name": "겉싸개", "cat": "sleep", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "외출·퇴원 때 감싸는 두꺼운 천", "slug": "outer-wrap", "info": {"what": "속싸개 위로 감싸는 두꺼운 천", "why": "퇴원·외출 때 보온", "when": "퇴원 날짜 전", "how": "계절 확인 · 카시트에 태울 땐 두께 고려"}}, {"id": "sleep_sack", "name": "수면조끼", "cat": "sleep", "place": "wardrobe", "rec": false, "after": "wash", "byWeek": 36, "why": "이불 대신 입히는 잠옷 조끼", "slug": "sleep-sack", "info": {"what": "이불 대신 입히는 조끼형 잠옷", "why": "덮는 이불 없이 보온", "when": "출산 후 상황 보고 준비해도 됨", "how": "월령·체중 표기 사이즈 · 실내 온도에 맞는 두께"}}, {"id": "mobile", "name": "모빌", "cat": "sleep", "place": "room:baby", "rec": false, "after": null, "byWeek": 36, "why": "침대 위 시각 자극 장난감", "slug": "baby-mobile", "info": {"what": "침대 위에 매다는 장난감", "why": "깨어 있을 때 시각 자극", "when": "선택 · 출산 후 준비해도 됨", "how": "단단한 고정 방식 · 아기 손이 닿지 않는 높이", "warn": "고정 상태 수시 확인"}}, {"id": "waterproof_pad", "name": "방수패드", "cat": "sleep", "place": "shelf", "rec": true, "after": "wash", "byWeek": 35, "why": "매트리스 오염 방지", "slug": "waterproof-pad", "info": {"what": "매트리스 위에 까는 방수 시트", "why": "기저귀 샘·토사물로부터 매트리스 보호", "when": "침대와 함께 · 첫 사용 전 세탁", "how": "매트리스 크기에 맞는 제품 · 여분 1장 이상"}}, {"id": "bottle", "name": "젖병", "cat": "feed", "place": "room:baby", "rec": true, "after": "clean", "byWeek": 35, "why": "수유 방식에 따라 개수 다름", "slug": "baby-bottle", "info": {"what": "분유·유축 모유를 먹이는 병", "why": "수유 방식(모유·분유·혼합)에 따라 필요량 다름", "when": "수유 방식 미정이면 소량 먼저", "how": "첫 사용 전 세척·소독 · 소재별 소독 방법은 제품 설명서 확인"}}, {"id": "nipple", "name": "젖꼭지", "cat": "feed", "place": "shelf", "rec": true, "after": "clean", "byWeek": 35, "why": "젖병 교체용 꼭지", "slug": "bottle-nipple", "info": {"what": "젖병에 끼우는 꼭지", "why": "월령에 따라 단계(구멍 크기)가 다름", "when": "젖병과 함께", "how": "젖병과 호환 규격 확인 · 변형·끈적임 시 교체"}}, {"id": "sterilizer", "name": "젖병소독기", "cat": "feed", "place": "room:baby", "rec": false, "after": null, "byWeek": 36, "why": "열탕 소독으로 대체 가능", "slug": "bottle-sterilizer", "info": {"what": "젖병·젖꼭지 소독·건조 기기", "why": "매일 여러 개 소독할 때 편리", "when": "분유 수유 계획 시 미리", "how": "젖병 소재가 소독 방식(스팀·자외선 등)에 맞는지 확인 · 열탕 소독으로 대체 가능"}}, {"id": "bottle_brush", "name": "젖병솔", "cat": "feed", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "젖병 안쪽 세척", "slug": "bottle-brush", "info": {"what": "젖병 안쪽 세척 솔", "why": "젖병 바닥·목 부분 세척", "when": "젖병과 함께", "how": "젖꼭지용 작은 솔 포함 제품"}}, {"id": "bottle_cleanser", "name": "젖병세정제", "cat": "feed", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "수유용품 전용 세제", "slug": "bottle-cleanser", "info": {"what": "수유용품 전용 세제", "why": "젖병·젖꼭지 세척", "when": "젖병과 함께", "how": "세척 후 충분히 헹구기"}}, {"id": "formula", "name": "분유", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 37, "why": "분유·혼합 수유 시", "slug": "formula", "info": {"what": "분유", "why": "분유·혼합 수유 시 필요", "when": "수유 방식 정한 뒤", "how": "단계(월령) 표기 확인 · 조유 방법은 제품 표기 따르기"}}, {"id": "breast_pump", "name": "유축기", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "모유 유축용", "slug": "breast-pump", "info": {"what": "모유를 짜는 기기", "why": "직수가 어려울 때·외출·복직 대비", "when": "출산 후 필요 확인 뒤 구매·대여 가능", "how": "전동·수동 · 깔때기 사이즈 · 대여 가능 여부"}}, {"id": "nursing_pillow", "name": "수유쿠션", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "수유 자세 보조", "slug": "nursing-pillow", "info": {"what": "수유 자세를 받치는 쿠션", "why": "팔·허리 부담 줄이기", "when": "선택 · 출산 전 또는 후", "how": "커버 분리 세탁 가능 제품", "warn": "수면용 아님 · 쿠션 위에서 재우지 않기"}}, {"id": "burp_cloth", "name": "가제손수건", "cat": "feed", "place": "shelf", "rec": true, "after": "wash", "byWeek": 34, "why": "트림·침 닦기", "slug": "gauze-cloth", "info": {"what": "얇은 면 손수건", "why": "트림·침·수유 때 수시로 사용", "when": "출산 전 · 첫 사용 전 세탁", "how": "넉넉히 준비 · 면 소재"}}, {"id": "bottle_warmer", "name": "보틀워머", "cat": "feed", "place": "shelf", "rec": false, "after": null, "byWeek": 37, "why": "젖병 데우기", "slug": "bottle-warmer", "info": {"what": "젖병을 데우는 기기", "why": "야간 수유 편의", "when": "선택 · 출산 후 판단", "how": "온도 설정 기능 확인"}}, {"id": "diaper", "name": "기저귀", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "신생아용 사이즈 확인", "slug": "newborn-diaper", "info": {"what": "신생아 기저귀", "why": "하루 여러 번 교체", "when": "출산 전 소량", "how": "신생아용 사이즈 · 금방 사이즈 바뀌니 대량 구매 주의"}}, {"id": "wipes", "name": "물티슈", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "기저귀 교체·손 닦기", "slug": "baby-wipes", "info": {"what": "아기용 물티슈", "why": "기저귀 교체·손 닦기", "when": "출산 전", "how": "성분·두께 확인 · 외출용 소포장"}}, {"id": "changing_table", "name": "기저귀갈이대", "cat": "hygiene", "place": "room:baby", "rec": false, "after": null, "byWeek": 35, "why": "매트로 대체 가능", "slug": "changing-table", "info": {"what": "기저귀 교체용 높은 받침대", "why": "허리 부담 줄이기", "when": "선택 · 공간 보고 결정", "how": "침대나 바닥 매트로 대체 가능", "warn": "아기를 올려 둔 채 자리 비우지 않기"}}, {"id": "diaper_bin", "name": "기저귀 휴지통", "cat": "hygiene", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "냄새 차단 휴지통", "slug": "diaper-bin", "info": {"what": "냄새 차단 휴지통", "why": "기저귀 냄새 관리", "when": "선택", "how": "전용 리필 봉투 가격 확인"}}, {"id": "nail_clipper", "name": "아기 손톱깎이", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 36, "why": "아기 전용 손톱깎이·가위", "slug": "baby-nail-clipper", "info": {"what": "아기 전용 손톱깎이·가위", "why": "손톱이 빨리 자라 얼굴 긁힘", "when": "출산 전", "how": "끝이 둥근 제품 · 자는 동안 깎기 편함"}}, {"id": "thermometer", "name": "체온계", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 35, "why": "아기 체온 확인", "slug": "baby-thermometer", "info": {"what": "아기 체온계", "why": "체온 확인", "when": "출산 전", "how": "측정 방식(귀·이마 등)별 사용법 확인"}}, {"id": "nasal_aspirator", "name": "콧물흡입기", "cat": "hygiene", "place": "shelf", "rec": false, "after": null, "byWeek": 37, "why": "코막힘 때 사용", "slug": "nasal-aspirator", "info": {"what": "콧물을 빼는 도구", "why": "코막힘 때 사용", "when": "선택 · 필요 시", "how": "분리 세척 가능 제품"}}, {"id": "baby_lotion", "name": "아기 로션", "cat": "hygiene", "place": "shelf", "rec": true, "after": null, "byWeek": 36, "why": "목욕 후 보습", "slug": "baby-lotion", "info": {"what": "아기용 보습제", "why": "목욕 후 보습", "when": "출산 전", "how": "향·성분 확인 · 소용량부터"}}, {"id": "baby_tub", "name": "아기욕조", "cat": "bath", "place": "room:baby", "rec": true, "after": null, "byWeek": 35, "why": "신생아 목욕", "slug": "baby-bathtub", "info": {"what": "신생아 목욕용 욕조", "why": "신생아를 안정적으로 씻기기", "when": "출산 전", "how": "설치 공간·배수 방법 확인", "warn": "목욕 중 아기에게서 손과 눈 떼지 않기"}}, {"id": "bath_thermometer", "name": "탕온계", "cat": "bath", "place": "shelf", "rec": false, "after": null, "byWeek": 36, "why": "목욕물 온도 확인", "slug": "bath-thermometer", "info": {"what": "목욕물 온도계", "why": "물 온도 확인", "when": "선택", "how": "손목·팔꿈치로도 한 번 더 확인"}}, {"id": "towel", "name": "아기 수건", "cat": "bath", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "목욕 후 감싸기", "slug": "baby-towel", "info": {"what": "아기 목욕 수건", "why": "목욕 후 감싸서 물기 닦기", "when": "출산 전 · 첫 사용 전 세탁", "how": "부드러운 면 · 모자 달린 형태가 편함"}}, {"id": "baby_wash", "name": "아기 바디워시", "cat": "bath", "place": "shelf", "rec": true, "after": null, "byWeek": 36, "why": "아기용 세정제", "slug": "baby-wash", "info": {"what": "아기용 세정제", "why": "목욕용", "when": "출산 전", "how": "소용량부터 · 피부 반응 확인"}}, {"id": "newborn_top", "name": "배냇저고리", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 34, "why": "신생아 첫 옷", "slug": "newborn-gown", "info": {"what": "앞섶을 여며 입히는 신생아 첫 옷", "why": "머리로 넣지 않고 입히기", "when": "출산 전 · 첫 사용 전 세탁", "how": "선물로 받는 경우 많음 · 확인 후 준비"}}, {"id": "bodysuit", "name": "바디수트", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "기저귀 위로 여미는 옷", "slug": "bodysuit", "info": {"what": "가랑이를 똑딱이로 여미는 옷", "why": "배가 드러나지 않음 · 오래 입음", "when": "출산 전 · 첫 사용 전 세탁", "how": "앞트임·어깨트임이 입히기 편함 · 사이즈 섞어 준비"}}, {"id": "bib", "name": "턱받이", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 36, "why": "침·수유 때 옷 보호", "slug": "baby-bib", "info": {"what": "침·수유 때 거는 천", "why": "옷 젖음 방지", "when": "처음엔 몇 개만", "how": "똑딱이·벨크로 여밈 확인", "warn": "목에 두르는 물건 · 재울 때 빼 두기"}}, {"id": "mittens", "name": "손싸개", "cat": "clothes", "place": "wardrobe", "rec": true, "after": "wash", "byWeek": 35, "why": "얼굴 긁힘 방지", "slug": "baby-mittens", "info": {"what": "신생아 손을 감싸는 천", "why": "손톱으로 얼굴 긁힘 방지", "when": "출산 전 · 첫 사용 전 세탁", "how": "손목 조임이 느슨한 제품"}}, {"id": "socks", "name": "아기 양말", "cat": "clothes", "place": "wardrobe", "rec": false, "after": "wash", "byWeek": 36, "why": "발 보온", "slug": "baby-socks", "info": {"what": "아기 양말", "why": "발 보온", "when": "선택", "how": "미끄럼 방지·조임 정도 확인"}}, {"id": "hat", "name": "아기 모자", "cat": "clothes", "place": "wardrobe", "rec": false, "after": "wash", "byWeek": 36, "why": "외출·보온용", "slug": "baby-hat", "info": {"what": "아기 모자", "why": "외출 보온·햇빛 가리기", "when": "선택", "how": "계절 맞춤 소재"}}, {"id": "car_seat", "name": "카시트", "cat": "out", "place": "out", "rec": true, "after": null, "byWeek": 35, "why": "퇴원 차량 이동 시", "slug": "infant-car-seat", "info": {"what": "아기용 차량 안전 시트", "why": "퇴원부터 차량 이동에 사용", "when": "퇴원 전 설치 완료", "how": "신생아 사용 가능 여부·차량 호환 확인 · 설치는 제품 설명서대로"}}, {"id": "stroller", "name": "유모차", "cat": "out", "place": "room:baby", "rec": false, "after": null, "byWeek": 36, "why": "외출 이동", "slug": "stroller", "info": {"what": "아기 이동용 유모차", "why": "외출 이동", "when": "선택 · 출산 전후", "how": "신생아 사용 가능 여부 · 접이·무게 · 현관·차 트렁크 크기"}}, {"id": "carrier_wrap", "name": "아기띠", "cat": "out", "place": "out", "rec": false, "after": null, "byWeek": 37, "why": "안고 이동", "slug": "baby-carrier", "info": {"what": "안고 이동하는 띠", "why": "손이 자유로운 이동", "when": "선택", "how": "신생아 사용 가능 여부 · 사용 월령 표기 확인"}}, {"id": "diaper_bag", "name": "기저귀가방", "cat": "out", "place": "out", "rec": false, "after": null, "byWeek": 37, "why": "외출 짐 수납", "slug": "diaper-bag", "info": {"what": "외출용 수납 가방", "why": "기저귀·물티슈·여벌옷 휴대", "when": "선택", "how": "수납칸·보온 주머니 확인"}}, {"id": "bouncer", "name": "바운서", "cat": "play", "place": "room:baby", "rec": false, "after": null, "byWeek": 38, "why": "깨어 있을 때 잠깐 앉히기", "slug": "baby-bouncer", "info": {"what": "아기를 잠깐 앉히는 흔들 의자", "why": "깨어 있는 시간 보조", "when": "선택 · 출산 후 판단", "how": "사용 월령·체중 표기 확인", "warn": "수면용 아님 · 잠들면 평평한 잠자리로 옮기기"}}, {"id": "rattle", "name": "딸랑이", "cat": "play", "place": "shelf", "rec": false, "after": null, "byWeek": 38, "why": "소리 장난감", "slug": "rattle", "info": {"what": "흔들면 소리 나는 장난감", "why": "청각·시각 자극", "when": "선택", "how": "아기 입에 들어가지 않는 크기"}}, {"id": "play_mat", "name": "놀이매트", "cat": "play", "place": "room:baby", "rec": false, "after": null, "byWeek": 38, "why": "바닥 놀이 공간", "slug": "play-mat", "info": {"what": "바닥에 까는 놀이 매트", "why": "깨어 있을 때 바닥 놀이", "when": "선택", "how": "세척 가능 · 두께·미끄럼 확인"}}, {"id": "mom_underwear", "name": "산모용 속옷", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 36, "why": "입원 기간 착용", "slug": "maternity-underwear", "info": {"what": "출산 후 입는 산모 속옷", "why": "산모용 패드와 함께 착용", "when": "출산가방 · 미리 싸 두기", "how": "넉넉한 형태 · 병원·조리원 제공 여부 확인"}}, {"id": "maternity_pad", "name": "산모용 패드", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 36, "why": "출산 후 위생", "slug": "maternity-pad", "info": {"what": "출산 후 산모 위생 패드", "why": "출산 후 한동안 필요", "when": "출산가방 · 미리 싸 두기", "how": "병원·조리원 제공 여부 확인"}}, {"id": "toiletries", "name": "세면도구", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 36, "why": "칫솔·세안용품", "slug": "hospital-toiletries", "info": {"what": "칫솔·치약·세안용품", "why": "입원 기간 사용", "when": "출산가방 · 미리 싸 두기", "how": "작은 용량 · 파우치 하나에"}}, {"id": "phone_charger", "name": "휴대폰 충전기", "cat": "bag", "place": "carrier", "rec": true, "after": null, "byWeek": 37, "why": "긴 케이블 추천", "slug": "phone-charger", "info": {"what": "휴대폰 충전기·케이블", "why": "입원 중 연락·사진", "when": "출산가방 · 여분 하나 넣어 두기", "how": "침대에서 쓰기 좋은 긴 케이블"}}, {"id": "nursing_bra", "name": "수유브라", "cat": "bag", "place": "carrier", "rec": false, "after": null, "byWeek": 36, "why": "수유 편한 속옷", "slug": "nursing-bra", "info": {"what": "수유 편한 속옷", "why": "수유 시 여닫기 편함", "when": "선택 · 출산가방", "how": "출산 후 사이즈 변화 고려"}}, {"id": "slippers", "name": "실내화", "cat": "bag", "place": "carrier", "rec": false, "after": null, "byWeek": 37, "why": "병원·조리원용", "slug": "hospital-slippers", "info": {"what": "병원·조리원용 실내화", "why": "입원 중 이동", "when": "선택 · 출산가방", "how": "미끄럼 방지 밑창"}}, {"id": "breast_pads", "name": "수유패드", "cat": "bag", "place": "carrier", "rec": false, "after": null, "byWeek": 36, "why": "모유 샘 방지", "slug": "breast-pads", "info": {"what": "속옷 안에 대는 패드", "why": "모유 샘 방지", "when": "선택 · 출산가방", "how": "일회용·세탁용 선택"}}]};
 
 /* ================= catalog ================= */
 const CATS = DATA.cats, CAT_NAME = Object.fromEntries(CATS);
@@ -541,7 +638,7 @@ function loadFont(k) {
 }
 function applyTheme() {
   const b = BGS[S.theme.bg] || BGS.mini, f = FONTS[S.theme.font] || FONTS.galmuri, r = document.documentElement.style;
-  r.setProperty('--acc', b.acc || '#3B74B5'); r.setProperty('--pink', b.pink || '#EC7FA2'); document.documentElement.dataset.bg = S.theme.bg; r.setProperty('--ink', b.ink || '#1E1C19');
+  r.setProperty('--acc', b.acc || '#3B74B5'); r.setProperty('--clay', b.acc || '#3B74B5'); r.setProperty('--pink', b.pink || '#EC7FA2'); document.documentElement.dataset.bg = S.theme.bg; r.setProperty('--ink', b.ink || '#1E1C19');
   r.setProperty('--bg', b.bg); r.setProperty('--soft', b.soft); r.setProperty('--tint', b.tint); r.setProperty('--card', b.card);
   r.setProperty('--head', f.head); r.setProperty('--hw', f.w); r.setProperty('--body', f.body);
   loadFont(S.theme.font);
@@ -643,25 +740,33 @@ function tasks() {
   allItems().filter(inList).forEach(it => {
     const s = st(it.id);
     if (isBorn() && itemPeriod(it) !== 'infant') return;
-    const pw = cur(), over = pw && it.byWeek && pw.week >= it.byWeek;
-    if (!s.done) out.push({ it, kind: 'get', label: it.name + ' 준비', sub: isBorn() ? '0-3개월' : it.byWeek ? `${it.byWeek}주까지${over ? ' · 지남' : ''}` : '언제든', w: it.byWeek || 99 });
+    if (!s.done) out.push({ it, kind: 'get', label: it.name + ' 준비', sub: aSub(it), w: it.byWeek || 99 });
     else if (afterDue(it)) out.push({ it, kind: 'after', label: `${it.name} ${AFTER[it.after][0]}`, sub: '첫 사용 전', w: 0 });
   });
   return out.sort((a, b) => a.w - b.w || (b.it.rec - a.it.rec));
 }
+function aSub(it) {   // 주수 기한 문구: 기한 주까지 "N주까지", 다음 주부터 "N주 권장"
+  const pw = cur();
+  return isBorn() ? '0-3개월' : it.byWeek ? (pw && pw.week > it.byWeek ? `${it.byWeek}주 권장` : `${it.byWeek}주까지`) : '언제든';
+}
 function babyLine() {
-  const p = cur(), R = role() === '가족' ? '가족' : role();
-  if (isBorn()) return { t: `${R}, 드디어 만났네!`, b: `만난 지 ${bornDays()}일 · 육아 기록 시작` };
-  if (!p) return { t: `${R}, 예정일을 알려주면 할 일을 챙겨줄게!`, b: '예정일 입력하면 주수별 할 일', go: '#my' };
-  if (p.left < 0) return { t: `${R}, 조금만 더 기다려 줘!`, b: `예정일 +${-p.left}일 · 출산하면 출산일 기록` };
+  const p = cur(), R = role() === '가족' ? '' : role() + ', ';
+  if (isBorn()) {
+    const n = bornDays(), left = tasks().filter(t => t.kind === 'get').length;
+    if (n <= 7) return { t: `${R}드디어 만났네!`, b: '첫 주는 푹 쉬기' };   // 일수는 상태줄에만
+    if (n <= 30) return { t: `${R}오늘도 같이 자자`, b: left ? `신생아 준비 ${left}개 남음` : '오늘 한 줄 일기' };
+    return { t: `${R}나 많이 컸지?`, b: '오늘 한 줄 일기' };
+  }
+  if (!p) return { t: `${R}예정일 알려줘!`, b: '예정일 넣으면 주수별 할 일', go: '#my' };
+  if (p.left < 0) return { t: `${R}조금만 더 기다려 줘!`, b: `예정일 +${-p.left}일 · 곧 만나` };
   const bagLeft = allItems().filter(i => i.cat === 'bag' && inList(i) && !isDone(i)).length;
   const wash = allItems().filter(afterDue).length;
-  if (p.week >= 37) return { t: `${R}, 곧 만나! 가방은 준비됐지?`, b: bagLeft ? `출산가방 ${bagLeft}개 남음` : '남은 할 일만 가볍게 확인' };
-  if (p.week >= 34) return { t: `${R}, 가방 하나는 문 앞에!`, b: '언제 만나러 가도 바로 들고 나갈 수 있게' };
-  if (p.week >= 32) return { t: wash ? `${R}, 내 옷 빨래도 부탁해!` : `${R}, 내 침대는 어디에 둘 거야?`, b: wash ? `빨래가 필요한 준비물 ${wash}개` : '큰 가구는 미리 자리 잡아 두기' };
-  if (p.week >= 28) return { t: `${R}, 이제 하나씩 장바구니에!`, b: '침대, 카시트처럼 설치가 필요한 것부터' };
-  if (p.week >= 14) return { t: `${R}, 내 방 구경 시작해 볼까?`, b: '꼭 필요한 것과 나중에 사도 되는 것 나누기' };
-  return { t: `${R}, 오늘은 푹 쉬어!`, b: '준비물은 천천히 둘러보기' };
+  if (p.week >= 37) return { t: `${R}곧 만나러 갈게!`, b: bagLeft ? `출산가방 ${bagLeft}개 남음` : '남은 할 일만 가볍게' };
+  if (p.week >= 34) return { t: `${R}가방 하나는 문 앞에!`, b: '가방은 현관 가까이' };
+  if (p.week >= 32) return { t: wash ? `${R}내 옷 빨래 부탁해!` : `${R}내 침대 자리 정했어?`, b: wash ? `빨래 필요한 준비물 ${wash}개` : '큰 가구는 미리 자리 잡기' };
+  if (p.week >= 28) return { t: `${R}하나씩 장바구니에!`, b: '침대·카시트처럼 설치 필요한 것부터' };
+  if (p.week >= 14) return { t: `${R}내 방 구경해 볼까?`, b: '꼭 필요한 것부터 나누기' };
+  return { t: `${R}오늘은 푹 쉬어!`, b: '준비물은 천천히 둘러보기' };
 }
 function guides() {
   const p = preg(), wk = p ? p.week : 34;
@@ -738,19 +843,22 @@ function paintRoom(cv, v, cssW, fit) {
   const full = src => { const im = IMG[src]; if (im) g.drawImage(im, 0, 0, im.width * s, im.height * s); };
   full(R.walls[D.wall] || R.walls.cream); full(R.floors[D.floor] || R.floors.oak); if (D.rug !== 'none' && R.rugs[D.rug]) full(R.rugs[D.rug]);
   full(R.structure);
-  for (const side of ['L', 'R']) if (D[side] && D[side] !== 'none') full(R.wallDeco[side][D[side]]);
+  const live = cv.dataset.clive === '1' && v === 'baby' && !FULL;   // 라이브 뷰만: 달력·시간대 (미리보기·사진·가이드 표지는 그대로)
+  for (const side of ['L', 'R']) if (D[side] && D[side] !== 'none' && !(live && side === 'R')) full(R.wallDeco[side][D[side]]);
+  if (live) cWall(g, s);
   for (const e of drawables(v)) {
     if (e.kind === 'layer') full(e.d.src);
     else if (e.kind === 'deco') { const sp = M.deco[e.it.t], [sx, sy] = PJ(e.it.x, e.it.y), im = IMG[sp.src]; if (im) g.drawImage(im, (Math.round(sx) - sp.anchor[0]) * s, (Math.round(sy) - sp.anchor[1]) * s, sp.size[0] * s, sp.size[1] * s); }
     else { const c = avatarCanvas(), [sx, sy] = PJ(...e.p); g.drawImage(c, (Math.round(sx) - AV.ax) * s, (Math.round(sy) - AV.ay - (e.bob || 0)) * s, c.width * s, c.height * s); }
   }
+  if (live) cLight(g, s);
 }
 function roomHit(cv, v, ev) {
   const r = cv.getBoundingClientRect(), s = r.width / (+cv.dataset.bw || 1), lx = Math.floor((ev.clientX - r.left) / s + (+cv.dataset.ox || 0)), ly = Math.floor((ev.clientY - r.top) / s + (+cv.dataset.oy || 0));
   const list = drawables(v).filter(e => e.kind === 'layer' && e.d.hit).reverse();
   for (const e of list) {
     const bb = e.d.bbox; if (lx < bb[0] || lx > bb[2] || ly < bb[1] || ly > bb[3]) continue;
-    const A = alphaOf(e.d.src); if (A && !A.a[ly * A.w + lx]) continue;
+    const A = alphaOf(e.d.src); if (A && !A.a[ly * A.w + lx] && !(e.d.show.done === false && cInMark(e.d.src, lx, ly))) continue;
     return e.d.hit;
   }
   return null;
@@ -844,7 +952,7 @@ const COLUMNS = [
   },
   {
     id: 'bath', cat: '목욕', title: '첫 목욕 전에 미리 갖춰 둘 것', dek: '물을 받기 전에 수건과 옷부터 펼쳐 두기',
-    read: 3, from: 32, to: 40, cover: '', icons: ['baby_tub', 'towel'], tint: '#E3EEF0',
+    read: 3, from: 32, to: 40, cover: '', icons: ['baby_tub', 'towel'], tint: '#E4ECF3',
     body: [
       { p: '신생아 목욕은 짧게 끝내는 것이 좋다. 그래서 목욕 자체보다 시작 전에 모든 것을 손 닿는 곳에 두는 준비가 더 중요하다.' },
       { h: '욕조와 물 온도' },
@@ -859,7 +967,9 @@ const COLUMNS = [
   },
 ];
 const colById = id => COLUMNS.find(c => c.id === id);
+const D_BORN_ORDER = ['feed', 'bath', 'wash', 'sleep'], D_BORN_LAST = ['bag', 'carseat'];
 function weekColumns() {
+  if (isBorn()) { const r = c => { const i = D_BORN_ORDER.indexOf(c.id); return i >= 0 ? i : D_BORN_LAST.includes(c.id) ? 90 + D_BORN_LAST.indexOf(c.id) : 50; }; return COLUMNS.slice().sort((a, b) => r(a) - r(b) || a.from - b.from); }
   const p = preg(), wk = p ? p.week : 34;
   return COLUMNS.slice().sort((a, b) => {
     const da = wk < a.from ? a.from - wk : wk > a.to ? wk - a.to : 0, db = wk < b.from ? b.from - wk : wk > b.to ? wk - b.to : 0;
@@ -900,13 +1010,13 @@ function renderGuide() {
 }
 function colRow(o) { return `<a class="art" href="#guide-${o.id}" style="text-decoration:none"><span class="tx"><span class="mt" style="margin:0 0 3px">${esc(o.cat)}</span><span class="tt">${esc(o.title)}</span><span class="mt">${o.from}–${o.to}주 · ${o.read}분</span></span>${coverHTML(o, 'th')}</a>`; }
 function renderGuides() {
-  const G = weekColumns(), p = preg(), wk = p ? p.week : null;
+  const G = weekColumns(), p = isBorn() ? null : preg(), wk = p ? p.week : null;
   const now = wk ? G.filter(c => wk >= c.from && wk <= c.to) : [], rest = G.filter(c => !now.includes(c));
   const F = now[0] || G[0];
   $('view').innerHTML = `
   <header class="top back"><button class="ib" data-back aria-label="뒤로">${svg('back')}</button><span style="font-size:16px;font-weight:600">가이드</span><span style="width:44px"></span></header>
   <h1 class="big" style="margin-top:6px">출산 준비 가이드</h1>
-  <p class="meta">${wk ? `${wk}주에 맞는 글부터` : '준비 시기 순'} · 전체 ${COLUMNS.length}편</p>
+  <p class="meta">${isBorn() ? '출산 후 읽기 좋은 순' : wk ? `${wk}주에 맞는 글부터` : '준비 시기 순'} · 전체 ${COLUMNS.length}편</p>
   <a class="feature" href="#guide-${F.id}" style="margin-top:18px">${coverHTML(F, 'feat')}<span class="mt" style="margin-top:12px">${esc(F.cat)}</span><span class="tt">${esc(F.title)}</span><span class="mt">${esc(F.dek)}</span></a>
   ${now.length > 1 ? `<div class="h2"><h2>지금 읽기 좋은 글</h2></div>${now.slice(1).map(colRow).join('')}` : ''}
   ${(now.length ? rest : G.slice(1)).length ? `<div class="h2"><h2>${now.length ? '다른 시기' : '전체'}</h2></div>${(now.length ? rest : G.slice(1)).map(colRow).join('')}` : ''}
@@ -915,7 +1025,7 @@ function renderGuides() {
 function guideItemRow(it) {
   const inl = inList(it), s = st(it.id);
   return `<div class="row"><img class="pic" src="${ic(it)}" alt=""><a class="tx" href="#item-${esc(it.slug)}" style="text-decoration:none"><span class="nm">${esc(it.name)}</span><span class="sm">${it.rec ? '필수' : '선택'}${it.byWeek ? ` · ${it.byWeek}주까지` : ''}</span></a>
-  ${inl ? `<button class="chk" aria-pressed="${s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="addbtn" data-inc="${esc(it.id)}">담기</button>`}</div>`;
+  ${inl ? `<button class="chk" aria-pressed="${s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="addbtn b-add2" data-inc="${esc(it.id)}">추가</button>`}</div>`;
 }
 
 /* ================= 추천 상품 =================
@@ -952,11 +1062,10 @@ function productsHTML(it) {
   if (it.custom || it.id === 'formula') return '';
   const P = (PRODUCTS[it.id] || []).map(([brand, name, tag, url, ad]) => ({ brand, name, tag, url: url || prodUrl(brand + ' ' + name), ad }));
   const anyAd = P.some(p => p.ad);
-  return `<div class="h2"><h2>추천 상품</h2><span class="more" style="min-height:0">${anyAd ? '광고 · 구매 시 수수료 발생' : '가격은 판매처 기준'}</span></div>
-  ${P.length ? `<div class="prods" role="list">${P.map(p => `<a class="prod" role="listitem" href="${esc(p.url)}" target="_blank" rel="noopener${p.ad ? ' sponsored' : ''}">
-    <span class="pth" style="background:${CAT_TINT[it.cat]}"><img src="${ic(it)}" alt=""></span>
-    <span class="pb">${esc(p.brand)}</span><span class="pn">${esc(p.name)}</span><span class="pt">${esc(p.tag)}</span>
-    <span class="go2">판매처 보기${svg('chev', 13)}</span></a>`).join('')}</div>` : ''}
+  return `<div class="h2 b-ph"><h2>추천 상품</h2><span class="b-pnote">${anyAd ? '광고 포함 · 구매 시 수수료 발생' : P.length ? '판매처 검색 연결 · 가격은 판매처 기준' : '가격은 판매처 기준'}</span></div>
+  ${P.length ? `<div class="b-prods" role="list">${P.map(p => `<a class="b-prod" role="listitem" href="${esc(p.url)}" target="_blank" rel="noopener${p.ad ? ' sponsored' : ''}">
+    <span class="b-ptx"><span class="b-pbr">${esc(p.brand)}${p.ad ? '<i class="b-ad">광고</i>' : ''}</span><span class="b-pnm">${esc(p.name)}</span><span class="b-ptg">${esc(p.tag)}</span></span>
+    <span class="b-go">${p.url.startsWith('https://search.shopping.naver.com/search/') ? '검색' : '판매처'}${svg('chev', 14)}</span></a>`).join('')}</div>` : ''}
   <a class="art" href="${esc(prodUrl(it.name))}" target="_blank" rel="noopener" style="text-decoration:none"><span class="tx"><span class="tt" style="font-size:15px">${esc(it.name)} 더 찾아보기</span><span class="mt">네이버쇼핑 검색</span></span>${svg('chev', 18)}</a>`;
 }
 
@@ -965,11 +1074,12 @@ let NAVN = 0, FOCUS_Q = false;
 let route = 'home', param = null, prepTab = 0, prepQ = '', showSearch = false, roomV = 'baby', decoTab = 'furn', recTab = 0, comTab = 0;
 const TABS = ['home', 'prep', 'record', 'community', 'my'];
 function parseHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { }
+  if (h.startsWith('visit-')) { route = 'visit'; param = h.slice(6); return; }
   if (h.startsWith('item-')) { route = 'item'; param = h.slice(5); }
   else if (h.startsWith('guide-')) { route = 'guide'; param = h.slice(6); }
   else if (h === 'guides') { route = 'guides'; param = null; }
-  else if (h === 'room' || h === 'room-mom') { route = 'room'; roomV = h === 'room-mom' ? 'mom' : 'baby'; }
+  else if (h === 'room' || h === 'room-mom') { route = 'room'; roomV = 'baby'; }
   else { route = TABS.includes(h) ? h : 'home'; param = null; }
 }
 let ENTER = true, POP = null;
@@ -979,13 +1089,13 @@ window.addEventListener('hashchange', () => { closeSheet(); NAVN++; PREP_ORDER =
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 
 function render() {
-  const sub = route === 'item' || route === 'room' || route === 'guide' || route === 'guides';
+  const sub = route === 'item' || route === 'room' || route === 'guide' || route === 'guides' || route === 'visit';
   $('nav').hidden = sub;
   $('nav').querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === route ? 'page' : 'false'));
   $('actbar').hidden = route !== 'item';
   const V = $('view');
   V.className = 'pg' + (sub ? ' sub' : '');
-  ({ home: renderHome, prep: renderPrep, item: renderItem, guide: renderGuide, guides: renderGuides, room: renderRoom, record: renderRecord, community: renderCommunity, my: renderMy })[route]();
+  ({ home: renderHome, prep: renderPrep, item: renderItem, guide: renderGuide, guides: renderGuides, room: renderRoom, record: renderRecord, community: renderCommunity, my: renderMy, visit: dRenderVisit })[route]();
   V.classList.toggle('enter', ENTER);
   if (ENTER && !RM) V.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   ENTER = false;
@@ -998,41 +1108,63 @@ function avatarHTML(big) {
   return `<span class="avatar${big ? ' big' : ''}">${S.photo ? `<img src="${esc(S.photo)}" alt="프로필 사진">` : `<span style="color:var(--mute);display:flex">${svg('cam', big ? 26 : 18)}</span>`}</span>`;
 }
 function renderHome() {
-  const p = cur(), T = tasks().slice(0, 3), G = weekColumns(), d = today();
-  const today1 = todayPick();
-  const bd = isBorn() ? parseD(S.profile.born) : null;
-  const dd = bd ? ['태어난 날', `${bd.getMonth() + 1}.${bd.getDate()}`] : p ? ['임신', p.week + '주'] : [`${d.getMonth() + 1}월`, String(d.getDate())];
+  const p = cur(), nT = tasks().length, G = weekColumns();
+  const today1 = todayPick(), nm = S.profile.nick || '우리 아기';
+  const stat = isBorn() ? `만난 지 <b>${bornDays()}일</b>` : p ? `<b>${p.week}주 ${p.day}일</b> · ${p.left > 0 ? 'D-' + p.left : p.left === 0 ? '예정일' : `예정일 +${-p.left}일`}` : '';
   $('view').innerHTML = `
   <header class="top">
     <button style="display:flex;align-items:center;gap:10px;min-height:44px" data-go="my" aria-label="프로필 설정">${avatarHTML()}<span style="font-size:15px;font-weight:700">${esc(home())}</span></button>
     <button class="ib" data-gosearch aria-label="준비물 검색">${svg('search')}</button>
   </header>
-  <div class="hname rv"><span class="hd"><small>${dd[0]}</small><b>${dd[1]}</b></span><h1 class="nmh">${esc(nick())}</h1></div>
+  <div class="a-hname rv">${stat ? `<div class="a-statrow"><p class="a-stat">${stat}</p>${p && p.week >= 37 && p.left > 0 ? `<button class="a-bornlink" data-born>출산했으면 기록${svg('chev', 14)}</button>` : ''}</div>` : ''}<h1 class="nmh${[...nm].length > 5 ? ' a-long' : ''}">${esc(nm)}</h1></div>
   ${p || isBorn() ? '' : `<div class="hfirst rv"><p><b>준비물 체크하면 아기 방이 채워지는 미니홈</b><span>예정일 넣으면 주수별 할 일</span></p><label><span class="sr">출산 예정일</span><input class="inp" type="date" id="hDue"></label></div>`}
   <div class="hroom rv">
     <canvas class="roomcv" id="homeRoom" role="img" aria-label="${esc(nick())} 방 미니홈. + 자리를 누르면 물건 놓기, 바닥을 누르면 이동"></canvas>
   </div>
   <div class="hbelow rv">
     <span class="rbtns"><a class="rb" href="#room" aria-label="미니홈 꾸미기">${svg('brush', 20)}<small>꾸미기</small></a><button class="rb" data-saveroom aria-label="방 사진 저장">${svg('down', 20)}<small>사진</small></button><button class="rb" data-say aria-label="한마디 바꾸기">${svg('pen', 19)}<small>한마디</small></button></span>
-    ${isBorn() ? `<span class="hdd"><small>${esc(nick())}</small><span>만난 지<b data-count="${bornDays()}">${bornDays()}</b>일</span></span>` : p ? `<span class="hdd"><small>${p.week}주 ${p.day}일${p.left < 0 ? ' · 예정일 지남' : ''}</small><span>${p.left >= 0 ? '만나기까지' : '예정일 +'}<b data-count="${Math.abs(p.left)}">${Math.abs(p.left)}</b>일</span></span>` : ''}
   </div>
   ${p && p.left <= 0 && !isBorn() ? `<button class="bornbar rv" data-born>출산했으면 출산일 기록${svg('chev', 15)}</button>` : ''}
-  <section class="card rv"><div class="ch"><h2>오늘의 한 가지</h2><a class="more" href="#prep">전체 ${T.length ? tasks().length + '개' : ''}${svg('chev', 14)}</a></div>
+  <section class="card rv"><div class="ch"><h2>오늘의 한 가지</h2>${nT ? `<a class="more a-more" href="#prep">남은 ${nT}${svg('chev', 14)}</a>` : ''}</div>
   ${today1 ? todayCard(today1) : `<p class="empty">남은 할 일 없음 · 미니홈 구경하기</p>`}</section>
-  <section class="card rv"><div class="ch"><h2>이번 주 가이드</h2><a class="more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
+  <section class="card rv a-guide"><div class="ch"><h2>이번 주 가이드</h2><a class="more a-more" href="#guides">전체 보기${svg('chev', 14)}</a></div>
   <a class="feature" href="#guide-${G[0].id}">${coverHTML(G[0], 'feat')}<span class="tt">${esc(G[0].title)}</span><span class="mt">${esc(G[0].dek)} · ${G[0].read}분</span></a></section>`;
+  const aw = document.querySelector('.tacts.a-wait'); if (aw) setTimeout(() => aw.classList.remove('a-wait'), 700);
   const hd = $('hDue'); if (hd) hd.onchange = () => { const v = hd.value; if (!dueOk(v)) { hd.value = ''; toast('예정일 확인 · 오늘부터 41주 안의 날짜'); return; } S.profile.due = v; prepPer = null; persist(); ENTER = true; render(); toast('예정일 저장'); };
   const hr = $('homeRoom'), first = !HOMEL || !HOMEL.cv.isConnected && V0; HOMEL = liveRoom(hr, 'baby', Math.min(440, $('view').clientWidth - 40), { baby: true, sayOpen: SAYOPEN }); SPARK = null;
   if (SAYOPEN) { clearTimeout(SAYT); SAYT = setTimeout(() => { SAYOPEN = false; if (HOMEL && HOMEL.cv.isConnected) { HOMEL.sayOpen = false; overlays(HOMEL); } }, 6000); }
 }
-function todayPick() {   // 남은 할 일 중 급한 3개를 날마다 돌아가며 하나
-  const T = tasks().filter(t => t.kind === 'get').slice(0, 3); if (!T.length) return null;
-  const n = Math.floor(today() / 864e5); return T[n % T.length];
+function aPickList() {   // 오늘의 한 가지 후보 순서. 37주+: 출산가방 → 카시트 → 나머지
+  const T = tasks().filter(t => t.kind === 'get'), p = cur();
+  if (!p || p.week < 37) return T;
+  const r = t => t.it.place === 'carrier' ? 0 : t.it.id === 'car_seat' ? 1 : 2;
+  return T.slice().sort((a, b) => r(a) - r(b));
 }
+function aSetPick(id, save) {   // S.profile.pick = { d: 오늘, id }
+  S.profile = { ...S.profile, pick: { d: ymd(today()), id } };
+  if (save) persist(); else saveLocal();   // 렌더 중 자동 선택은 기기 저장만 (S.up·클라우드 동기화 영향 없음)
+}
+function todayPick() {   // 오늘 고른 품목은 완료돼도 하루 동안 유지 → 호출 측은 isDone(it)로 판단
+  const pk = S.profile.pick, it = pk && pk.d === ymd(today()) && byId(pk.id);
+  if (it && inList(it) && (!isBorn() || itemPeriod(it) === 'infant')) return { it, kind: 'get', label: it.name + ' 준비', sub: aSub(it) };
+  const L = aPickList(); if (!L.length) return null;
+  const p = cur(), T = L.slice(0, 3), t = p && p.week >= 37 ? L[0] : T[Math.floor(today() / 864e5) % T.length];
+  aSetPick(t.it.id);
+  return t;
+}
+let A_PREV = '';
 function todayCard(t) {
-  const it = t.it, room = it.space === 'baby' || it.space === 'mom';
-  return `<div class="today"><img src="${ic(it)}" alt=""><div><a class="cn" href="#item-${esc(it.slug)}">${esc(it.name)}${svg('chev', 15)}</a><p class="ct">${esc(t.sub)} · ${esc(tipOf(it))}</p></div></div>
-  <div class="tacts"><a class="btn" href="#item-${esc(it.slug)}">정보 보기</a><button class="btn pri" data-tog="${esc(it.id)}">${room ? '준비 완료 · 방에 놓기' : '준비 완료'}</button></div>`;
+  const it = t.it, pl = String(it.place || ''), room = pl.startsWith('room:'), href = `#item-${esc(it.slug)}`;
+  const box = { wardrobe: '옷장', shelf: '수납장', carrier: '출산가방' }[pl];
+  const fresh = isDone(it) && A_PREV === it.id + ':0'; A_PREV = it.id + ':' + (isDone(it) ? 1 : 0);   // 방금 완료 → 잠깐 버튼 잠금(두 번 탭 방지)
+  if (isDone(it)) {
+    const more = aPickList().some(x => x.it.id !== it.id);
+    return `<div class="today a-done"><span class="a-ic"><img src="${ic(it)}" alt="">${CHK}</span><div><a class="cn" href="${href}">${esc(it.name)} · 오늘 완료${svg('chev', 15)}</a><p class="ct">${room ? `${esc(pl === 'room:mom' ? '엄마' : nick())} 방에 놓임` : box ? `${box}에 들어감` : '준비 완료'}</p></div></div>
+  <div class="tacts${fresh ? ' a-wait' : ''}">${room ? `<a class="btn" href="${pl === 'room:mom' ? '#room-mom' : '#room'}">방 보기</a>` : `<a class="btn" href="${href}">정보 보기</a>`}${more ? `<button class="btn pri" data-pickmore>하나 더</button>` : ''}</div>`;
+  }
+  const tip = tipOf(it);
+  return `<div class="today"><img src="${ic(it)}" alt=""><div><a class="cn" href="${href}">${esc(it.name)}${svg('chev', 15)}</a><p class="ct">${esc(t.sub)}${tip ? ' · ' + esc(tip) : ''}</p></div></div>
+  <div class="tacts"><a class="btn" href="${href}">정보 보기</a><button class="btn pri" data-tog="${esc(it.id)}">${room ? '준비 완료 · 방에 놓기' : box ? `준비 완료 · ${box}에` : '준비 완료'}</button></div>`;
 }
 function shortDue() { const d = parseD(S.profile.due); return `${d.getMonth() + 1}월 ${d.getDate()}일`; }
 function taskRow(t) {
@@ -1047,43 +1179,57 @@ const PERIOD_NAME = Object.fromEntries(PERIODS);
 const INFANT = new Set(['bouncer', 'play_mat', 'rattle', 'mobile', 'nail_clipper', 'nasal_aspirator', 'thermometer', 'bottle_warmer', 'carrier_wrap']);
 function itemPeriod(it) { if (it.per) return it.per; if (it.cat === 'bag') return 'birth'; if (INFANT.has(it.id)) return 'infant'; return 'late'; }
 function periodOf(w) { return isBorn() ? 'infant' : w >= 37 ? 'birth' : 'late'; }
-const isMom = it => it.cat === 'bag' || it.space === 'mom';
+const isMom = it => it.cat === 'bag' || it.space === 'mom' || it.id === 'nursing_pillow';
 function tipOf(it) { const h = it.info && it.info.how; if (!h) return it.why || ''; return String(h).split(/\s+·\s+|\.\s/)[0].replace(/\.$/, ''); }
-let prepPer = null, prepWho = 0, PREP_ORDER = null, KEEP = false, UNDO = null;
-function checkRow(it, compact) {
-  const s = st(it.id), inl = inList(it);
-  return `<div class="crow${inl ? '' : ' muted'}" data-href="#item-${esc(it.slug)}">${inl ? `<button class="chk l" aria-pressed="${!!s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="chk l add" data-inc="${esc(it.id)}" aria-label="${esc(it.name)} 담기">${svg('plus', 14)}</button>`}
-  <div class="cx"><div class="cl"><a class="cn" href="#item-${esc(it.slug)}">${esc(it.name)}${svg('chev', 15)}</a><span class="sp"></span>${it.rec ? '<span class="must">필수</span>' : ''}${compact ? '' : `<span class="who">${isMom(it) ? '엄마' : '아기'}</span><button class="kb" data-itemmenu="${esc(it.id)}" aria-label="${esc(it.name)} 메뉴">${svg('more', 18)}</button>`}</div>
-  <p class="ct">${inl ? '' : s.decision === 'excluded' ? '제외한 품목 · ' : '담기 전 · '}${afterDue(it) ? `${AFTER[it.after][0]} 남음 · ` : ''}${esc(tipOf(it))}</p></div></div>`;
+let prepPer = null, prepWho = 0, PREP_ORDER = null, KEEP = false, UNDO = null, MOREOPEN = false;
+function checkRow(it, compact) {   // 내 준비물 행: 왼쪽 체크 · 그 외 행: 오른쪽 "추가"
+  const s = st(it.id), inl = inList(it), ex = !inl && s.decision === 'excluded';
+  const sub = [ex ? '제외함' : '', it.rec || it.custom || ex ? '' : '선택', afterDue(it) ? `${AFTER[it.after][0]} 남음` : '', tipOf(it)].filter(Boolean).join(' · ');
+  return `<div class="crow b-row${inl ? '' : ' b-out'}" data-href="#item-${esc(it.slug)}">${inl ? `<button class="chk l" aria-pressed="${!!s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : ''}
+  <div class="cx"><div class="cl"><a class="cn" href="#item-${esc(it.slug)}">${esc(it.name)}${svg('chev', 15)}</a><span class="sp"></span>${isMom(it) && (prepPer !== 'birth' || prepQ.trim()) ? '<span class="who">엄마</span>' : ''}${!compact && (inl || it.custom) ? `<button class="kb" data-itemmenu="${esc(it.id)}" aria-label="${esc(it.name)} 메뉴">${svg('more', 18)}</button>` : ''}</div>
+  <p class="ct">${esc(sub)}</p></div>${inl ? '' : `<button class="b-add" data-inc="${esc(it.id)}" aria-label="${esc(it.name)} 내 준비물에 추가">추가</button>`}</div>`;
 }
 function renderPrep() {
   const all = allItems(), p = preg();
   if (!prepPer) prepPer = isBorn() ? 'infant' : p ? periodOf(p.week) : 'late';
   const q = prepQ.trim();
-  const inPer = it => itemPeriod(it) === prepPer;
-  const pool = all.filter(inPer), inc = pool.filter(inList), done = inc.filter(isDone).length, pct = inc.length ? Math.round(done / inc.length * 100) : 0;
+  const pool = all.filter(it => itemPeriod(it) === prepPer), inc = pool.filter(inList), done = inc.filter(isDone).length, pct = inc.length ? Math.round(done / inc.length * 100) : 0;
   const key = prepPer + '|' + prepWho + '|' + q, keep = KEEP && PREP_ORDER && PREP_ORDER.key === key ? PREP_ORDER.ids : null;
-  const pass = it => (!q || it.name.includes(q) || (it.why || '').includes(q)) && (prepWho === 0 || (prepWho === 1 ? isMom(it) : prepWho === 2 ? !isMom(it) : inList(it) && !isDone(it) || !!keep && keep.includes(it.id)));
-  let list = (q ? all : pool).filter(pass).sort((a, b) => inList(b) - inList(a) || isDone(a) - isDone(b) || b.rec - a.rec || (a.byWeek || 99) - (b.byWeek || 99));
+  const hit = it => !q || it.name.includes(q) || (it.why || '').includes(q), src = q ? all : pool;
+  const pass = it => prepWho !== 3 || !isDone(it) || !!keep && keep.includes(it.id);
+  let list = src.filter(it => inList(it) && hit(it) && pass(it)).sort((a, b) => isDone(a) - isDone(b) || b.rec - a.rec || (a.byWeek || 99) - (b.byWeek || 99));
   if (keep) { const ix = id => { const i = keep.indexOf(id); return i < 0 ? 1e4 : i; }; list = list.slice().sort((a, b) => ix(a.id) - ix(b.id)); }
   PREP_ORDER = { key, ids: list.map(i => i.id) }; KEEP = false;
+  const exd = it => st(it.id).decision === 'excluded';
+  const more = src.filter(it => !inList(it) && hit(it)).sort((a, b) => exd(a) - exd(b) || b.rec - a.rec || (a.byWeek || 99) - (b.byWeek || 99));
+  const none = q && !list.length && !more.length;
   $('view').innerHTML = `
   <header class="top"><h1 class="big" style="font-size:28px">준비물</h1><span style="display:flex"><button class="ib" data-search aria-label="품목 검색" aria-expanded="${showSearch}">${svg('search')}</button><button class="ib" data-additem aria-label="품목 추가">${svg('plus')}</button></span></header>
   ${showSearch ? `<label class="search">${svg('search', 18)}<span class="sr">품목 검색</span><input id="prepQ" value="${esc(prepQ)}" placeholder="품목 이름으로 찾기" autocomplete="off" enterkeyhint="search"></label>` : ''}
-  <div class="ptabs" role="tablist">${PERIODS.map(([k, n]) => `<button role="tab" aria-selected="${prepPer === k}" data-per="${k}">${n}</button>`).join('')}</div>
-  <div class="who4">${['전체', '엄마', '아기', '남은 것만'].map((l, i) => `<button aria-pressed="${prepWho === i}" data-who="${i}">${l}</button>`).join('')}</div>
-  <div class="pcard rv"><img src="assets/baby_wave.png" alt=""><div><p class="pt"><b>${PERIOD_NAME[prepPer]} 준비</b><span>${pct}%</span></p><div class="bar"><i style="width:${pct}%"></i></div>
-    <a class="pa" href="#room">${PERIOD_NAME[prepPer]} ${done} / ${inc.length} · 체크하면 미니홈에 놓임${svg('chev', 13)}</a></div></div>
-  <div class="note rv">${list.length ? list.map(it => checkRow(it)).join('') : `<p class="empty">${q ? '검색 결과 없음' : '남은 품목 없음'}</p>`}</div>
-  <button class="btn line wide" style="margin-top:14px" data-additem>${svg('plus', 18)}직접 추가</button>`;
+  ${q ? '' : `<div class="ptabs" role="tablist">${PERIODS.map(([k, n]) => `<button role="tab" aria-selected="${prepPer === k}" data-per="${k}">${n}</button>`).join('')}</div>`}
+  <div class="who4 b-filter">${[['전체', 0], ['남은 것만', 3]].map(([l, i]) => `<button aria-pressed="${prepWho === i}" data-who="${i}">${l}</button>`).join('')}</div>
+  ${q ? '' : `<div class="pcard rv"><img src="assets/baby_wave.png" alt=""><div><p class="pt"><b>${PERIOD_NAME[prepPer]} 준비</b><span>${pct}%</span></p><div class="bar"><i style="width:${pct}%"></i></div>
+    <a class="pa" href="#room">${done} / ${inc.length} 완료 · 체크하면 미니홈에 놓임${svg('chev', 13)}</a></div></div>`}
+  ${q ? `<p class="b-lab">${none ? '' : `검색 결과 · ${list.length + more.length}`}</p>` : ''}
+  ${none ? `<div class="note rv"><p class="empty">검색 결과 없음</p><button class="btn line wide b-addq" data-addq="${esc(q)}">${svg('plus', 18)}'${esc(q)}' 직접 추가</button></div>`
+    : list.length || !q ? `<div class="note rv">${list.length ? list.map(it => checkRow(it)).join('') : `<p class="empty">${prepWho === 3 && inc.length ? '남은 품목 없음' : '내 준비물 없음 · 아래 품목에서 추가'}</p>`}</div>` : ''}
+  ${more.length ? q ? `<p class="b-lab">내 준비물 밖 · ${more.length}</p><div class="note">${more.map(it => checkRow(it)).join('')}</div>`
+    : `<button class="b-more" data-moreopen aria-expanded="${MOREOPEN}">더 볼 품목 · ${more.length}${svg('chev', 16)}</button>${MOREOPEN ? `<div class="note b-morelist">${more.map(it => checkRow(it)).join('')}</div>` : ''}` : ''}
+  ${none ? '' : `<button class="btn line wide b-addbtn" data-additem>${svg('plus', 18)}직접 추가</button>`}`;
   const qi = $('prepQ'); if (qi && FOCUS_Q) { FOCUS_Q = false; setTimeout(() => qi.focus(), 30); }
   if (qi) { qi.oninput = e => { prepQ = e.target.value; const pos = e.target.selectionStart; renderPrep(); const n = $('prepQ'); n.focus(); n.setSelectionRange(pos, pos); }; }
+}
+function bAddSheet(name) {   // 품목 추가 시트 (직접 추가 · 검색 결과 없음에서 이름 채워 열기)
+  openSheet(`<h3 id="sheetTitle">품목 추가</h3><label class="field"><span>이름</span><input class="inp" id="aName" maxlength="20" placeholder="예: 손수건" autocomplete="off" value="${esc(String(name || '').slice(0, 20))}"></label>
+      <div class="field"><span>분류</span><div class="seg" id="aCat">${CATS.map(([k, n], i) => `<button aria-pressed="${k === 'etc'}" data-k="${k}">${n}</button>`).join('')}</div></div>
+      <div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-addsave>추가</button></div>`);
+  setTimeout(() => $('aName') && $('aName').focus(), 50);
 }
 function prepRow(it) {
   const s = st(it.id), inl = inList(it);
   const sub = inl ? `${it.rec ? '필수' : '선택'}${it.byWeek ? ` · ${it.byWeek}주까지` : ''}${afterDue(it) ? ` · ${AFTER[it.after][0]} 남음` : ''}` : s.decision === 'excluded' ? '제외한 품목' : `${it.rec ? '필수' : '선택'} · ${it.why}`;
   return `<div class="row${inl ? '' : ' muted'}"><img class="pic" src="${ic(it)}" alt=""><a class="tx" href="#item-${esc(it.slug)}" style="text-decoration:none"><span class="nm">${esc(it.name)}</span><span class="sm">${esc(sub)}</span></a>
-  ${inl ? `<button class="chk" aria-pressed="${s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="addbtn" data-inc="${esc(it.id)}">담기</button>`}</div>`;
+  ${inl ? `<button class="chk" aria-pressed="${s.done}" data-tog="${esc(it.id)}" aria-label="${esc(it.name)} 준비 완료">${CHK}</button>` : `<button class="addbtn b-add2" data-inc="${esc(it.id)}">추가</button>`}</div>`;
 }
 
 /* ================= 품목 상세 ================= */
@@ -1109,8 +1255,8 @@ function renderItem() {
     <p class="eyebrow">${esc(CAT_NAME[it.cat] || '')}</p>
     <h1 class="big" style="margin-top:8px">${esc(it.name)}</h1>
     <p class="para" style="margin-top:10px">${esc(g ? g.what : '직접 추가한 품목')}</p>
-    ${(it.space === 'baby' || it.space === 'mom') ? `<div class="stage sm rv"><canvas class="roomcv" id="itemRoom" role="img" aria-label="${esc(it.name)}이 놓인 방"></canvas>
-      <div class="roombar"><span>${isDone(it) ? `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 있음` : `${esc(it.space === 'mom' ? '엄마' : nick())} 방에 놓으면`}</span>${isDone(it) ? `<a class="pill" href="${it.space === 'mom' ? '#room-mom' : '#room'}">방 보기${svg('chev', 14)}</a>` : `<span class="meta" style="font-size:13px">준비 완료하면 이 자리에</span>`}</div></div>` : ''}
+    ${String(it.place || '').startsWith('room:') ? `<div class="stage sm rv"><canvas class="roomcv" id="itemRoom" role="img" aria-label="${esc(it.name)}이 놓인 방"></canvas>
+      <div class="roombar"><span>${esc(it.space === 'mom' ? '엄마' : nick())} 방${isDone(it) ? '에 있음' : ' · 준비 완료하면 이 자리에'}</span>${isDone(it) ? `<a class="pill" href="${it.space === 'mom' ? '#room-mom' : '#room'}">방 보기${svg('chev', 14)}</a>` : ''}</div></div>` : ''}
     <div class="h2"><h2>한눈에 보기</h2></div>
     <dl class="facts">${facts.map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('')}</dl>
     ${inl && it.after && s.done ? `<div class="sec" style="margin-top:14px;background:var(--soft)"><div class="row"><span class="tx"><span class="nm">${AFTER[it.after][0]}</span><span class="sm">첫 사용 전</span></span><button class="chk" aria-pressed="${!!s.after}" data-after="${esc(it.id)}" aria-label="${AFTER[it.after][0]} 완료">${CHK}</button></div></div>` : ''}
@@ -1124,9 +1270,7 @@ function renderItem() {
     ${g && g.src ? `<p class="src">참고 · <a href="${esc(g.src.url)}" target="_blank" rel="noopener">${esc(g.src.label)}</a></p>` : ''}
     <div style="height:12px"></div>
   </div>`;
-  const canRoom = it.space === 'baby' || it.space === 'mom';
-  $('actin').innerHTML = `${canRoom ? `<a class="btn" href="#${it.space === 'mom' ? 'room-mom' : 'room'}" style="flex:none">방에서 보기</a>` : ''}
-    ${inl ? `<button class="btn ${s.done ? '' : 'pri'}" style="flex:1" data-tog="${esc(it.id)}" aria-pressed="${s.done}">${s.done ? '준비 완료 취소' : '준비 완료'}</button>` : `<button class="btn pri" style="flex:1" data-inc="${esc(it.id)}">내 준비물에 담기</button>`}`;
+  $('actin').innerHTML = `${inl ? `<button class="btn ${s.done ? '' : 'pri'}" style="flex:1" data-tog="${esc(it.id)}" aria-pressed="${s.done}">${s.done ? '준비 완료 취소' : '준비 완료'}</button>` : `<button class="btn pri" style="flex:1" data-inc="${esc(it.id)}">내 준비물에 추가</button>`}`;
   const ir = $('itemRoom');
   if (ir) { const v = it.space === 'mom' ? 'mom' : 'baby', prev = S.items[it.id]; if (!isDone(it)) S.items[it.id] = { ...st(it.id), decision: 'include', done: true }; try { paintRoom(ir, v, Math.min(380, $('view').clientWidth - 72)); } finally { if (prev === undefined) delete S.items[it.id]; else S.items[it.id] = prev; } }
 }
@@ -1136,33 +1280,32 @@ const WALLS = { cream: ['크림', '#F3EFE7'], peach_dot: ['피치 도트', '#F6D
 const FLOORS = { oak: ['원목', '#E6D0A8'], walnut: ['월넛', '#B88C60'], tile: ['타일', '#E6E4DF'], carpet: ['카펫', '#E3D3C7'] };
 const RUGS = { none: ['없음', null], beige: ['베이지', '#E9DCC5'], round_pink: ['핑크 원형', '#F2CFCB'], stripe: ['줄무늬', '#DCE3EE'] };
 const WDS = { none: '없음', frame: '액자', garland: '가랜드', clock: '시계', shelf: '선반' };
-const DECO_SPOTS = [[100, 100], [18, 96], [100, 18], [60, 100], [100, 60], [30, 70]];
+const DECO_SPOTS = [[100, 100], [34, 104], [100, 18], [60, 100], [100, 60], [30, 70]];
 function roomFurn(v) { const ids = []; for (const d of M.rooms[v].draw) if (d.show.item && d.show.done === true && d.hit && d.hit.item && !ids.includes(d.show.item)) ids.push(d.show.item); return ids.map(byId).filter(Boolean); }
 function renderRoom() {
-  const v = roomV, D = S.deco[v], c = count(allItems().filter(i => i.space === v));
-  const newest = allItems().filter(i => i.space === v && isDone(i)).sort((a, b) => (st(b.id).doneAt || 0) - (st(a.id).doneAt || 0)).slice(0, 4);
-  const T = { furn: '가구', wall: '벽지', floor: '바닥', rug: '러그', wd: '벽 장식', deco: '소품' };
+  roomV = 'baby'; const v = 'baby', D = S.deco[v];
+  const F = roomFurn(v).filter(i => st(i.id).decision !== 'excluded'), nF = F.filter(isDone).length;
+  if (decoTab === 'rug') decoTab = 'floor'; if (decoTab === 'wd') decoTab = 'deco';
+  const T = { furn: '가구', wall: '벽지', floor: '바닥', deco: '장식' }, sub = t => `<p class="c-swh">${t}</p>`;
   let opts = '';
   if (decoTab === 'furn') opts = roomFurn(v).map(it => swatch('furn', it.id, it.name, 'background:var(--soft)', isDone(it), `<img src="${ic(it)}" alt="">`)).join('') || '<p class="empty">놓을 수 있는 가구 없음</p>';
   if (decoTab === 'wall') opts = Object.entries(WALLS).map(([k, [n, col]]) => swatch('wall', k, n, `background:${col}`, D.wall === k)).join('');
-  if (decoTab === 'floor') opts = Object.entries(FLOORS).map(([k, [n, col]]) => swatch('floor', k, n, `background:${col}`, D.floor === k)).join('');
-  if (decoTab === 'rug') opts = Object.entries(RUGS).map(([k, [n, col]]) => swatch('rug', k, n, col ? `background:${col}` : 'background:var(--card)', D.rug === k, col ? '' : svg('x', 18))).join('');
-  if (decoTab === 'wd') opts = ['L', 'R'].map(sd => Object.entries(WDS).map(([k, n]) => swatch('wd' + sd, k, `${sd === 'L' ? '왼쪽' : '오른쪽'} ${n}`, 'background:var(--soft)', D[sd] === k, k === 'none' ? svg('x', 18) : `<img src="${M.wallDeco[k].icon}" alt="">`)).join('')).join('');
-  if (decoTab === 'deco') opts = Object.entries(M.deco).map(([k, d]) => swatch('deco', k, d.label, 'background:var(--soft)', (D.items || []).some(x => x.t === k), `<img src="${d.src}" alt="" style="width:auto;height:34px">`)).join('');
+  if (decoTab === 'floor') opts = sub('바닥') + Object.entries(FLOORS).map(([k, [n, col]]) => swatch('floor', k, n, `background:${col}`, D.floor === k)).join('')
+    + sub('러그') + Object.entries(RUGS).map(([k, [n, col]]) => swatch('rug', k, n, col ? `background:${col}` : 'background:var(--card)', D.rug === k, col ? '' : svg('x', 18))).join('');
+  if (decoTab === 'deco') opts = sub('벽 장식') + Object.entries(WDS).map(([k, n]) => swatch('wdL', k, n, 'background:var(--soft)', D.L === k, k === 'none' ? svg('x', 18) : `<img src="${M.wallDeco[k].icon}" alt="">`)).join('')
+    + sub('소품') + Object.entries(M.deco).map(([k, d]) => swatch('deco', k, d.label, 'background:var(--soft)', (D.items || []).some(x => x.t === k), `<img src="${d.src}" alt="" style="width:auto;height:34px">`)).join('');
   $('view').innerHTML = `
-  <header class="top back"><button class="ib" data-back="home" aria-label="뒤로">${svg('back')}</button><span style="font-size:17px;font-weight:600">미니홈</span><button class="ib" data-snap aria-label="방 사진 저장">${svg('share', 20)}</button></header>
-  <div class="tabs" role="tablist">${[['baby', `${nick()} 방`], ['mom', `${role() === '아빠' ? '엄마' : role()} 방`]].map(([k, l]) => `<button role="tab" aria-selected="${v === k}" data-room="${k}">${esc(l)}</button>`).join('')}</div>
-  <div style="margin-top:22px"><canvas class="roomcv" id="bigRoom" role="img" aria-label="${v === 'baby' ? esc(nick()) + ' 방' : '엄마 방'}. 가구를 누르면 품목 정보로 이동"></canvas></div>
+  <header class="top back"><button class="ib" data-back="home" aria-label="뒤로">${svg('back')}</button><span style="font-size:17px;font-weight:600">${esc(nick())} 방</span><button class="ib" data-snap aria-label="방 사진 저장">${svg('share', 20)}</button></header>
+  <div class="c-stage"><canvas class="roomcv" id="bigRoom" role="img" aria-label="${esc(nick())} 방. + 자리나 가구를 누르면 놓기·빼기"></canvas></div>
   <p class="rhint">+ 자리나 가구 탭에서 놓기 · 소품은 끌어서 옮기기</p>
-  <div class="roombar" style="margin-top:10px"><span>${v === 'baby' ? esc(nick()) + ' 방' : '엄마 방'} 물건 <b style="font:var(--hw) 22px/1 var(--head)">${c.done}</b> / ${c.total}</span><a class="go" href="#prep" style="text-decoration:none">추가${svg('chev', 15)}</a></div>
-  ${newest.length ? `<div class="h2"><h2>새로 들어온 것</h2></div><div class="newin">${newest.map(i => `<div><img src="${ic(i)}" alt="">${esc(i.name)}</div>`).join('')}</div>` : ''}
-  <div class="decosheet">
+  <div class="roombar c-count"><span>놓인 가구 <b>${nF}</b> / ${F.length}</span><a class="go" href="#prep" style="text-decoration:none">준비물${svg('chev', 15)}</a></div>
+  <div class="decosheet c-deco">
     <h2 style="margin:0;font:var(--hw) 19px/1.3 var(--head)">꾸미기</h2>
-    <div class="tabs" role="tablist" style="margin-top:6px">${Object.entries(T).map(([k, l]) => `<button role="tab" aria-selected="${decoTab === k}" data-dtab="${k}" style="margin-right:18px">${l}</button>`).join('')}</div>
-    <div class="swatches" style="padding:18px 0 6px">${opts}</div>
+    <div class="tabs" role="tablist" style="margin-top:2px">${Object.entries(T).map(([k, l]) => `<button role="tab" aria-selected="${decoTab === k}" data-dtab="${k}">${l}</button>`).join('')}</div>
+    <div class="swatches c-sws">${opts}</div>
   </div>`;
-  const cv = $('bigRoom');
-  liveRoom(cv, v, Math.min(440, $('view').clientWidth - 40), { edit: true }); SPARK = null;
+  const cv = $('bigRoom'), [bx0, by0, bx1, by1] = gfxReady ? roomBox(v) : [0, 0, 237, 182];
+  liveRoom(cv, v, Math.min(440, $('view').clientWidth - 40, Math.max(240, innerHeight * .42 * (bx1 - bx0) / (by1 - by0))), { edit: true }); SPARK = null;
 }
 
 /* ================= 미니룸 놀이: 캐릭터 산책 · 빈 자리 표시 · 소품 끌기 ================= */
@@ -1173,7 +1316,7 @@ let LIVE = [], liveRAF = 0, liveLast = 0, SPARK = null, HOMEL = null, SAYOPEN = 
 const clampF = n => Math.max(FLOOR[0], Math.min(FLOOR[1], n));
 const unPJ = (sx, sy) => { const X = sx - 122, Y = sy - 64; return [(X + 2 * Y) / 2, (2 * Y - X) / 2]; };
 function liveRoom(cv, v, w, opts = {}) {
-  paintRoom(cv, v, w);
+  cv.dataset.clive = '1'; paintRoom(cv, v, w);
   let wrap = cv.parentElement;
   if (!wrap.classList.contains('rwrap')) { wrap = document.createElement('div'); wrap.className = 'rwrap'; cv.replaceWith(wrap); wrap.appendChild(cv); }
   wrap.style.maxWidth = cv.style.maxWidth;
@@ -1188,23 +1331,31 @@ function toCss(L, wx, wy) { const k = L.cv.clientWidth / (+L.cv.dataset.bw || 1)
 function toWorld(L, e) { const r = L.cv.getBoundingClientRect(), k = r.width / (+L.cv.dataset.bw || 1); return [(e.clientX - r.left) / k + (+L.cv.dataset.ox || 0), (e.clientY - r.top) / k + (+L.cv.dataset.oy || 0)]; }
 function overlays(L) {
   const { v, ov } = L, out = [];
+  let tp = '';   // C4: 오늘의 한 가지 자리 (완료 여부는 isDone으로)
+  if (v === 'baby') try { const t = todayPick(); if (t && t.it && !isDone(t.it)) tp = t.it.id; } catch (x) { }
   for (const e of drawables(v)) {
     if (e.kind !== 'layer' || !e.d.hit) continue;
     const bb = e.d.bbox, cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2;
-    if (e.d.show.item && e.d.show.done === false) { const it = byId(e.d.show.item); if (!it) continue; const [x, y] = toCss(L, cx, cy); out.push(`<button class="hs" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-spot="${esc(it.id)}" aria-label="${esc(it.name)} 자리 · 준비하면 놓임">${svg('plus', 14)}</button>`); }
+    if (e.d.show.item && e.d.show.done === false) { const it = byId(e.d.show.item); if (!it) continue; const [x, y] = toCss(L, cx, cy), hot = it.id === tp, pos = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px`;
+      out.push(`<button class="hs${hot ? ' c-today' : ''}" style="${pos}" data-spot="${esc(it.id)}" aria-label="${hot ? '오늘의 한 가지 · ' + esc(it.name) + ' 자리' : esc(it.name) + ' 자리 · 준비하면 놓임'}">${svg('plus', 14)}</button>`);
+      if (hot) out.push(`<span class="c-tchip" style="${pos}" aria-hidden="true">오늘</span>`); }
+    else if (e.d.hit.container === 'carrier' && v === 'baby') { const p = cur(), l = contItems('carrier'), n = l.filter(isDone).length;
+      if (p && p.week >= 37 && l.length) { const [x, y] = toCss(L, cx, bb[1]); out.push(`<button class="hs task c-bag" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-bag aria-label="출산가방 ${n} / ${l.length} 준비">${n === l.length ? '가방 완료' : `가방 ${n}/${l.length}`}</button>`); } }
     else if (e.d.hit.group === 'wash') { const [x, y] = toCss(L, cx, bb[1]); out.push(`<button class="hs task" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-cont="wardrobe">빨래</button>`); }
     else if (e.d.show.item && e.d.show.done) { const it = byId(e.d.show.item); if (it && afterDue(it)) { const [x, y] = toCss(L, cx, bb[1]); out.push(`<button class="hs task" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-spot="${esc(it.id)}">${AFTER[it.after][0]}</button>`); }
       if (it && SPARK === it.id) { const [x, y] = toCss(L, cx, cy); out.push(`<span class="spark" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></span>`); } }
   }
+  if (v === 'baby') { const [x, y] = toCss(L, ...C_CALC); out.push(`<button class="c-cal" data-cal style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" aria-label="벽 달력 · ${esc(cCalInfo().t)}"></button>`); }
   if (L.baby) {
     const [bx, by] = toCss(L, ...PJ(80, 104)), W = L.cv.clientWidth, say = S.profile.say ? { t: S.profile.say, b: '' } : babyLine();
-    out.push(`<button class="kbaby" data-baby style="left:${bx.toFixed(1)}px;top:${by.toFixed(1)}px" aria-label="${esc(nick())} 한마디 ${L.sayOpen ? '닫기' : '보기'}"><img src="assets/baby_sit.png" alt="">${L.sayOpen ? '' : '<i>…</i>'}</button>`);
-    if (L.sayOpen) {
-    const bw = Math.min(210, W * .56), left = Math.max(0, Math.min(W - bw, bx - bw * .6));
-    out.push(`<p class="ksay" style="left:${left.toFixed(1)}px;bottom:calc(100% - ${(by - 52).toFixed(1)}px);width:${bw.toFixed(0)}px;--tail:${(bx - left).toFixed(1)}px"><b>${esc(say.t)}</b>${say.b ? ' ' + esc(say.b) : ''}</p>`);
+    out.push(`<button class="kbaby" data-baby style="left:${bx.toFixed(1)}px;top:${by.toFixed(1)}px" aria-label="${esc(nick())} 한마디 ${L.sayOpen ? '닫기' : '보기'}"><img src="assets/baby_${cPhase() === 'night' ? 'sleep' : 'sit'}.png" alt="">${L.sayOpen ? '' : '<i>…</i>'}</button>`);
+    if (L.sayOpen) {   // C2: 벽 위쪽 왼편(+ 자리·벽 달력 없는 곳)에 2줄, 꼬리만 아기 쪽. 안 들어가면 넓게, + 와 겹치면 맨 위 한 줄 띠
+    const calL = toCss(L, C_CAL[0], 0)[0] - 6, bw = Math.max(120, Math.min(300, calL - 6)), left = 6, tail = Math.max(16, Math.min(bw - 16, bx - left));
+    out.push(`<p class="ksay c-say" style="left:${left}px;top:4px;width:${bw.toFixed(0)}px;--tail:${tail.toFixed(1)}px" data-cbx="${bx.toFixed(1)}"><span class="c-sayt"><b>${esc(say.t)}</b>${say.b ? ' ' + esc(say.b) : ''}</span></p>`);
   } }
   if (L.csay) { const c = CH[v], [x, y] = toCss(L, ...PJ(c.x, c.y)); out.push(`<p class="csay" style="left:${x.toFixed(1)}px;top:${(y - 46).toFixed(1)}px">${esc(L.csay)}</p>`); }
   ov.innerHTML = out.join('');
+  if (L.baby && L.sayOpen) cFitSay(L);
 }
 function stepChar(v) {
   const c = CH[v]; if (RM) return false;
@@ -1219,6 +1370,7 @@ function liveLoop(t) {
   LIVE = LIVE.filter(L => L.cv.isConnected);
   if (!LIVE.length) { cancelAnimationFrame(liveRAF); liveRAF = 0; return; }
   if (document.hidden || !gfxReady) return;
+  if (!C_PH || t - C_PT > 30000) { C_PT = t; const k = cPhase() + ymd(today()); if (C_PH && k !== C_PH) LIVE.forEach(L => { paintRoom(L.cv, L.v, L.w); overlays(L); }); C_PH = k; }
   const moved = {};
   for (const v of ['baby', 'mom']) if (LIVE.some(L => L.v === v)) moved[v] = stepChar(v);
   for (const L of LIVE) {
@@ -1237,7 +1389,7 @@ function bindRoom(L) {
   let down = null;
   cv.onpointerdown = e => {
     const [wx, wy] = toWorld(L, e); down = { x: e.clientX, y: e.clientY, wx, wy, moved: false };
-    if (L.edit) { const i = decoAt(v, wx, wy); if (i >= 0) { const it = S.deco[v].items[i]; L.drag = { i, dx: it.x, dy: it.y, sx: wx, sy: wy }; cv.setPointerCapture(e.pointerId); cv.classList.add('dragging'); } }
+    if (L.edit) { const i = decoAt(v, wx, wy); if (i >= 0) { const it = cDeco(v).items[i]; L.drag = { i, dx: it.x, dy: it.y, sx: wx, sy: wy }; cv.setPointerCapture(e.pointerId); cv.classList.add('dragging'); } }
   };
   cv.onpointermove = e => {
     if (!down) return;
@@ -1249,7 +1401,9 @@ function bindRoom(L) {
     if (L.drag) { const moved = d0.moved; L.drag = null; if (moved) { persist(); toast('소품 위치 변경'); return; } }
     if (d0.moved) return;
     const h = roomHit(cv, v, e);
-    if (h) { if (h.item) { const it = byId(h.item); if (it) openRoomItem(it); } else if (h.container) openContainer(h.container); else if (h.group) openContainer('wardrobe'); return; }
+    if (h) {   // 팝업은 탭 이벤트가 끝난 뒤 열기: pointerup 안에서 열면 시트의 700ms 가드가 다음 "놓기" 탭을 삼킴
+      if (h.item && h.item === C_TAP.id && performance.now() - C_TAP.t < 450) return;
+      setTimeout(() => { try { if (h.item) { const it = byId(h.item); if (it) openRoomItem(it); } else if (h.container) openContainer(h.container); else if (h.group) openContainer('wardrobe'); } catch (x) { cHide(); toast('화면 오류 · 다시 시도'); } }, 0); return; }
     if (charAt(v, d0.wx, d0.wy)) { const lines = ['오늘도 준비 중!', '여기 뭐 놓을까?', `${nick()} 방 거의 다 됐다`, '잠깐 쉬어 갈까?']; L.csay = lines[Math.floor(Math.random() * lines.length)]; L.csayT = performance.now() + 2600; overlays(L); return; }
     const [a, b] = unPJ(d0.wx, d0.wy); if (a < FLOOR[0] - 6 || a > FLOOR[1] + 6 || b < FLOOR[0] - 6 || b > FLOOR[1] + 6) return;
     const c = CH[v]; c.tx = clampF(a); c.ty = clampF(b); c.wait = 0;
@@ -1264,12 +1418,121 @@ function roomTap(cv, v, e) {
   else if (h.container) openContainer(h.container); else if (h.group) openContainer('wardrobe');
 }
 function openRoomItem(it) {
-  const s = st(it.id), room = it.space === 'mom' ? '엄마 방' : `${nick()} 방`, done = isDone(it);
+  if (!it) return;
+  const s = st(it.id), done = isDone(it);
   const head = `<div class="pitem"><img src="${ic(it)}" alt=""><div><b>${esc(it.name)}</b><span>${done ? (afterDue(it) ? `준비 완료 · ${AFTER[it.after][0]} 남음` : '준비 완료') : '준비 전'}</span></div></div>`;
-  if (!done) return openPop('미니홈', `${head}<p>${esc(room)}에 놓기</p><small>놓으면 준비물도 준비 완료로 체크</small>`,
+  if (!done) return openPop('놓기', `${head}<p class="c-pl">${esc(nick())} 방에 놓기 · 준비물도 준비 완료로 체크</p>`,
     `<button class="pb" data-close>취소</button><a class="pb ln" href="#item-${esc(it.slug)}">정보</a><button class="pb pri" data-place="${esc(it.id)}">놓기</button>`);
-  openPop('알림', `${head}${it.after ? `<button class="prow" data-after="${esc(it.id)}" data-reopen="1" aria-pressed="${!!s.after}">${CHK}<span>${AFTER[it.after][0]} 완료</span></button>` : ''}<p>${esc(room)}에서 빼기</p><small>빼면 준비물도 준비 전으로 변경</small>`,
+  openPop('빼기', `${head}${it.after ? `<button class="prow" data-after="${esc(it.id)}" data-reopen="1" aria-pressed="${!!s.after}">${CHK}<span>${AFTER[it.after][0]} 완료</span></button>` : ''}<p class="c-pl">방에서 빼기 · 준비물도 준비 전으로</p>`,
     `<button class="pb" data-close>취소</button><a class="pb ln" href="#item-${esc(it.slug)}">정보</a><button class="pb warn" data-unroom="${esc(it.id)}">빼기</button>`);
+}
+/* ----- C: 놓기 안정성 · 달력 · 시간대 ----- */
+let C_TAP = { k: '', id: '', t: 0 }, C_PT = 0, C_PH = '', C_WIN = null;
+const C_CAL = [143, 18], C_CW = 20, C_CHT = 24, C_CALC = [C_CAL[0] + 5, C_CAL[1] + 16];   // 탭 버튼 가운데: 모빌과 덜 겹치게 왼쪽 위로
+function cHide() { try { closeSheet(); } catch (x) { } const d = $('sheet'); if (d && (d.open || d.hasAttribute('open'))) { try { d.close(); } catch (x) { d.removeAttribute('open'); } } }
+function cRender() { try { render(); } catch (x) { toast('화면 오류 · 새로고침 후 다시 시도'); } }
+function cOpen(id) {   // + 자리·가구 탭: 방금 놓기/빼기 한 같은 품목의 연타만 무시
+  if (C_TAP.id === id && performance.now() - C_TAP.t < 450) return;
+  const it = byId(id); if (!it) { toast('품목 없음 · 새로고침 후 다시 시도'); return; }
+  try { openRoomItem(it); } catch (x) { cHide(); toast('화면 오류 · 다시 시도'); }
+}
+function cSet(id, patch, msg, act) {   // 놓기·빼기: 팝업 먼저 닫기 → 저장 → 그리기 → 토스트. 실패해도 화면은 멈추지 않음
+  const now = performance.now(), k = id + (patch.done ? '+' : '-');
+  if (C_TAP.k === k && now - C_TAP.t < 600) return;
+  C_TAP = { k, id, t: now };
+  cHide();
+  const it = byId(id); if (!it) { toast('품목 없음 · 새로고침 후 다시 시도'); cRender(); return; }
+  const prev = S.items;
+  try { setItem(it.id, patch); } catch (x) { S.items = prev; try { saveLocal(); } catch (y) { } toast('저장 실패 · 다시 시도'); cRender(); return; }
+  if (patch.done) { SPARK = it.id; POP = it.id; }
+  cRender();
+  if (isDone(it) !== !!patch.done) { toast(patch.done ? '놓기 실패 · 다시 시도' : '빼기 실패 · 다시 시도'); return; }
+  try { syncNow(); } catch (x) { }
+  toast(msg(it), act);
+}
+function cDeco(v) {   // 서버 스냅샷이 얼어 있어도 꾸미기 저장 가능하게 복사
+  if (!S.deco || Object.isFrozen(S.deco)) S.deco = clone(S.deco) || {};
+  let D = S.deco[v];
+  if (!D || Object.isFrozen(D) || !Array.isArray(D.items) || Object.isFrozen(D.items) || D.items.some(x => Object.isFrozen(x))) { D = S.deco[v] = { ...defDeco()[v], ...clone(D || {}) }; if (!Array.isArray(D.items)) D.items = []; }
+  return D;
+}
+function cPhase(d = new Date()) { const h = d.getHours(); return h >= 7 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'eve' : 'night'; }
+function cCalInfo() {   // 벽 달력: 실제 주수·출산일만
+  const p = cur();
+  if (isBorn()) { const n = bornDays(); return { top: 'D+', big: String(n), t: `D+${n}`, b: `만난 지 ${n}일` }; }
+  if (p) return { big: String(Math.min(p.week, 40)), ju: true, plus: p.left < 0, t: `${p.week}주 ${p.day}일`, b: p.left > 0 ? `만나기까지 ${p.left}일` : p.left === 0 ? '오늘 예정일' : `예정일 +${-p.left}일` };
+  return { t: '달력', b: '예정일 넣으면 주수 표시' };
+}
+const C_FONT = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001111', D: '110101101101110', '+': '000010111010000' };
+const C_JU = ['01110', '00100', '01010', '11111', '00100'];
+const C_CALS = {};
+function cCalBmp(info) {   // 20×24 달력: 틀은 오른쪽 벽 기울기(1:2)로, 글자는 똑바로 세워 기울기만큼 내려 그린 작은 비트맵
+  const key = [info.top, info.big, info.ju, info.plus].join('|'); if (C_CALS[key]) return C_CALS[key];
+  const W = C_CW, H = C_CHT, O = '#6B5849', BAND = '#3B74B5', INK = '#2B3A55';
+  const c = document.createElement('canvas'); c.width = W; c.height = H + Math.ceil(W / 2) + 1; const g = c.getContext('2d');
+  const px = (u, v, col) => { g.fillStyle = col; g.fillRect(u, v + Math.floor(u / 2), 1, 1); };   // 기울인 좌표
+  for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) px(u, v, u === 0 || v === 0 || u === W - 1 || v === H - 1 ? O : v <= 3 ? BAND : '#FFFFFF');
+  for (const u of [5, 14]) { px(u, 1, INK); px(u, 2, '#E8EEF6'); }
+  const up = (bits, w, u0, v0, k, col) => {   // 똑바로 선 글자: 가운데 열 기준으로 한 번만 내림
+    const dy = Math.floor((u0 + (w * k) / 2) / 2); g.fillStyle = col;
+    for (let i = 0; i < bits.length; i++) if (bits[i] === '1') g.fillRect(u0 + (i % w) * k, v0 + dy + Math.floor(i / w) * k, k, k);
+  };
+  const text = (str, v0, k, col) => { const w = str.length * 3 * k + (str.length - 1) * k; let u = Math.floor((W - w) / 2); for (const ch of str) { if (C_FONT[ch]) up(C_FONT[ch], 3, u, v0, k, col); u += 4 * k; } };
+  if (info.big) {
+    const k = info.big.length > 2 ? 1 : 2;
+    if (info.top) text(info.top, 5, 1, BAND);
+    text(info.big, (info.top ? 12 : 5) + (k === 1 ? 2 : 0), k, INK);
+    if (info.ju) { const u0 = info.plus ? 5 : 7; up(C_JU.join(''), 5, u0, 17, 1, BAND); if (info.plus) up(C_FONT['+'], 3, u0 + 6, 17, 1, BAND); }
+  } else for (const v of [8, 12, 16, 20]) for (const u of [4, 8, 12, 16]) { px(u - 1, v, '#DCE3EE'); px(u, v, '#DCE3EE'); }
+  return (C_CALS[key] = c);
+}
+function cNightWin() {   // 구조 그림의 창문 유리 픽셀만 밤 하늘색 + 별 3개
+  if (C_WIN !== null) return C_WIN;
+  const im = IMG[M.rooms.baby.structure]; if (!im) return null;
+  C_WIN = false;
+  try {
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const src = x.getImageData(0, 0, c.width, c.height), p = src.data, out = x.createImageData(c.width, c.height), q = out.data, glass = [];
+    for (let i = 0; i < p.length; i += 4) if (p[i + 3] && p[i + 2] > p[i] + 10 && p[i + 2] > 170) { q[i] = 44; q[i + 1] = 56; q[i + 2] = 104; q[i + 3] = 255; glass.push(i); }
+    if (glass.length) { [.2, .55, .8].forEach(f => { const i = glass[Math.floor(glass.length * f)]; q[i] = 250; q[i + 1] = 236; q[i + 2] = 170; }); x.putImageData(out, 0, 0); C_WIN = c; }
+  } catch (e) { C_WIN = false; }
+  return C_WIN;
+}
+function cWall(g, s) {   // 벽: 달력(오른쪽 벽 장식 자리) + 밤 창문
+  const b = cCalBmp(cCalInfo()); g.drawImage(b, C_CAL[0] * s, C_CAL[1] * s, b.width * s, b.height * s);
+  if (cPhase() === 'night') { const w = cNightWin(); if (w) g.drawImage(w, 0, 0, w.width * s, w.height * s); }
+}
+function cLight(g, s) {   // 저녁: 분홍·라벤더 톤 / 밤: 남색 덮개 + 아기 곁 따뜻한 빛 1곳
+  const ph = cPhase(); if (ph === 'day') return;
+  const cv = g.canvas, T = g.getTransform();
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (ph === 'eve') { const gr = g.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, 'rgba(160,130,215,.20)'); gr.addColorStop(1, 'rgba(236,150,185,.18)'); g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height); }
+  else {
+    g.fillStyle = 'rgba(30,38,88,.46)'; g.fillRect(0, 0, cv.width, cv.height);
+    g.setTransform(T); const [x, y] = PJ(80, 104), r = 44 * s, gr = g.createRadialGradient(x * s, (y - 12) * s, 0, x * s, (y - 12) * s, r);
+    gr.addColorStop(0, 'rgba(255,214,150,.50)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect((x - 44) * s, (y - 56) * s, 88 * s, 88 * s);
+  }
+  g.restore();
+}
+function cCalPop() {
+  const i = cCalInfo(), G = typeof weekColumns === 'function' ? weekColumns()[0] : null;
+  openPop(i.t, `<p class="c-pl">${esc(i.b)}</p>`, `<button class="pb" data-close>닫기</button>${i.big ? (G ? `<a class="pb pri" href="#guide-${esc(G.id)}">이번 주 가이드</a>` : '') : `<a class="pb pri" href="#my">예정일 넣기</a>`}`);
+}
+function cFitSay(L) {   // 달력 왼편 2줄에 안 들어가면 넓게(이때만 달력과 겹침), + 자리·칩과 겹치면 방 그림 맨 위 한 줄 띠(달력 왼편)
+  const p = L.ov.querySelector('.c-say'); if (!p) return;
+  const t = p.querySelector('.c-sayt'), narrow = p.offsetWidth;
+  if (t.scrollHeight > t.clientHeight + 1) { const W = L.cv.clientWidth, bx = +p.dataset.cbx, bw = Math.min(W - 12, 300), left = Math.max(6, Math.min(W - bw - 6, bx - bw * .5)); p.style.width = bw + 'px'; p.style.left = left + 'px'; p.style.setProperty('--tail', Math.max(16, Math.min(bw - 16, bx - left)) + 'px'); }
+  const o = L.ov.getBoundingClientRect(), x = o.left + p.offsetLeft, y = o.top + p.offsetTop, w = p.offsetWidth, h = p.offsetHeight + 8;
+  for (const b of L.ov.querySelectorAll('.hs, .c-tchip')) { const r = b.getBoundingClientRect(); if (r.width && x < r.right && x + w > r.left && y < r.bottom && y + h > r.top) { p.classList.add('c-band'); p.style.left = '6px'; p.style.width = narrow + 'px'; return; } }
+}
+const C_FILL = {};
+function cInMark(src, x, y) {   // 점선 마커 안쪽: 같은 행 좌우와 같은 열 위아래에 점선이 있는 점 (채운 모양)
+  let F = C_FILL[src];
+  if (!F) { const A = alphaOf(src); if (!A) return false; const rx0 = new Int16Array(A.h).fill(9999), rx1 = new Int16Array(A.h).fill(-1), cy0 = new Int16Array(A.w).fill(9999), cy1 = new Int16Array(A.w).fill(-1);
+    for (let j = 0; j < A.h; j++) for (let i = 0; i < A.w; i++) if (A.a[j * A.w + i]) { if (i < rx0[j]) rx0[j] = i; if (i > rx1[j]) rx1[j] = i; if (j < cy0[i]) cy0[i] = j; if (j > cy1[i]) cy1[i] = j; }
+    F = C_FILL[src] = { rx0, rx1, cy0, cy1, w: A.w, h: A.h }; }
+  return x >= 0 && y >= 0 && x < F.w && y < F.h && x >= F.rx0[y] && x <= F.rx1[y] && y >= F.cy0[x] && y <= F.cy1[x];
 }
 function swatch(kind, k, label, style, on, inner = '') {
   return `<button class="sw" data-sw="${kind}" data-k="${k}" aria-pressed="${on}"><span style="${style}">${inner}</span>${esc(label)}</button>`;
@@ -1283,26 +1546,38 @@ function openContainer(c) {
 
 /* ================= 기록 ================= */
 let famDocs = [], famReady = false;
+const D_EOPEN = new Set();
+const dLocalOnly = () => !WEB && !DB;
+function dDayTag(date) {   // 출산일 이후 '생후 N일', 이전 'N주 N일', 예정일 없으면 ''
+  if (!date) return '';
+  const b = S.profile.born;
+  if (b && date >= b) return `생후 ${Math.max(1, Math.round((parseD(date) - parseD(b)) / 864e5) + 1)}일`;
+  return weekLabel(date);
+}
+function dFoldCheck() {
+  $('view').querySelectorAll('.entry .b.d-clamp').forEach(p => { if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove('d-clamp'); const m = p.nextElementSibling; if (m && m.dataset.efold != null) m.remove(); } });
+}
 function renderRecord() {
+  if (dLocalOnly()) recTab = 0;
   const isFam = recTab === 1;
   const list = (isFam ? famAll() : S.diary.slice()).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.at - a.at);
   const months = {};
   list.forEach(e => { const k = (e.date || '').slice(0, 7); (months[k] = months[k] || []).push(e); });
   const thisMonth = ymd(today()).slice(0, 7), cnt = S.diary.filter(e => (e.date || '').startsWith(thisMonth)).length;
   $('view').innerHTML = `
-  <header class="top"><span></span><span></span></header>
-  <h1 class="big">기록</h1>
-  <p class="meta">${isFam ? '가족이 함께 쓰는 다이어리' : `${today().getMonth() + 1}월 · 일기 ${cnt}편`}</p>
-  <div class="tabs" role="tablist" style="margin-top:18px">${[`${nick()}에게`, '가족 다이어리'].map((l, i) => `<button role="tab" aria-selected="${recTab === i}" data-rtab="${i}">${esc(l)}</button>`).join('')}</div>
+  <h1 class="big d-rtitle">일기</h1>
+  <p class="meta">${isFam ? '가족이 함께 쓰는 일기' : `${today().getMonth() + 1}월 · ${cnt}편`}</p>
+  ${dLocalOnly() ? '' : `<div class="tabs" role="tablist" style="margin-top:18px">${[`${nick()}에게`, '가족'].map((l, i) => `<button role="tab" aria-selected="${recTab === i}" data-rtab="${i}">${esc(l)}</button>`).join('')}</div>`}
   ${isFam ? famBanner() : ''}
-  <button class="write" data-write><img src="assets/baby_${isFam ? 'wave' : 'sleep'}.png" alt=""><span class="tx"><small>오늘${weekLabel(ymd(today())) ? ' · ' + weekLabel(ymd(today())) : ''}</small><b>${isFam ? '가족에게 한마디 남기기' : esc(nick()) + '에게 한 줄 남기기'}</b></span><span class="pen">${svg('pen', 20).replace('currentColor', '#FFFFFF')}</span></button>
+  <button class="write" data-write><img src="assets/baby_${isFam ? 'wave' : 'sleep'}.png" alt=""><span class="tx"><small>오늘${dDayTag(ymd(today())) ? ' · ' + dDayTag(ymd(today())) : ''}</small><b>${isFam ? '가족에게 한마디 남기기' : esc(nick()) + '에게 한 줄 남기기'}</b></span><span class="pen">${svg('pen', 20).replace('currentColor', '#FFFFFF')}</span></button>
   ${Object.keys(months).length ? Object.entries(months).map(([k, es]) => `<p class="mon">${k.slice(0, 4)}년 ${+k.slice(5)}월</p>${es.map(entryHTML).join('')}`).join('') : `<div class="empty" style="margin-top:30px"><img src="assets/baby_sit.png" alt="">${isFam ? '아직 가족 글 없음' : '아직 일기 없음'}</div>`}`;
+  dFoldCheck();
 }
 function entryHTML(e) {
-  const d = parseD(e.date), w = weekLabel(e.date), mine = !e.uid || e.uid === UID;
+  const d = parseD(e.date), w = dDayTag(e.date), mine = !e.uid || e.uid === UID, body = String(e.body || ''), fold = !D_EOPEN.has(e.id) && (body.length > 60 || body.split('\n').length > 5);
   return `<article class="entry"><div class="d"><b>${d.getDate()}</b><small>${WD[d.getDay()]}</small></div><div class="c">
     <p class="w"><span>${[w, e.role].filter(Boolean).map(esc).join(' · ')}</span>${mine ? `<button class="kebab" data-emenu="${esc(e.id)}" aria-label="일기 메뉴">${svg('more', 20)}</button>` : ''}</p>
-    <p class="b">${esc(e.body)}</p>
+    <p class="b${fold ? ' d-clamp' : ''}">${esc(body)}</p>${fold ? `<button class="d-more" data-efold="${esc(e.id)}">더 보기</button>` : ''}
     ${e.photo ? `<div class="ph${e.photoKind === 'room' ? ' px' : ''}"><img src="${esc(e.photo)}" alt="${e.photoKind === 'room' ? '미니룸 사진' : '첨부 사진'}"></div>` : ''}
   </div></article>`;
 }
@@ -1415,11 +1690,70 @@ async function deletePost(id) {
   closeSheet(); toast('삭제 완료'); render();
 }
 
+/* ================= D: 공유 주소 · 가족 구경 링크 ================= */
+const D_VER = 'v12 · 2026-12-28';
+function dShareTarget() {   // 웹 버전: 품목·가이드는 정적 페이지 주소
+  if (WEB) {
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    if (route === 'item') { const it = bySlug(param); if (it && !it.custom && it.slug) return { title: it.name, url: `${base}item/${it.slug}/` }; }
+    if (route === 'guide') { const c = colById(param); if (c) return { title: c.title, url: `${base}guide/${c.id}/` }; }
+  }
+  return { title: document.title, url: location.href };
+}
+const dVisitOk = () => WEB || !window.claude;   // 아티팩트 안에서는 주소가 가족에게 열리지 않아 숨김
+function dB64e(str) { let b = ''; new TextEncoder().encode(str).forEach(x => { b += String.fromCharCode(x); }); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function dB64d(t) { const b = atob(String(t).replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(b, c => c.charCodeAt(0))); }
+function dFurnIds() { const ids = []; for (const d of M.rooms.baby.draw) if (d.show && d.show.item && d.show.done === true && d.hit && !ids.includes(d.show.item)) ids.push(d.show.item); return ids; }
+function dVisitData() {
+  const D = S.deco.baby, p = cur();
+  const s = isBorn() ? `만난 지 ${bornDays()}일` : p ? `${p.week}주 ${p.day}일` : '';
+  const f = dFurnIds().filter(id => { const it = byId(id); return it && isDone(it); });
+  return { v: 1, n: S.profile.nick || '', s, f, d: { wall: D.wall, floor: D.floor, rug: D.rug, L: D.L, R: D.R, items: (D.items || []).slice(0, 6).map(x => ({ t: x.t, x: x.x, y: x.y })) } };
+}
+function dVisitURL() {
+  const o = dVisitData(); let t = dB64e(JSON.stringify(o));
+  if (t.length > 1500) { o.d.items = []; t = dB64e(JSON.stringify(o)); }
+  return location.origin + location.pathname + '#visit-' + t;
+}
+async function dVisitShare() {
+  const url = dVisitURL();
+  try { if (navigator.share) { await navigator.share({ title: `${home()} 미니홈`, url }); closeSheet(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); closeSheet(); toast('링크 복사 완료'); }
+  catch (e) { openSheet(`<h3 id="sheetTitle">방 구경 링크</h3><p class="meta" style="font-size:14px">자동 복사 불가 · 아래 주소 길게 눌러 복사</p><textarea class="inp d-vurl" readonly>${esc(url)}</textarea><div class="acts"><button class="btn pri" data-close>닫기</button></div>`); }
+}
+function dVisitParse(t) {
+  try {
+    const o = JSON.parse(dB64d(t));
+    if (!o || o.v !== 1 || typeof o.n !== 'string' || typeof o.s !== 'string' || !Array.isArray(o.f) || !o.d || typeof o.d !== 'object') return null;
+    const str = v => typeof v === 'string' ? v.slice(0, 40) : '', num = v => Number.isFinite(+v) ? +v : 0;
+    return { n: o.n.slice(0, 10), s: o.s.slice(0, 20), f: o.f.filter(x => typeof x === 'string').slice(0, 30),
+      d: { wall: str(o.d.wall), floor: str(o.d.floor), rug: str(o.d.rug) || 'none', L: str(o.d.L) || 'none', R: str(o.d.R) || 'none', items: (Array.isArray(o.d.items) ? o.d.items : []).slice(0, 6).filter(x => x && typeof x.t === 'string').map(x => ({ t: x.t, x: num(x.x), y: num(x.y) })) } };
+  } catch (e) { return null; }
+}
+function dRenderVisit() {
+  const o = dVisitParse(param || '');
+  if (!o) { $('view').innerHTML = `<div class="d-visit"><img class="d-vbaby" src="assets/baby_sit.png" alt=""><h1 class="big" style="font-size:26px">링크 확인 불가</h1><p class="meta">주소가 잘렸거나 바뀐 링크</p><a class="btn pri wide" href="#home" style="margin-top:22px">홈으로</a></div>`; return; }
+  const furn = o.f.map(id => CATALOG.find(i => i.id === id)).filter(Boolean), nm = o.n ? o.n + '네' : '우리 집';
+  $('view').innerHTML = `<div class="d-visit">
+    <p class="eyebrow">미니홈 구경</p>
+    <h1 class="big" style="margin-top:6px">${esc(nm)} 미니홈</h1>
+    ${o.s ? `<p class="meta">${esc(o.s)} 기준</p>` : ''}
+    <div class="stage d-vstage"><canvas class="roomcv" id="dVisitCv" role="img" aria-label="${esc(nm)} 아기 방"></canvas></div>
+    <div class="h2"><h2>놓인 가구 ${furn.length}</h2></div>
+    ${furn.length ? `<div class="sec">${furn.map(it => `<div class="row"><img class="pic" src="${ic(it)}" alt=""><span class="tx"><span class="nm">${esc(it.name)}</span><span class="sm">${esc(CAT_NAME[it.cat] || '')}</span></span></div>`).join('')}</div>` : '<p class="meta">아직 놓인 가구 없음</p>'}
+    <a class="btn pri wide" href="#home" style="margin-top:24px">나도 미니홈 만들기${svg('chev', 16)}</a>
+    <p class="src" style="text-align:center">읽기 전용 · 링크 만든 때 모습</p></div>`;
+  const cv = $('dVisitCv'), keep = S, items = {};
+  CATALOG.forEach(i => { items[i.id] = o.f.includes(i.id) ? { decision: 'include', done: true, after: true } : { decision: 'excluded', done: false, after: false }; });
+  S = { ...blank(), items, deco: { baby: { ...blank().deco.baby, ...o.d }, mom: keep.deco.mom }, profile: { nick: o.n, due: '', role: '엄마' }, theme: keep.theme };
+  try { paintRoom(cv, 'baby', Math.min(440, $('view').clientWidth - 70)); } finally { S = keep; }
+}
+
 /* ================= 웹 버전 전용 (window.UJ = Supabase 연결이 있을 때만) ================= */
 const WEB = !!window.UJ;
 function loginCard(msg) { return `<div class="sec" style="margin-top:16px;padding:18px"><p style="margin:0;font-weight:600">${esc(msg)}</p><button class="btn pri sm" style="margin-top:12px" data-login>로그인</button></div>`; }
 function famBanner() {
-  if (!WEB) return !DB ? `<p class="empty" style="text-align:left">페이지를 가족과 공유하면 함께 작성 가능 · 현재 이 기기에만 저장</p>` : '';
+  if (!WEB) return '';
   if (!DB) return loginCard('로그인하면 가족과 함께 작성');
   if (!UJ.familyId) return `<div class="sec" style="margin-top:16px;padding:18px"><p style="margin:0;font-weight:600">가족 연결 전</p><p class="meta" style="font-size:13px;margin-top:4px">가족을 만들고 초대 코드를 보내면 함께 작성 · 지금 쓰는 글은 나만 보임</p><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri sm" data-famnew>가족 만들기</button><button class="btn sm" data-famjoin>초대 코드 입력</button></div></div>`;
   return `<div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--sub)"><span>가족 코드 <b style="color:var(--ink);letter-spacing:.06em">${esc(UJ.familyCode || '······')}</b>${UJ.familyCount ? ` · ${UJ.familyCount}명` : ''}</span><button class="more" style="min-height:36px" data-famcode>초대</button><button class="more" style="min-height:36px;color:var(--mute)" data-famleave>나가기</button></div>`;
@@ -1465,12 +1799,13 @@ function renderMy() {
       <button data-myphoto aria-label="프로필 사진 바꾸기" style="position:relative">${avatarHTML(true)}</button>
       <div style="flex:1;min-width:0"><p style="margin:0;font:var(--hw) 22px/1.3 var(--head)">${esc(home())}</p><p class="meta" style="margin-top:4px;font-size:14px">${isBorn() ? `만난 지 ${bornDays()}일` : p ? `${p.week}주 ${p.day}일 · ${esc(shortDue())} 예정` : '출산 예정일 미입력'}</p></div>
     </div>
-    ${S.photo ? `<button class="more" data-unmyphoto style="margin-top:8px">사진 지우기</button>` : `<p class="meta" style="font-size:13px;margin-top:12px">프로필 사진 추가</p>`}
+    ${S.photo ? `<button class="more" data-unmyphoto style="margin-top:8px;min-height:44px">사진 지우기</button>` : `<button class="d-addph" data-myphoto>${svg('cam', 16)}프로필 사진 추가</button>`}
     <label class="field"><span>태명</span><input class="inp" id="mNick" maxlength="10" value="${esc(S.profile.nick)}" placeholder="예: 콩이" autocomplete="off"></label>
     <label class="field"><span>출산 예정일</span><input class="inp" type="date" id="mDue" value="${esc(S.profile.due)}"></label>
     ${isBorn() || (p && p.left <= 28) ? `<label class="field"><span>출산일</span><input class="inp" type="date" id="mBorn" value="${esc(S.profile.born || '')}" max="${ymd(today())}"></label>` : ''}
     <div class="field"><span>나는</span><div class="seg" id="mRole">${['엄마', '아빠', '가족'].map(r => `<button aria-pressed="${role() === r}" data-role="${r}">${r}</button>`).join('')}</div></div>
   </div>
+  ${dVisitOk() ? `<div class="sec d-vmenu"><button class="menu" data-visit>가족에게 방 보여주기${svg('chev', 18)}</button></div>` : ''}
   <div class="h2"><h2>화면 설정</h2></div>
   <div class="sec" style="padding:18px">
     <div class="presets">${PRESETS.map(([k, n, bg, font]) => { const B = BGS[bg], on = S.theme.bg === bg && S.theme.font === font; return `<button class="preset" data-preset="${k}" aria-pressed="${on}"><span style="background:${B.bg};border-color:${B.acc}"><b style="font-family:${FONTS[font].head};font-weight:${FONTS[font].w};color:${B.acc}">가</b></span>${n}</button>`; }).join('')}</div>
@@ -1481,7 +1816,8 @@ function renderMy() {
     <button class="menu" data-csv>준비물 목록 내보내기${svg('chev', 18)}</button>
     <button class="menu danger" data-reset>모든 기록 지우기${svg('chev', 18)}</button>
   </div>
-  <p class="src" style="text-align:center;margin-top:28px">${SYNC.on ? (SYNC.ready ? '내 계정에 저장 · 다른 기기에서도 그대로' : '계정 기록 불러오는 중') : storageOk ? '기록은 이 기기에 저장됨 · 로그인 시 계정에 저장' : '이 기기에 저장 불가'}</p>`;
+  <p class="src" style="text-align:center;margin-top:28px">${SYNC.on ? (SYNC.ready ? '내 계정에 저장 · 다른 기기에서도 그대로' : '계정 기록 불러오는 중') : storageOk ? (WEB ? '기록은 이 기기에 저장됨 · 로그인 시 계정에 저장' : '기록은 이 기기에 저장') : '이 기기에 저장 불가'}</p>
+  <p class="d-ver">${D_VER}</p>`;
   $('mNick').onchange = () => { S.profile.nick = $('mNick').value.trim().slice(0, 10); persist(); renderMy(); toast('저장 완료'); };
   $('mDue').onchange = () => { const v = $('mDue').value || ''; if (v === (S.profile.due || '')) return; if (!dueOk(v)) { $('mDue').value = S.profile.due || ''; toast('예정일 확인 · 오늘부터 41주 안의 날짜'); return; } S.profile.due = v; prepPer = null; persist(); renderMy(); toast('저장 완료'); };
   const mb = $('mBorn'); if (mb) mb.onchange = () => { const v = mb.value || ''; if (v && parseD(v) > today()) { mb.value = S.profile.born || ''; toast('출산일 확인 · 오늘 이전 날짜'); return; } S.profile.born = v; prepPer = null; persist(); renderMy(); toast(v ? '출산일 저장 · 육아 모드' : '출산일 지움'); };
@@ -1489,11 +1825,12 @@ function renderMy() {
 
 /* ================= sheet ================= */
 let SHEET_AT = 0;
+document.addEventListener('click', e => { if (SHEET_AT && !e.target.closest('#sheet')) SHEET_AT = 0; }, true);
 let SHEET_T = 0;
 function openSheet(html, pop) { SHEET_T = performance.now(); const ev = window.event; SHEET_AT = ev && /^(pointer|touch|mouse)(up|down|end|start)$/.test(ev.type) ? performance.now() : 0; $('sheetBody').innerHTML = html; const d = $('sheet'); d.classList.toggle('pop', !!pop); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); }
 function openPop(title, body, acts) { openSheet(`<div class="ptitle"><span id="sheetTitle">${esc(title)}</span><button class="px" data-close aria-label="닫기">${svg('x', 16)}</button></div><div class="pbody">${body}</div><div class="pacts">${acts}</div>`, true); }
 function closeSheet() { const d = $('sheet'); if (d.open) d.close(); }
-$('sheet').addEventListener('click', e => { if (performance.now() - SHEET_T < 250) { e.preventDefault(); e.stopPropagation(); return; } if (SHEET_AT && performance.now() - SHEET_AT < 700) { SHEET_AT = 0; e.preventDefault(); e.stopPropagation(); return; } SHEET_AT = 0; if (e.target === $('sheet')) closeSheet(); });
+$('sheet').addEventListener('click', e => { if (performance.now() - SHEET_T < 200) { e.preventDefault(); e.stopPropagation(); return; } if (SHEET_AT && performance.now() - SHEET_AT < 700) { SHEET_AT = 0; e.preventDefault(); e.stopPropagation(); return; } SHEET_AT = 0; if (e.target === $('sheet')) closeSheet(); });
 function confirmSheet(title, msg, okLabel, fn) {
   openSheet(`<h3 id="sheetTitle">${esc(title)}</h3><p class="para" style="margin-top:8px">${esc(msg)}</p><div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-ok>${esc(okLabel)}</button></div>`);
   $('sheetBody').querySelector('[data-ok]').onclick = fn;
@@ -1505,53 +1842,56 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('button,a'); if (!b) { const row = e.target.closest('.crow[data-href]'); if (row && !$('sheet').open) location.hash = row.dataset.href; return; }
   const d = b.dataset;
   if ('born' in d) { openPop('출산 기록', `<p>${esc(nick())} 만난 날</p><label><span class="sr">출산일</span><input class="inp" type="date" id="bornIn" value="${ymd(today())}" max="${ymd(today())}" style="margin-top:10px"></label><small>기록하면 신생아 준비물과 육아 일기로 전환</small>`, `<button class="pb" data-close>취소</button><button class="pb pri" data-bornsave>기록</button>`); return; }
-  if ('bornsave' in d) { const v = $('bornIn').value; if (!v || parseD(v) > today()) { toast('출산일 확인'); return; } S.profile.born = v; prepPer = null; persist(); closeSheet(); ENTER = true; render(); toast('출산일 저장 · 육아 모드'); return; }
+  if ('bornsave' in d) { const v = $('bornIn').value; if (!v || parseD(v) > today() || (S.profile.due && parseD(v) < parseD(S.profile.due) - 120 * 864e5)) { toast('출산일 확인'); return; } S.profile.born = v; prepPer = null; persist(); closeSheet(); ENTER = true; render(); toast('출산일 저장 · 육아 모드'); return; }
+  if ('pickmore' in d) { const L = aPickList(), cid = (S.profile.pick || {}).id, i = L.findIndex(t => t.it.id === cid), t = i < 0 ? L[0] : L[(i + 1) % L.length]; if (t) { aSetPick(t.it.id, true); render(); } return; }
   if ('gosearch' in d) { showSearch = true; FOCUS_Q = true; go('prep'); return; }
   if (d.go) { go(d.go); return; }
   if ('close' in d) { closeSheet(); return; }
   if ('baby' in d) { SAYOPEN = !SAYOPEN; clearTimeout(SAYT); if (HOMEL) { HOMEL.sayOpen = SAYOPEN; overlays(HOMEL); } return; }
-  if (d.spot) { openRoomItem(byId(d.spot)); return; }
+  if ('bag' in d) { openContainer('carrier'); return; }
+  if ('cal' in d) { cCalPop(); return; }
+  if (d.spot) { cOpen(d.spot); return; }
   if (d.cont) { openContainer(d.cont); return; }
-  if (d.place) { const it = byId(d.place); SPARK = it.id; setItem(it.id, { decision: 'include', done: true }); POP = it.id; closeSheet(); render(); syncNow(); toast(`${it.name} 방에 놓음`, { label: '방에서 보기', href: it.space === 'mom' ? '#room-mom' : '#room' }); return; }
+  if (d.place) { cSet(d.place, { decision: 'include', done: true }, it => `${it.name} 방에 놓음`, route === 'room' ? undefined : { label: '방에서 보기', href: '#room' }); return; }
+  if ('moreopen' in d) { MOREOPEN = !MOREOPEN; KEEP = true; renderPrep(); return; }
+  if ('addq' in d) { bAddSheet(d.addq); return; }
   if (d.tog) { const it = byId(d.tog), on = !isDone(it), prev = clone(S.items[it.id]); setItem(it.id, { done: on }); KEEP = route === 'prep'; if (on) POP = it.id; UNDO = () => { const v = { ...S.items }; if (prev) v[it.id] = prev; else delete v[it.id]; S.items = v; persist(); KEEP = route === 'prep'; render(); toast('되돌림'); }; toast(on ? (it.after ? `${it.name} 준비 완료 · ${AFTER[it.after][0]} 남음` : `${it.name} 준비 완료`) : `${it.name} 체크 해제`, { label: '되돌리기', undo: true }); render(); if ($('sheet').open && $('sheetBody').querySelector('.row')) { const t = $('sheetTitle').textContent; const c = { '옷장': 'wardrobe', '수납장': 'shelf', '출산가방': 'carrier' }[t]; if (c) openContainer(c); } return; }
   if (d.after) { const it = byId(d.after); setItem(it.id, { after: !st(it.id).after }); render(); if (d.reopen) openRoomItem(it); return; }
-  if (d.unroom) { const it = byId(d.unroom); setItem(it.id, { done: false, after: false }); closeSheet(); render(); toast(`${it.name} 방에서 뺌 · 준비 전으로 변경`); return; }
-  if (d.inc) { const it = byId(d.inc), prev = clone(S.items[it.id]); setItem(it.id, { decision: 'include' }); KEEP = route === 'prep'; UNDO = () => { const v = { ...S.items }; if (prev) v[it.id] = prev; else delete v[it.id]; S.items = v; persist(); KEEP = route === 'prep'; render(); toast('되돌림'); }; toast(`${it.name} 담기 완료`, { label: '되돌리기', undo: true }); render(); return; }
+  if (d.unroom) { cSet(d.unroom, { done: false, after: false }, it => `${it.name} 방에서 뺌 · 준비 전으로`); return; }
+  if (d.inc) { const it = byId(d.inc), prev = clone(S.items[it.id]); setItem(it.id, { decision: 'include' }); KEEP = route === 'prep'; UNDO = () => { const v = { ...S.items }; if (prev) v[it.id] = prev; else delete v[it.id]; S.items = v; persist(); KEEP = route === 'prep'; render(); toast('되돌림'); }; toast(`${it.name} 추가 완료`, { label: '되돌리기', undo: true }); render(); if ($('sheet').open && $('sheetBody').querySelector('.menu[data-inc]')) closeSheet(); return; }
   if ('undo' in d) { const f = UNDO; UNDO = null; $('toast').hidden = true; if (f) f(); return; }
-  if (d.exclude) { const it = byId(d.exclude); confirmSheet(`${it.name} 제외`, '준비물 목록과 방에서 제외 · 다시 담기 가능', '제외', () => { setItem(it.id, { decision: 'excluded', done: false }); closeSheet(); toast('제외 완료'); go('prep'); }); return; }
-  if (d.itemmenu) { const it = byId(d.itemmenu), inl = inList(it); openSheet(`<h3 id="sheetTitle">${esc(it.name)}</h3><div style="margin-top:8px">${inl ? `<button class="menu" data-exclude="${esc(it.id)}">내 준비물에서 제외</button>` : `<button class="menu" data-inc="${esc(it.id)}">내 준비물에 담기</button>`}${it.custom ? `<button class="menu danger" data-delcustom="${esc(it.id)}">품목 삭제</button>` : ''}</div>`); return; }
+  if (d.exclude) { const it = byId(d.exclude); confirmSheet(`${it.name} 제외`, '준비물 목록과 방에서 제외 · 다시 추가 가능', '제외', () => { setItem(it.id, { decision: 'excluded', done: false }); closeSheet(); toast('제외 완료'); go('prep'); }); return; }
+  if (d.itemmenu) { const it = byId(d.itemmenu), inl = inList(it); openSheet(`<h3 id="sheetTitle">${esc(it.name)}</h3><div style="margin-top:8px">${inl ? `<button class="menu" data-exclude="${esc(it.id)}">내 준비물에서 제외</button>` : `<button class="menu" data-inc="${esc(it.id)}">내 준비물에 추가</button>`}${it.custom ? `<button class="menu danger" data-delcustom="${esc(it.id)}">품목 삭제</button>` : ''}</div>`); return; }
   if (d.delcustom) { confirmSheet('품목 삭제', '직접 추가한 품목 삭제', '삭제', () => { S.custom = S.custom.filter(c => c.id !== d.delcustom); delete S.items[d.delcustom]; persist(); closeSheet(); go('prep'); }); return; }
   if ('back' in d) { NAVN > 0 ? history.back() : go(d.back || 'prep'); return; }
   if (WEB && await webClick(d)) return;
-  if ('share' in d) { const url = location.href; try { if (navigator.share) { await navigator.share({ title: document.title, url }); return; } await navigator.clipboard.writeText(url); toast('링크 복사 완료'); } catch (err) { } return; }
+  if ('share' in d) { const { title, url } = dShareTarget(); try { if (navigator.share) { await navigator.share({ title, url }); return; } await navigator.clipboard.writeText(url); toast('링크 복사 완료'); } catch (err) { } return; }
   if (d.ptab) { prepTab = +d.ptab; renderPrep(); return; }
-  if (d.per) { prepPer = d.per; ENTER = true; renderPrep(); return; }
+  if (d.per) { prepPer = d.per; MOREOPEN = false; ENTER = true; renderPrep(); return; }
   if (d.who) { prepWho = +d.who; renderPrep(); return; }
   if ('saveroom' in d) { offer(`${nick()}-방.png`, roomShot('baby'), true); return; }
   if ('say' in d) { openSheet(`<h3 id="sheetTitle">${esc(nick())}의 한마디</h3><label class="field"><span>비워 두면 주수에 맞는 말이 나옴</span><input class="inp" id="sayIn" maxlength="40" value="${esc(S.profile.say || '')}" placeholder="${esc(babyLine().t)}"></label><div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-saysave>저장</button></div>`); return; }
   if ('saysave' in d) { S.profile.say = $('sayIn').value.trim(); persist(); closeSheet(); SAYOPEN = true; render(); toast(S.profile.say ? '한마디 변경 완료' : '기본 한마디로 변경'); return; }
   if ('search' in d) { showSearch = !showSearch; if (!showSearch) prepQ = ''; renderPrep(); if (showSearch) $('prepQ').focus(); return; }
-  if ('additem' in d) {
-    openSheet(`<h3 id="sheetTitle">품목 추가</h3><label class="field"><span>이름</span><input class="inp" id="aName" maxlength="20" placeholder="예: 손수건" autocomplete="off"></label>
-      <div class="field"><span>분류</span><div class="seg" id="aCat">${CATS.map(([k, n], i) => `<button aria-pressed="${k === 'etc'}" data-k="${k}">${n}</button>`).join('')}</div></div>
-      <div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-addsave>추가</button></div>`);
-    setTimeout(() => $('aName') && $('aName').focus(), 50); return;
-  }
+  if ('additem' in d) { bAddSheet(''); return; }
   if ('addsave' in d) { const name = $('aName').value.trim(); if (!name) { $('aName').focus(); return; } const cat = $('aCat').querySelector('[aria-pressed="true"]').dataset.k, id = 'custom_' + Date.now().toString(36); S.custom.push({ id, name, cat, per: route === 'prep' && prepPer ? prepPer : 'late' }); S.items[id] = { decision: 'include', done: false, after: false }; persist(); closeSheet(); toast(`${name} 추가 완료`); render(); return; }
   if (b.closest('#aCat,#pKind')) { b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
   if (d.preset) { const pr = PRESETS.find(x => x[0] === d.preset); if (pr) { S.theme = { ...S.theme, bg: pr[2], font: pr[3] }; applyTheme(); persist(); renderMy(); } return; }
   if (d.role) { S.profile.role = d.role; persist(); renderMy(); return; }
-  if (d.room) { roomV = d.room; go(d.room === 'mom' ? 'room-mom' : 'room'); return; }
+  if (d.room) { roomV = 'baby'; go('room'); return; }
   if (d.dtab) { decoTab = d.dtab; renderRoom(); return; }
   if (d.sw) {
-    const D = S.deco[roomV], k = d.k;
-    if (d.sw === 'furn') { openRoomItem(byId(k)); return; }
+    const D = cDeco(roomV), k = d.k;
+    if (d.sw === 'furn') { cOpen(k); return; }
     if (d.sw === 'wall' || d.sw === 'floor' || d.sw === 'rug') D[d.sw] = k;
     else if (d.sw === 'wdL') D.L = k; else if (d.sw === 'wdR') D.R = k;
     else if (d.sw === 'deco') { const i = D.items.findIndex(x => x.t === k); if (i >= 0) D.items.splice(i, 1); else { if (D.items.length >= 6) { toast('소품은 최대 6개'); return; } const used = D.items.map(x => x.x + ',' + x.y), spot = DECO_SPOTS.find(p => !used.includes(p.join(','))) || DECO_SPOTS[0]; D.items.push({ t: k, x: spot[0], y: spot[1] }); } }
     persist(); renderRoom(); return;
   }
   if ('snap' in d) { const url = roomShot(roomV); await offer(`${nick()}_방.png`, url, true); return; }
+  if (d.efold) { D_EOPEN.add(d.efold); const p = b.previousElementSibling; if (p) p.classList.remove('d-clamp'); b.remove(); return; }
+  if ('visit' in d) { openSheet(`<h3 id="sheetTitle">방 구경 링크</h3><p class="para" style="margin-top:8px">링크에 담기는 것 · 태명, 주수, 방 모습<br>일기·사진·예정일은 담기지 않음</p><div class="acts"><button class="btn" data-close>취소</button><button class="btn pri" data-visitshare>링크 공유</button></div>`); return; }
+  if ('visitshare' in d) { dVisitShare(); return; }
   if (d.rtab) { recTab = +d.rtab; renderRecord(); return; }
   if ('write' in d) { openWriter(); return; }
   if (d.emenu) { const list = recTab === 1 ? famAll() : S.diary, en = list.find(x => x.id === d.emenu); if (!en) return; openSheet(`<h3 id="sheetTitle">${esc(longDate(en.date))}</h3><div class="sec" style="padding:0;background:transparent;margin-top:8px"><button class="menu" data-eedit="${esc(en.id)}">수정</button><button class="menu danger" data-edel="${esc(en.id)}">삭제</button></div>`); return; }
@@ -1571,7 +1911,7 @@ document.addEventListener('click', async e => {
   if (d.bg) { S.theme.bg = d.bg; persist(); applyTheme(); renderMy(); return; }
   if (d.font) { S.theme.font = d.font; persist(); applyTheme(); renderMy(); return; }
   if ('csv' in d) { await offer('준비물.csv', csvText()); return; }
-  if ('reset' in d) { confirmSheet('모든 기록 삭제', '준비물 체크, 방 꾸미기, 일기, 가족 글, 이야기 글, 프로필 사진 전체 삭제 · 복구 불가', '모두 삭제', () => { const th = S.theme, ids = S.diary.map(x => x.id); S = blank(); S.theme = th; persist(); if (diaryCol) ids.forEach(id => diaryCol.doc(id).delete().catch(() => {})); closeSheet(); toast('삭제 완료'); go('home'); }); return; }
+  if ('reset' in d) { confirmSheet('모든 기록 삭제', `준비물 체크·직접 추가 품목, 방 꾸미기, 태명·예정일, 일기, 프로필 사진 전체 삭제${DB ? ' · 가족 일기 글은 유지' : ''} · 복구 불가`, '모두 삭제', () => { const th = S.theme, ids = S.diary.map(x => x.id); S = blank(); S.theme = th; persist(); if (diaryCol) ids.forEach(id => diaryCol.doc(id).delete().catch(() => {})); closeSheet(); toast('삭제 완료'); go('home'); }); return; }
 });
 $('fileIn').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;

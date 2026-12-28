@@ -35,3 +35,7 @@ icon(512, pad=.26).convert('RGB').save(os.path.join(OUT, 'icons', 'icon-maskable
 og = Image.new('RGB', (1200, 630), (239, 231, 220)); b = baby.resize((baby.width * 3, baby.height * 3), Image.NEAREST)
 og.paste(b, ((1200 - b.width) // 2, (630 - b.height) // 2), b); og.save(os.path.join(OUT, 'icons', 'og.png'))
 print('web/index.html', len(h))
+
+# 검색 유입용 정적 페이지 (품목·가이드·sitemap·robots)
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_seo.py"), APP, OUT], check=True)

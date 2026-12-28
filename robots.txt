@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://urijip.rudwls1378.workers.dev/sitemap.xml
